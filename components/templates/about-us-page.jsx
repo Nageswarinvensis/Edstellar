@@ -11,7 +11,6 @@ import {
   AboutMethod,
   AboutPurpose,
   AboutReach,
-  AboutShift,
   AboutSolve,
   AboutStory,
   AboutTools,

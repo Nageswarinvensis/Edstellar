@@ -10,20 +10,20 @@ import { cn } from "@/lib/utils";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/** Half a step dot (56px) — the rail runs dot centre to dot centre. */
-const DOT_HALF = 28;
+/** Half a step dot (40px) — the rail runs dot centre to dot centre. */
+const DOT_HALF = 20;
 
 /**
- * "How it works" — the heading pinned on the left, a vertical timeline of
- * steps on the right. A lime line fills down the rail to a point 60% down
- * the viewport, and each step lights up as the line reaches its dot; the
- * pinned counter shows how many are lit.
+- "How it works" — the heading pinned on the left, a vertical timeline of
+- steps on the right. A lime line fills down the rail to a point 60% down
+- the viewport, and each step lights up as the line reaches its dot; the
+- pinned counter shows how many are lit.
  *
- * Until the first measurement (and with JS off) every step reads at full
- * strength, so nothing is hidden from crawlers or no-JS readers. Under
- * reduced motion the line is drawn full and every step is lit.
+- Until the first measurement (and with JS off) every step reads at full
+- strength, so nothing is hidden from crawlers or no-JS readers. Under
+- reduced motion the line is drawn full and every step is lit.
  *
- * Design: Join as a Trainer `#how-it-works`, `.how-wrap`, `.steps`, `.step`.
+- Design: Join as a Trainer `#how-it-works`, `.how-wrap`, `.steps`, `.step`.
  */
 export default function TrainerSteps({ data }) {
   const steps = data?.steps ?? [];
@@ -70,7 +70,7 @@ export default function TrainerSteps({ data }) {
   const measured = lit !== null;
 
   return (
-    <Section id="how-it-works" className={cn("bg-navy-deep text-paper", SECTION_PADDING)} innerClassName={SECTION_WIDTH}>
+    <Section id="how-it-works" className={cn("bg-navy-deep text-paper")}>
       <Box className="grid items-start gap-10 min-[901px]:grid-cols-[0.85fr_1.15fr] min-[901px]:gap-18">
         <Box className="min-[901px]:sticky min-[901px]:top-30">
           <SectionHead
@@ -94,12 +94,12 @@ export default function TrainerSteps({ data }) {
         </Box>
 
         <Box as="ol" ref={boxRef} className="relative list-none">
-          <Box as="span" aria-hidden="true" className="absolute top-7 bottom-7 left-[27px] w-0.5 rounded-sm bg-paper/12" />
+          <Box as="span" aria-hidden="true" className="absolute top-5 bottom-5 left-4.75 w-0.5 rounded-sm bg-paper/12" />
           <Box
             as="span"
             ref={fillRef}
             aria-hidden="true"
-            className="absolute top-7 left-[27px] h-0 w-0.5 rounded-sm bg-[linear-gradient(180deg,var(--color-lime-soft),var(--color-lime))] shadow-[0_0_14px_rgba(200,241,53,0.55)]"
+            className="absolute top-5 left-4.75 h-0 w-0.5 rounded-sm bg-[linear-gradient(180deg,var(--color-lime-soft),var(--color-lime))] shadow-[0_0_14px_rgba(200,241,53,0.55)]"
           />
 
           {steps.map((step, index) => {
@@ -108,15 +108,15 @@ export default function TrainerSteps({ data }) {
               <Box
                 as="li"
                 key={step.title}
-                className="relative grid grid-cols-[56px_1fr] gap-5 pb-11 last:pb-0 min-[901px]:gap-7 min-[901px]:pb-16"
+                className="relative grid grid-cols-[40px_1fr] gap-5 pb-8 lg:pb-11 last:pb-0 min-[901px]:gap-6 min-[901px]:pb-16"
               >
                 <Box
                   ref={(node) => (dotRefs.current[index] = node)}
                   aria-hidden="true"
                   className={cn(
-                    "relative z-1 flex size-14 items-center justify-center rounded-full border-[1.5px] font-mono text-[14px] transition-[background-color,color,border-color,box-shadow,transform] duration-400",
+                    "relative z-1 flex size-10 items-center justify-center rounded-full border-[1.5px] font-mono text-[12px] transition-[background-color,color,border-color,box-shadow,transform] duration-400",
                     on
-                      ? "scale-104 border-lime bg-lime text-navy shadow-[0_0_0_8px_rgba(200,241,53,0.12)]"
+                      ? "scale-104 border-lime bg-lime text-navy shadow-[0_0_0_6px_rgba(200,241,53,0.12)]"
                       : "border-paper/12 bg-navy-deep text-paper/50",
                   )}
                 >
@@ -124,7 +124,7 @@ export default function TrainerSteps({ data }) {
                 </Box>
                 <Box
                   className={cn(
-                    "pt-3 transition-[opacity,transform] duration-500",
+                    "pt-1.5 transition-[opacity,transform] duration-500",
                     measured && !on && "translate-x-2.5 opacity-38",
                   )}
                 >

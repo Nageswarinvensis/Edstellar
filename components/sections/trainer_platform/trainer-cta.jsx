@@ -18,8 +18,8 @@ export default function TrainerCta({ data }) {
   const links = data.reach?.links ?? [];
 
   return (
-    <Section className="pt-0 pb-17 sm:pb-24 lg:pt-0 lg:pb-24" innerClassName={SECTION_WIDTH}>
-      <Reveal className="relative grid items-center gap-12 overflow-hidden rounded-[22px] bg-navy px-6 py-10 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-[''] after:pointer-events-none after:absolute after:-right-30 after:-bottom-40 after:size-105 after:rounded-full after:border after:border-lime/18 after:shadow-[0_0_0_60px_rgba(200,241,53,0.04),0_0_0_120px_rgba(200,241,53,0.025)] after:content-[''] min-[901px]:grid-cols-[1.2fr_0.8fr] min-[901px]:px-14 min-[901px]:py-15">
+    <Section>
+      <Reveal className="relative grid items-center gap-12 overflow-hidden rounded-[24px] bg-navy p-5 lg:p-10 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-[''] after:pointer-events-none after:absolute after:-right-30 after:-bottom-40 after:size-105 after:rounded-full after:border after:border-lime/18 after:shadow-[0_0_0_60px_rgba(200,241,53,0.04),0_0_0_120px_rgba(200,241,53,0.025)] after:content-[''] min-[901px]:grid-cols-[1.2fr_0.8fr] min-[901px]:px-14 min-[901px]:py-15">
         <Box className="relative z-1">
           <RichHeading
             as="h2"
@@ -41,7 +41,7 @@ export default function TrainerCta({ data }) {
 
         {links.length ? (
           <Box className="relative z-1 rounded-[18px] border border-paper/12 bg-paper/4 p-6.5">
-            <Text as="p" className="mb-3.5 font-mono text-[10px] leading-[1.5] tracking-[0.2em] text-lime uppercase">
+            <Text as="p" className="mb-3.5 font-mono text-[10px] leading-normal tracking-[0.2em] text-lime uppercase">
               {data.reach.label}
             </Text>
             {links.map((link, index) => (

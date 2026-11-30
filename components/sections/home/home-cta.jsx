@@ -31,7 +31,7 @@ export default function HomeCta({ data }) {
             className="m-0 text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.05] tracking-[-0.035em] text-paper text-balance [&_em]:font-normal [&_em]:text-lime [&_span]:font-normal [&_span]:text-lime"
           />
           {sub && (
-            <Text as="p" className="mt-[18px] mb-0 max-w-[60ch] text-base leading-[1.65] text-paper/72">
+            <Text as="p" className="mt-4 mb-0 max-w-[60ch] text-base leading-[1.65] text-paper/72">
               {sub}
             </Text>
           )}
@@ -41,7 +41,7 @@ export default function HomeCta({ data }) {
                 <Box
                   as="li"
                   key={point}
-                  className="flex gap-3 py-[7px] text-[14.5px] leading-[1.55] text-paper/85 before:mt-2 before:size-1.5 before:flex-none before:rounded-full before:bg-lime before:content-['']"
+                  className="flex gap-3 py-2 text-[14.5px] leading-[1.55] text-paper/85 before:mt-2 before:size-1.5 before:flex-none before:rounded-full before:bg-lime before:content-['']"
                 >
                   {point}
                 </Box>

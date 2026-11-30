@@ -21,7 +21,7 @@ export default function HomePlatforms({ data }) {
   const { heading, lede, items } = data;
 
   return (
-    <HomeWrap id="platforms" aria-labelledby="platforms-heading" className="scroll-mt-16 border-t border-ink/12 bg-paper py-20 max-lg:py-16">
+    <HomeWrap id="platforms" aria-labelledby="platforms-heading" className="scroll-mt-16 border-t border-ink/12 bg-paper">
       <HomeSectionHead id="platforms-heading" heading={heading} lede={lede} />
 
       <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[600px]:grid-cols-2 lg:grid-cols-4">
@@ -30,7 +30,7 @@ export default function HomePlatforms({ data }) {
             key={item.name}
             as="li"
             delay={i % 4}
-            className="flex min-h-[200px] flex-col rounded-[14px] border border-ink/12 bg-white p-5"
+            className="flex min-h-50 flex-col rounded-[14px] border border-ink/12 bg-white p-5"
           >
             <Box className="flex flex-wrap items-start justify-between gap-x-2.5 gap-y-2">
               <Text as="h3" className="m-0 text-[21px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">
@@ -39,7 +39,7 @@ export default function HomePlatforms({ data }) {
               {item.category && (
                 <Text
                   as="span"
-                  className="mt-0.5 inline-flex max-w-full items-center rounded-md bg-paper-warm px-[9px] py-1.5 font-mono text-[10px] leading-none font-medium tracking-[0.07em] whitespace-nowrap text-ink uppercase"
+                  className="mt-0.5 inline-flex max-w-full items-center rounded-md bg-paper-warm px-2 py-1.5 font-mono text-[10px] leading-none font-medium tracking-[0.07em] whitespace-nowrap text-ink uppercase"
                 >
                   {item.category}
                 </Text>

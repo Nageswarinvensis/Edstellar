@@ -39,7 +39,7 @@ export default function TrainerHero({ data, breadcrumbs }) {
         <Breadcrumbs
           items={breadcrumbs}
           tone="dark"
-          className="mt-0 mb-13.5 text-[11px] tracking-[0.1em]"
+          className="mt-0 mb-13.5 text-[11px] tracking-wides"
         />
 
         <Box className="grid items-center gap-11 min-[901px]:grid-cols-[1.05fr_0.95fr] min-[901px]:gap-14">
@@ -67,13 +67,13 @@ export default function TrainerHero({ data, breadcrumbs }) {
               <Box
                 role="group"
                 aria-label="Edstellar trainers"
-                className="group/wall grid h-95 grid-cols-3 gap-3.5 overflow-hidden [mask-image:linear-gradient(180deg,transparent,black_12%,black_88%,transparent)] min-[901px]:h-125"
+                className="group/wall grid h-95 grid-cols-3 gap-3.5 overflow-hidden mask-[linear-gradient(180deg,transparent,black_12%,black_88%,transparent)] min-[901px]:h-125"
               >
                 {columns.map((column, columnIndex) => (
                   <Box
                     key={columnIndex}
                     className={cn(
-                      "flex flex-col gap-3.5 group-hover/wall:[animation-play-state:paused] motion-reduce:animate-none",
+                      "flex flex-col gap-3.5 group-hover/wall:paused motion-reduce:animate-none",
                       COLUMN_MOTION[columnIndex % COLUMN_MOTION.length],
                     )}
                   >

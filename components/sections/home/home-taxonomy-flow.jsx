@@ -56,7 +56,7 @@ export default function HomeTaxonomyFlow({ steps, start = 1 }) {
             key={step.layer}
             role="listitem"
             className={cn(
-              "relative px-6 pt-7.5 pb-8.5 transition-colors duration-300 max-[980px]:border-b max-[980px]:last:border-b-0",
+              "relative p-5 lg:p-7 transition-colors duration-300 max-[980px]:border-b max-[980px]:last:border-b-0",
               last ? "bg-navy text-paper" : "border-r border-ink/22 hover:bg-paper-warm max-[980px]:border-r-0 max-[980px]:border-ink/22",
             )}
           >

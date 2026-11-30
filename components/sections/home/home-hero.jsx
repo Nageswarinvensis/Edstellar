@@ -24,7 +24,7 @@ export default function HomeHero({ data }) {
           {data.eyebrow && (
             <Text
               as="p"
-              className="m-0 font-mono text-[11px] leading-none font-medium uppercase tracking-[0.1em] text-ink-muted"
+              className="m-0 font-mono text-[11px] leading-none font-medium uppercase tracking-widest text-ink-muted"
             >
               {data.eyebrow}
             </Text>
@@ -35,7 +35,7 @@ export default function HomeHero({ data }) {
             id="hero-headline"
             heading={data.heading}
             emphasisClassName="block mt-2.5 text-[0.731em] font-normal leading-[1.04] tracking-[-0.01em]"
-            className="mx-0 mb-0 mt-3 text-[clamp(42px,5.6vw,52px)] font-medium leading-[1.04] tracking-[-0.025em] text-ink text-balance"
+            className="mx-0 mb-0 mt-3 text-[clamp(42px,5.6vw,52px)] font-medium leading-[1.04] tracking-tight text-ink text-balance"
           />
 
           {/* Body paragraphs */}
@@ -44,8 +44,8 @@ export default function HomeHero({ data }) {
               key={i}
               as="p"
               className={cn(
-                "max-w-[560px] text-[17px] leading-[1.6] text-ink-muted [&_strong]:font-bold [&_strong]:text-ink",
-                i === 0 ? "mt-[26px]" : "mt-3"
+                "max-w-140 text-[17px] leading-[1.6] text-ink-muted [&_strong]:font-bold [&_strong]:text-ink",
+                i === 0 ? "mt-6.5" : "mt-3"
               )}
             >
               <InlineHtml text={paragraph} />
@@ -69,12 +69,12 @@ export default function HomeHero({ data }) {
 
           {/* Trust line */}
           {data.trust_line?.length > 0 && (
-            <Box as="ul" aria-label="Edstellar at a glance" className="mt-[26px] flex list-none flex-wrap gap-x-[18px] gap-y-2 p-0">
+            <Box as="ul" aria-label="Edstellar at a glance" className="mt-6.5 flex list-none flex-wrap gap-x-4.5 gap-y-2 p-0">
               {data.trust_line.map((item) => (
                 <Box
                   key={item}
                   as="li"
-                  className="flex items-center gap-[7px] font-mono text-[10.5px] leading-none font-medium tracking-[0.07em] text-ink uppercase before:size-[5px] before:flex-none before:rounded-full before:bg-lime before:content-['']"
+                  className="flex items-center gap-1.75 font-mono text-[10.5px] leading-none font-medium tracking-[0.07em] text-ink uppercase before:size-1.25 before:flex-none before:rounded-full before:bg-lime before:content-['']"
                 >
                   {item}
                 </Box>
@@ -85,15 +85,15 @@ export default function HomeHero({ data }) {
 
         {/* Right rail — tier stack card */}
         {panel && (
-          <Reveal className="max-lg:mx-auto max-lg:w-full max-lg:max-w-[520px]">
+          <Reveal className="max-lg:mx-auto max-lg:w-full max-lg:max-w-130">
             <Box as="aside" aria-label="How Edstellar's L&D layers fit together" className="rounded-[14px] border border-ink/12 bg-white px-5 pb-5 pt-5">
 
               {/* Card header */}
               <Box className="flex items-center justify-between gap-3">
-                <Text as="span" className="font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-ink-muted">
+                <Text as="span" className="font-mono text-[9.5px] font-medium uppercase tracking-widest text-ink-muted">
                   {panel.label}
                 </Text>
-                <Box as="span" className="rounded-[6px] bg-paper-warm px-[9px] py-[6px] font-mono text-[9px] font-medium uppercase leading-none tracking-[0.07em] text-ink">
+                <Box as="span" className="rounded-[6px] bg-paper-warm px-2 py-1.5 font-mono text-[9px] font-medium uppercase leading-none tracking-[0.07em] text-ink">
                   How it fits together
                 </Box>
               </Box>
@@ -113,7 +113,7 @@ export default function HomeHero({ data }) {
                   <Box
                     as="span"
                     className={cn(
-                      "flex size-[30px] flex-none items-center justify-center rounded-full border font-mono text-[11px] font-semibold leading-none",
+                      "flex size-7.5 flex-none items-center justify-center rounded-full border font-mono text-[11px] font-semibold leading-none",
                       tier.active
                         ? "border-navy bg-navy text-lime"
                         : "border-ink/22 text-ink"
@@ -126,7 +126,7 @@ export default function HomeHero({ data }) {
                     <Text as="b" className="block text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-ink">
                       {tier.title}
                     </Text>
-                    <Text as="p" className="mb-[20px] mt-[3px] text-[12.5px] leading-[1.45] text-ink-muted">
+                    <Text as="p" className="mb-5 mt-1 text-[12.5px] leading-[1.45] text-ink-muted">
                       {tier.desc}
                     </Text>
                     {tier.pills?.length > 0 && (
@@ -135,7 +135,7 @@ export default function HomeHero({ data }) {
                           <Box
                             as="li"
                             key={pill}
-                            className="rounded-full bg-paper-warm px-[9px] py-[3px] text-[11px] leading-[1.4] text-ink"
+                            className="rounded-full bg-paper-warm px-2 py-1 text-[11px] leading-[1.4] text-ink"
                           >
                             {pill}
                           </Box>
@@ -148,7 +148,7 @@ export default function HomeHero({ data }) {
 
               {/* Footer note */}
               {panel.footer && (
-                <Box className="mt-1 flex items-center gap-2.5 rounded-[10px] bg-lime/20 px-3.5 py-[11px] text-[13px] text-ink before:size-[7px] before:flex-none before:rounded-full before:bg-lime before:content-['']">
+                <Box className="mt-1 flex items-center gap-2.5 rounded-[10px] bg-lime/20 px-3.5 py-3 text-[12px] text-ink before:size-1.75 before:flex-none before:rounded-full before:bg-lime before:content-['']">
                   {panel.footer}
                 </Box>
               )}

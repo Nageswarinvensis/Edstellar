@@ -31,7 +31,7 @@ export default function HomeMethod({ data }) {
   if (!data?.steps?.length) return null;
 
   return (
-    <HomeWrap id="method" aria-labelledby="method-heading" className="scroll-mt-16 border-y border-ink/12 bg-white py-20 max-lg:py-16">
+    <HomeWrap id="method" aria-labelledby="method-heading" className="scroll-mt-16 border-y border-ink/12 bg-white">
       <HomeSectionHead id="method-heading" heading={data.heading} lede={data.lede} />
 
       {/* The design's `.steps5`: five columns between top and bottom rules,
@@ -47,7 +47,7 @@ export default function HomeMethod({ data }) {
             key={step.n}
             delay={i % 4}
             role="listitem"
-            className="flex flex-col border-l border-ink/12 px-[22px] py-[26px] first:border-l-0 max-lg:border-b max-lg:[&:nth-child(2n+1)]:border-l-0 max-sm:border-l-0 max-sm:px-0 max-sm:last:border-b-0"
+            className="flex flex-col border-l border-ink/12 p-6 first:border-l-0 max-lg:border-b max-lg:nth-[2n+1]:border-l-0 max-sm:border-l-0 max-sm:px-0 max-sm:last:border-b-0"
           >
             <Text as="span" className="font-mono text-[10px] leading-[1.4] uppercase tracking-[0.07em] text-ink-muted">
               {step.n} · {step.name}
@@ -55,10 +55,10 @@ export default function HomeMethod({ data }) {
             <RichHeading
               as="h3"
               heading={step.title}
-              className="mt-3.5 mb-2.5 font-display text-[21px] font-normal leading-[1.25] tracking-[-0.02em] text-ink [&_em]:text-[1.08em] [&_span]:text-[1.08em]"
+              className="mt-3.5 mb-2.5 font-display text-[21px] font-normal leading-tight tracking-[-0.02em] text-ink [&_em]:text-[1.08em] [&_span]:text-[1.08em]"
             />
             <Desc parts={step.desc} />
-            <Text as="p" className="m-0 text-[13px] leading-[1.5] text-ink">
+            <Text as="p" className="m-0 text-[13px] leading-normal text-ink">
               <Text as="span" className="mr-2 font-mono text-[9px] uppercase tracking-[0.07em] text-ink-muted">Output</Text>
               {step.output}
             </Text>
@@ -66,14 +66,14 @@ export default function HomeMethod({ data }) {
               <Box className="mt-3 flex flex-wrap items-center gap-2">
                 <Text
                   as="span"
-                  className="rounded-md bg-paper-warm px-[9px] py-1.5 font-mono text-[10px] leading-none font-medium uppercase tracking-[0.07em] whitespace-nowrap text-ink"
+                  className="rounded-md bg-paper-warm px-2 py-1.5 font-mono text-[10px] leading-none font-medium uppercase tracking-[0.07em] whitespace-nowrap text-ink"
                 >
                   {step.tag}
                 </Text>
               </Box>
             )}
             {step.uses && (
-              <Text as="p" className="mt-3 mb-0 border-t border-dashed border-ink/22 pt-2.5 text-[12px] leading-[1.5] text-ink-muted">
+              <Text as="p" className="mt-3 mb-0 border-t border-dashed border-ink/22 pt-2.5 text-[12px] leading-normal text-ink-muted">
                 <Text as="span" className="text-[12px] font-medium text-ink">Uses:</Text> {step.uses}
               </Text>
             )}
@@ -82,7 +82,7 @@ export default function HomeMethod({ data }) {
       </Box>
 
       {data.note && (
-        <Text as="p" className="mx-auto mt-3.5 mb-0 max-w-[760px] text-center font-mono text-[11px] leading-[1.6] tracking-[0.02em] text-ink-muted">
+        <Text as="p" className="mx-auto mt-3.5 mb-0 max-w-190 text-center font-mono text-[11px] leading-[1.6] tracking-[0.02em] text-ink-muted">
           {data.note}
         </Text>
       )}

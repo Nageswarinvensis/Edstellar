@@ -44,7 +44,7 @@ function LinkButton({ cta, variant, className }) {
  *  left, description right with a left-border rule, bottom-aligned. */
 function Head({ id, data, dark = false, className }) {
   return (
-    <Box className={cn("mb-11 grid items-end gap-x-[60px] gap-y-5 lg:grid-cols-[1.1fr_0.9fr]", className)}>
+    <Box className={cn("mb-11 grid items-end gap-x-15 gap-y-5 lg:grid-cols-[1.1fr_0.9fr]", className)}>
       <Reveal>
         <RichHeading
           as="h2"
@@ -78,7 +78,7 @@ export function AboutHero({ data, breadcrumbs }) {
           emphasisClassName="text-lime"
         />
         {data.entity_line && (
-          <Text as="p" className="mx-auto mt-5 font-serif text-[clamp(20px,1.8vw,26px)] italic leading-[1.5] text-paper/90">
+          <Text as="p" className="mx-auto mt-5 font-serif text-[clamp(20px,1.8vw,26px)] italic leading-normal text-paper/90">
             {data.entity_line}
           </Text>
         )}
@@ -120,7 +120,7 @@ export function AboutJourney({ data }) {
               <Box as="li" key={i} className="flex gap-4">
                 {/* Circle + connecting line */}
                 <Box className="flex flex-col items-center">
-                  <Box className={cn("mt-[5px] size-3.5 flex-none rounded-full border-2 border-navy", i === data.timeline.length - 1 ? "bg-lime" : "bg-white")} />
+                  <Box className={cn("mt-1.25 size-3.5 flex-none rounded-full border-2 border-navy", i === data.timeline.length - 1 ? "bg-lime" : "bg-white")} />
                   {i < data.timeline.length - 1 && (
                     <Box className="mt-1 w-0.5 flex-1 bg-ink/20" />
                   )}
@@ -141,10 +141,10 @@ export function AboutJourney({ data }) {
       </Box>
       {/* Comparison table */}
       <Reveal className="mt-12 overflow-x-auto rounded-[16px] border border-ink/12 bg-white">
-        <Box as="table" className="w-full min-w-[560px] border-collapse text-[14.5px]">
+        <Box as="table" className="w-full min-w-140 border-collapse text-[14.5px]">
           <Box as="thead">
             <Box as="tr" className="border-b border-ink/12">
-              <Box as="th" className="w-[110px] p-4" />
+              <Box as="th" className="w-27.5 p-4" />
               <Box as="th" className="p-4 text-left font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
                 {data.compare.from_label}
               </Box>
@@ -156,7 +156,7 @@ export function AboutJourney({ data }) {
           <Box as="tbody">
             {data.compare.rows.map((row, i) => (
               <Box as="tr" key={i} className="border-b border-ink/10 last:border-b-0 odd:bg-paper-warm/40">
-                <Box as="td" className="p-4 font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase">
+                <Box as="td" className="p-4 font-mono text-[10px] tracking-widest text-ink-muted uppercase">
                   {row.label}
                 </Box>
                 <Box as="td" className="p-4 text-ink/70">
@@ -199,7 +199,7 @@ export function AboutStory({ data }) {
         </Reveal>
         <Box as="ol" className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
           {data.items.map((item, index) => (
-            <Reveal as="li" key={item.title} delay={index * 0.5} className="rounded-[16px] border border-ink/12 bg-white p-6">
+            <Reveal as="li" key={item.title} delay={index * 0.5} className="rounded-[16px] border border-ink/12 bg-white p-5 lg:p-6">
               <Text as="span" aria-hidden="true" className="mb-4 grid size-7 place-items-center rounded-full bg-navy font-display text-[13px] font-semibold text-lime">
                 {index + 1}
               </Text>
@@ -261,7 +261,7 @@ export function AboutValues({ data }) {
 /** Vision, mission and values cards. Design: `#purpose`. */
 export function AboutPurpose({ data }) {
   const Card = ({ item, className, dark }) => (
-    <Box as="article" className={cn("rounded-[16px] p-8", className)}>
+    <Box as="article" className={cn("rounded-[16px] p-5 lg:p-8", className)}>
       <Text as="h3" className={cn("mb-2 font-mono text-[11px] tracking-[0.18em] uppercase", dark ? "text-lime" : "text-ink-muted")}>
         {item.label}
       </Text>
@@ -284,7 +284,7 @@ export function AboutPurpose({ data }) {
           <Card item={data.mission} className="border border-ink/12 bg-white" />
         </Box>
         {/* Values — 3 columns below */}
-        <Box as="article" className="rounded-[16px] bg-paper-cream p-8">
+        <Box as="article" className="rounded-[16px] bg-paper-cream p-5 lg:p-8">
           <Text as="h3" className="mb-2 font-mono text-[11px] tracking-[0.18em] text-ink/70 uppercase">
             {data.values.label}
           </Text>
@@ -293,7 +293,7 @@ export function AboutPurpose({ data }) {
           </Text>
           <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
             {data.values.items.map((item, index) => (
-              <Box as="li" key={item.title} className="flex gap-4 rounded-[12px] border border-ink/12 bg-white p-6">
+              <Box as="li" key={item.title} className="flex gap-4 rounded-[12px] border border-ink/12 bg-white p-5 lg:p-6">
                 <Box as="span" aria-hidden="true" className={cn("mt-1 size-6 flex-none rounded-full border-[3px]", RING_BORDER[index])} />
                 <Box>
                   <Text as="span" className="block font-display text-[19px] font-semibold text-ink">
@@ -331,7 +331,7 @@ export function AboutWhatWeDo({ data }) {
       </Box>
       <Box className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {data.groups.map((group, i) => (
-          <Reveal key={group.num} delay={i * 0.08} className="rounded-[16px] border border-ink/12 bg-white p-7">
+          <Reveal key={group.num} delay={i * 0.08} className="rounded-[16px] border border-ink/12 bg-white p-5 lg:p-7">
             <Text as="span" className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-muted">
               {group.num} · {group.tag}
             </Text>
@@ -371,9 +371,9 @@ export function AboutGlance({ data }) {
     <Section id="glance" aria-labelledby="glance-h" className="bg-navy">
       <Head id="glance" data={data} dark className="mb-9" />
       <Reveal>
-        <Box as="dl" className="m-0 grid grid-cols-2 gap-y-8 rounded-[18px] bg-navy-soft p-8 lg:grid-cols-4 lg:p-10">
+        <Box as="dl" className="m-0 grid grid-cols-2 gap-y-8 rounded-[18px] bg-navy-soft p-5 lg:grid-cols-4 lg:p-10">
           {data.stats.map((stat) => (
-            <Box key={stat.label} className="flex flex-col-reverse border-paper/12 pr-4 lg:border-l lg:pl-8 lg:[&:nth-child(4n+1)]:border-l-0 lg:[&:nth-child(4n+1)]:pl-0">
+            <Box key={stat.label} className="flex flex-col-reverse border-paper/12 pr-4 lg:border-l lg:pl-8 lg:nth-[4n+1]:border-l-0 lg:nth-[4n+1]:pl-0">
               <dt className="mt-2 text-[14px] text-paper/75">{stat.label}</dt>
               <dd className="m-0 font-display text-[clamp(28px,2.8vw,36px)] leading-none font-semibold text-lime">{stat.value}</dd>
             </Box>
@@ -408,7 +408,7 @@ export function AboutReach({ data }) {
                   </Text>
                 </Box>
                 <Box className="relative h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
-                  <Box className="absolute inset-y-0 left-0 w-full rounded-full bg-gradient-to-r from-ink/30 to-navy" />
+                  <Box className="absolute inset-y-0 left-0 w-full rounded-full bg-linear-to-r from-ink/30 to-navy" />
                 </Box>
                 <Box className="mt-1 flex items-center justify-between gap-2">
                   <Text as="span" className="font-mono text-[10px] text-ink-muted">{scale.from}</Text>
@@ -474,13 +474,13 @@ export function AboutSolve({ data }) {
         <SolveTabs data={data} />
       </Reveal>
       <Reveal className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(6,1fr)] lg:gap-5">
-        <Text as="h3" className="text-[19px] leading-snug sm:col-span-2 lg:col-span-1 lg:self-center">
+        <Text as="h3" className="text-[18px] leading-snug sm:col-span-2 lg:col-span-1 lg:self-center">
           {data.challenges_title}
         </Text>
         {data.challenges.map((item) => (
           <Box key={item.title}>
             <Check size={17} aria-hidden="true" className="mb-3 text-ink" />
-            <Text as="p" className="mb-1.5 font-display text-[15px] leading-snug font-semibold text-ink">
+            <Text as="p" className="mb-1.5 font-display text-[16px] leading-snug font-semibold text-ink">
               {item.title}
             </Text>
             <Text as="p" className="text-[14px] leading-[1.6]">
@@ -586,14 +586,14 @@ export function AboutExperts({ data }) {
             <LinkButton cta={data.secondary_cta} variant="ghost" className="border-paper/40 text-paper hover:border-paper hover:bg-paper/5" />
           </Box>
         </Reveal>
-        <Reveal delay={1} className="rounded-[18px] bg-navy-soft p-7">
+        <Reveal delay={1} className="rounded-[18px] bg-navy-soft p-5 lg:p-7">
           <Text as="h3" className="mb-5 font-mono text-[11px] tracking-[0.16em] text-paper/70 uppercase">
             {data.match_title}
           </Text>
           <Box as="ol" className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
             {data.steps.map((step, index) => (
               <li key={step.title} className="rounded-[14px] border border-paper/12 bg-navy p-5">
-                <Text as="span" className="font-mono text-[11px] text-lime">
+                <Text as="span" className="font-mono text-[12px] text-lime">
                   {pad(index + 1)}
                 </Text>
                 <Text as="p" className="mt-3 mb-2 font-display text-[17px] font-semibold text-paper">
@@ -621,7 +621,7 @@ export function AboutClients({ data, homeClients, reach }) {
       {reach?.offices?.length > 0 && (
         <Reveal className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {reach.offices.map((office) => (
-            <Box key={office.region} className="rounded-[14px] border border-ink/12 bg-white p-6">
+            <Box key={office.region} className="rounded-[14px] border border-ink/12 bg-white p-5 lg:p-6">
               <Text as="p" className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
                 {office.region}
               </Text>
@@ -690,12 +690,12 @@ export function AboutClients({ data, homeClients, reach }) {
             </a>
           </Box>
           <Box aria-hidden="true" className="group overflow-hidden border-y border-ink/12 bg-white">
-            <Box className="flex w-max animate-marquee items-center motion-reduce:animate-none group-hover:[animation-play-state:paused]">
+            <Box className="flex w-max animate-marquee items-center motion-reduce:animate-none group-hover:paused">
               {[0, 1].map((copy) => (
                 <Box as="ul" key={copy} className="flex shrink-0 list-none items-center">
                   {homeClients.logos.map((logo) => (
-                    <Box as="li" key={`${copy}-${logo.name}`} className="flex h-20 w-[150px] shrink-0 items-center justify-center border-r border-ink/12 px-6">
-                      <img src={logo.src} alt={logo.alt} title={logo.alt} width={120} height={32} loading="lazy" className="h-7 w-auto max-w-[120px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+                    <Box as="li" key={`${copy}-${logo.name}`} className="flex h-20 w-37.5 shrink-0 items-center justify-center border-r border-ink/12 px-6">
+                      <img src={logo.src} alt={logo.alt} title={logo.alt} width={120} height={32} loading="lazy" className="h-7 w-auto max-w-30 object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
                     </Box>
                   ))}
                 </Box>
@@ -718,7 +718,7 @@ export function AboutTrust({ data }) {
             as="h2"
             id="trust-h"
             heading={data.heading}
-            className="text-[clamp(28px,2.8vw,38px)] leading-[1.15] tracking-[-0.025em]"
+            className="text-[clamp(28px,2.8vw,38px)] leading-[1.15] tracking-tight"
             emphasisClassName="font-serif font-normal not-italic text-olive"
           />
         </Reveal>
@@ -731,11 +731,11 @@ export function AboutTrust({ data }) {
       <Box className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {data.items.map((item, i) => {
           const inner = (
-            <Box className="flex h-full flex-col rounded-[14px] border border-ink/10 bg-white p-6">
+            <Box className="flex h-full flex-col rounded-[14px] border border-ink/10 bg-white p-5 lg:p-6">
               <Text as="h3" className="font-display text-[17px] font-semibold text-ink">
                 {item.title}
                 {item.href && (
-                  <ArrowRight size={14} aria-hidden="true" className="ml-1.5 inline-block translate-y-[-1px] text-ink/40" />
+                  <ArrowRight size={14} aria-hidden="true" className="ml-1.5 inline-block -translate-y-px text-ink/40" />
                 )}
               </Text>
               <Text as="p" className="mt-3 text-[14px] leading-[1.65] text-ink-muted">
@@ -820,7 +820,7 @@ export function AboutWork({ data }) {
               title={item.title_attr}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-full flex-col justify-between rounded-[14px] border border-paper/15 p-6 transition-colors hover:border-paper/30"
+              className="flex h-full flex-col justify-between rounded-[14px] border border-paper/15 p-5 lg:p-6 transition-colors hover:border-paper/30"
             >
               <Box className="flex items-start justify-between gap-3">
                 <Text as="h3" className="text-[17px] font-semibold leading-snug text-paper">{item.title}</Text>
@@ -846,7 +846,7 @@ export function AboutFaqs({ faqs, cta }) {
         <FaqDetails items={faqs.items.slice(0, half)} />
         <FaqDetails items={faqs.items.slice(half)} startAt={half + 1} openFirst={false} className="max-lg:border-t-0" />
       </Box>
-      <Reveal className="mt-16 flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-[linear-gradient(120deg,var(--color-navy-deep),var(--color-navy-soft))] px-8 py-12 lg:px-14">
+      <Reveal className="mt-10 lg:mt-16 flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-[linear-gradient(120deg,var(--color-navy-deep),var(--color-navy-soft))] p-5 lg:p-8">
         <Box className="max-w-[48ch]">
           <RichHeading as="h2" heading={cta.heading} className="text-paper" emphasisClassName="text-lime" />
           <Text as="p" className="mt-4 text-[16px] leading-[1.7] text-paper/75">

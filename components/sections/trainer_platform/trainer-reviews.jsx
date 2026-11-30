@@ -20,8 +20,7 @@ export default function TrainerReviews({ data }) {
   return (
     <Section
       id="reviews"
-      className={cn("border-y border-ink/12 bg-paper-warm", SECTION_PADDING)}
-      innerClassName={SECTION_WIDTH}
+      className={cn("border-y border-ink/12 bg-paper-warm")}
     >
       <SectionHead heading={data.heading} description={data.description} />
 
@@ -31,7 +30,7 @@ export default function TrainerReviews({ data }) {
             as="figure"
             key={item.name}
             delay={(index % 2) + 1}
-            className="flex flex-col gap-6 rounded-[18px] border border-ink/12 bg-white px-7.5 py-8 transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-ink/22 hover:shadow-[0_22px_46px_-28px_rgba(10,22,40,0.4)]"
+            className="flex flex-col gap-6 rounded-[18px] border border-ink/12 bg-white p-5 lg:p-8 transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-ink/22 hover:shadow-[0_22px_46px_-28px_rgba(10,22,40,0.4)]"
           >
             <Box
               as="blockquote"
@@ -51,7 +50,7 @@ export default function TrainerReviews({ data }) {
                 <Text as="span" className="block font-display text-[16px] leading-[1.3] font-semibold tracking-[-0.015em] text-ink">
                   {item.name}
                 </Text>
-                <Text as="span" className="font-mono text-[10px] leading-[1.5] tracking-[0.16em] text-ink-muted uppercase">
+                <Text as="span" className="font-mono text-[10px] leading-normal tracking-[0.16em] text-ink-muted uppercase">
                   {item.role}
                 </Text>
               </Box>

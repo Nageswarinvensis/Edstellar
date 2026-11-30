@@ -20,17 +20,17 @@ export default function HomeEngage({ data }) {
     <HomeWrap
       id="engage"
       aria-labelledby="engage-heading"
-      className="scroll-mt-16 border-y border-ink/8 bg-white py-20 max-lg:py-16"
+      className="scroll-mt-16 border-y border-ink/8 bg-white"
     >
       <HomeSectionHead id="engage-heading" heading={heading} lede={lede} />
 
-      <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-[18px] p-0 md:grid-cols-3">
+      <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
         {items.map((item, i) => (
           <Reveal
             key={item.title}
             as="li"
             delay={i}
-            className={`flex flex-col rounded-[14px] border p-[26px] ${
+            className={`flex flex-col rounded-[14px] border p-5 lg:p-6 ${
               item.featured
                 ? "border-navy bg-navy text-paper"
                 : "border-ink/12 bg-white"
@@ -39,7 +39,7 @@ export default function HomeEngage({ data }) {
             {/* Chip */}
             <Box
               as="span"
-              className={`self-start rounded-[6px] px-[9px] py-[6px] font-mono text-[10px] font-medium uppercase leading-none tracking-[0.07em] ${
+              className={`self-start rounded-[6px] px-2 py-1.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.07em] ${
                 item.featured ? "bg-lime text-navy" : "bg-paper-warm text-ink"
               }`}
             >
@@ -69,7 +69,7 @@ export default function HomeEngage({ data }) {
             {/* Best for */}
             {item.best_for && (
               <Box
-                className={`mt-[18px] border-t pt-[14px] text-[13.5px] leading-[1.5] ${
+                className={`mt-4 border-t pt-3 text-[12px] leading-normal ${
                   item.featured ? "border-paper/14" : "border-ink/8"
                 }`}
               >
@@ -95,7 +95,7 @@ export default function HomeEngage({ data }) {
                 title={`Click here to explore ${item.title}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-[18px] inline-flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] ${
+                className={`mt-4 inline-flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] ${
                   item.featured ? "text-lime" : "text-ink"
                 }`}
               >

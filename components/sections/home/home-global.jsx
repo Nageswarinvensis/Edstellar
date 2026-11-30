@@ -20,7 +20,7 @@ export default function HomeGlobal({ data }) {
     <HomeWrap
       id="global"
       aria-labelledby="global-heading"
-      className="scroll-mt-16 bg-paper-warm py-20 max-lg:py-16"
+      className="scroll-mt-16 bg-paper-warm"
     >
       <HomeSectionHead id="global-heading" heading={heading} lede={lede} />
 
@@ -28,11 +28,11 @@ export default function HomeGlobal({ data }) {
       <Box className="grid items-start gap-14 lg:grid-cols-[1.1fr_0.9fr]">
 
         {/* 4 delivery points — 2×2 grid */}
-        <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-x-[34px] gap-y-[30px] p-0 min-[560px]:grid-cols-2">
+        <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-7.5 p-0 min-[560px]:grid-cols-2">
           {points.map((pt, i) => (
             <Reveal key={pt.title} as="li" delay={i % 2}>
-              <Box className="mb-3.5 h-[2px] w-6 bg-lime" aria-hidden="true" />
-              <Text as="h3" className="mb-2 text-[19px] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
+              <Box className="mb-3.5 h-0.5 w-6 bg-lime" aria-hidden="true" />
+              <Text as="h3" className="mb-2 text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
                 {pt.title}
               </Text>
               <Text as="p" className="m-0 text-[14px] leading-[1.6] text-ink-muted">
@@ -44,16 +44,16 @@ export default function HomeGlobal({ data }) {
 
         {/* Regions card */}
         <Reveal delay={1}>
-          <Box className="rounded-[14px] border border-ink/12 bg-white px-6 py-[22px]">
+          <Box className="rounded-[14px] border border-ink/12 bg-white p-5">
 
             {/* Card header */}
             <Box className="mb-1 flex items-center justify-between gap-3">
-              <Text as="span" className="font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-ink-muted">
+              <Text as="span" className="font-mono text-[9.5px] font-medium uppercase tracking-widest text-ink-muted">
                 {regions_label}
               </Text>
               <Box
                 as="span"
-                className="rounded-full border border-ink/12 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-ink"
+                className="rounded-full border border-ink/12 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-ink"
               >
                 {regions_chip}
               </Box>
@@ -63,7 +63,7 @@ export default function HomeGlobal({ data }) {
             {regions?.map((region) => (
               <Box
                 key={region.name}
-                className="flex items-center justify-between gap-3 border-t border-ink/8 py-[13px]"
+                className="flex items-center justify-between gap-3 border-t border-ink/8 py-3"
               >
                 <Text as="span" className="text-[15px] font-medium leading-tight text-ink">
                   {region.name}
@@ -85,7 +85,7 @@ export default function HomeGlobal({ data }) {
             {/* Languages footer */}
             {languages?.length > 0 && (
               <Box className="border-t border-ink/8 pt-3.5">
-                <Text as="span" className="mb-2 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
+                <Text as="span" className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-ink-muted">
                   {languages_label}
                 </Text>
                 <Box as="ul" className="m-0 flex list-none flex-wrap gap-1.5 p-0">

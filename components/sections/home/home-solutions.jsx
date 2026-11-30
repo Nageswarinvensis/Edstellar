@@ -111,7 +111,7 @@ export default function HomeSolutions({ data }) {
   const { heading, lede, stages } = data;
 
   return (
-    <HomeWrap id="solutions" aria-labelledby="solutions-heading" className="scroll-mt-16 bg-paper py-20 max-lg:py-16">
+    <HomeWrap id="solutions" aria-labelledby="solutions-heading" className="scroll-mt-16 bg-paper">
       <HomeSectionHead id="solutions-heading" heading={heading} lede={lede} />
 
       <Box>
@@ -120,7 +120,7 @@ export default function HomeSolutions({ data }) {
             key={stage.label}
             as="section"
             aria-labelledby={`solutions-stage-${si}`}
-            className="grid gap-x-6 gap-y-6 border-t border-ink/12 py-[34px] last:border-b lg:grid-cols-[260px_minmax(0,1fr)]"
+            className="grid gap-x-6 gap-y-6 border-t border-ink/12 py-8 last:border-b lg:grid-cols-[260px_minmax(0,1fr)]"
           >
             <Reveal>
               <Text as="span" className="block font-mono text-[10.5px] leading-[1.4] font-medium uppercase tracking-[0.07em] text-ink-muted">
@@ -133,7 +133,7 @@ export default function HomeSolutions({ data }) {
                 className="mt-2.5 mb-2 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-ink"
               />
               {stage.text && (
-                <Text as="p" className="m-0 max-w-[220px] text-[14px] leading-[1.55] text-ink-muted max-lg:max-w-[520px]">
+                <Text as="p" className="m-0 max-w-55 text-[14px] leading-[1.55] text-ink-muted max-lg:max-w-130">
                   {stage.text}
                 </Text>
               )}
@@ -151,14 +151,14 @@ export default function HomeSolutions({ data }) {
                   key={card.title}
                   as="li"
                   delay={Math.min(ci, 3)}
-                  className="flex flex-col border-r border-ink/12 px-[22px] pt-1.5 pb-1 last:border-r-0 max-lg:py-5 max-[599px]:border-r-0 max-[599px]:border-b max-[599px]:px-0 max-[599px]:last:border-b-0"
+                  className="flex flex-col border-r border-ink/12 px-5 pt-1.5 pb-1 last:border-r-0 max-lg:py-5 max-[599px]:border-r-0 max-[599px]:border-b max-[599px]:px-0 max-[599px]:last:border-b-0"
                 >
-                  <span aria-hidden="true" className="grid size-[34px] place-items-center rounded-lg bg-lime-soft text-navy">
-                    <svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                  <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-lime-soft text-navy">
+                    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
                       {ICONS[card.icon] ?? ICONS.target}
                     </svg>
                   </span>
-                  <Text as="h4" className="mt-4 mb-2 text-[19px] leading-[1.25] font-medium tracking-[-0.02em] text-ink">
+                  <Text as="h4" className="mt-4 mb-2 text-[19px] leading-tight font-medium tracking-[-0.02em] text-ink">
                     {card.title}
                   </Text>
                   <Text as="p" className="m-0 text-[14px] leading-[1.55] text-ink-muted">
@@ -170,7 +170,7 @@ export default function HomeSolutions({ data }) {
                       title={linkTitle(card)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-2 pt-[18px] font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-ink no-underline transition-colors hover:text-olive"
+                      className="mt-auto inline-flex items-center gap-2 pt-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.07em] text-ink no-underline transition-colors hover:text-olive"
                     >
                       {card.cta}
                       <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />

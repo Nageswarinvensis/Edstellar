@@ -27,7 +27,7 @@ export default function HomeDefinition({ data }) {
     <HomeWrap
       id="what-is"
       aria-labelledby="what-is-heading"
-      className="scroll-mt-16 border-y border-ink/12 bg-white py-20 max-lg:py-16"
+      className="scroll-mt-16 border-y border-ink/12 bg-white"
     >
       <HomeSectionHead id="what-is-heading" heading={heading} lede={lede} />
 
@@ -39,7 +39,7 @@ export default function HomeDefinition({ data }) {
             </Text>
           )}
           {more && (
-            <Text as="p" className="mt-[18px] mb-0 text-[15.5px] leading-[1.65] text-ink-muted">
+            <Text as="p" className="mt-4.5 mb-0 text-[15.5px] leading-[1.65] text-ink-muted">
               {more}
             </Text>
           )}
@@ -47,10 +47,10 @@ export default function HomeDefinition({ data }) {
 
         {rows.length > 0 && (
           <Reveal delay={1} className="min-w-0 overflow-x-auto rounded-xl border border-ink/12 bg-white">
-            <table className="w-full min-w-[460px] border-collapse text-left text-[14px] leading-[1.5] text-ink max-sm:min-w-0 max-sm:text-[13px]">
+            <table className="w-full min-w-115 border-collapse text-left text-[14px] leading-normal text-ink max-sm:min-w-0 max-sm:text-[13px]">
               <thead>
                 <tr>
-                  <th scope="col" className={cn("bg-paper-warm px-4 py-[13px] max-sm:px-3", MONO_LABEL)}>
+                  <th scope="col" className={cn("bg-paper-warm px-4 py-3 max-sm:px-3", MONO_LABEL)}>
                     <span className="sr-only">Compared on</span>
                   </th>
                   {columns.map((column, i) => (
@@ -58,7 +58,7 @@ export default function HomeDefinition({ data }) {
                       key={column}
                       scope="col"
                       className={cn(
-                        "px-4 py-[13px] font-mono text-[10px] font-medium uppercase tracking-[0.07em] max-sm:px-3",
+                        "px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.07em] max-sm:px-3",
                         i === columns.length - 1 ? "bg-navy text-lime" : "bg-paper-warm text-ink-muted",
                       )}
                     >
@@ -70,14 +70,14 @@ export default function HomeDefinition({ data }) {
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.label}>
-                    <th scope="row" className={cn("w-[110px] border-t border-ink/8 px-4 py-[13px] align-top max-sm:w-[76px] max-sm:px-3", MONO_LABEL)}>
+                    <th scope="row" className={cn("w-27 border-t border-ink/8 px-4 py-3 align-top max-sm:w-19 max-sm:px-3", MONO_LABEL)}>
                       {row.label}
                     </th>
                     {row.values.map((value, i) => (
                       <td
                         key={i}
                         className={cn(
-                          "border-t border-ink/8 px-4 py-[13px] align-top max-sm:px-3",
+                          "border-t border-ink/8 px-4 py-3 align-top max-sm:px-3",
                           i === row.values.length - 1 && "bg-[color-mix(in_srgb,var(--color-lime)_6%,white)] font-semibold",
                         )}
                       >

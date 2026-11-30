@@ -77,7 +77,7 @@ export default function MethodStepper({ data }) {
         </Box>
       </Box>
 
-      <Box className="rounded-[18px] border border-ink/12 bg-white p-8">
+      <Box className="rounded-[18px] border border-ink/12 bg-white p-5 lg:p-8">
         {data.steps.map((item, index) => (
           <Box key={item.name} role="tabpanel" id={`panel-${item.name.toLowerCase()}`} aria-labelledby={`tab-${item.name.toLowerCase()}`} hidden={active !== index}>
             <Text as="h3" className="mb-3">

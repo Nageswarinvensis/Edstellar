@@ -69,17 +69,17 @@ export default function SolveTabs({ data }) {
           hidden={active !== index}
           className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_auto_1.25fr] lg:gap-8"
         >
-          <Box className="rounded-[18px] bg-navy px-8 py-8">
+          <Box className="rounded-[18px] bg-navy p-5 lg:p-8">
             <Text as="p" className="mb-3 font-mono text-[11px] tracking-[0.14em] text-lime uppercase">
               {data.problem_label}
             </Text>
-            <Text as="p" className="font-serif text-[clamp(22px,2.3vw,30px)] leading-[1.25] text-paper italic">
+            <Text as="p" className="font-serif text-[clamp(22px,2.3vw,30px)] leading-tight text-paper italic">
               {segment.problem}
             </Text>
           </Box>
           <ArrowRight aria-hidden="true" size={26} className="mx-auto rotate-90 text-ink-muted lg:rotate-0" />
-          <Box className="rounded-[18px] border border-ink/12 bg-white px-7 py-6">
-            <Text as="p" className="mb-2.5 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+          <Box className="rounded-[18px] border border-ink/12 bg-white p-5 lg:p-7">
+            <Text as="p" className="mb-2.5 font-mono text-[12px] tracking-[0.14em] text-ink-muted uppercase">
               {data.solution_label}
             </Text>
             <Text as="p" className="text-[16.5px] leading-[1.6] text-ink">
@@ -87,7 +87,7 @@ export default function SolveTabs({ data }) {
             </Text>
             <Box as="ul" className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
               {segment.tags.map((tag) => (
-                <li key={tag} className="rounded-full border border-ink/12 bg-paper-warm px-3.5 py-1.5 text-[13.5px] text-ink">
+                <li key={tag} className="rounded-full border border-ink/12 bg-paper-warm px-3.5 py-1.5 text-[14px] text-ink">
                   {tag}
                 </li>
               ))}

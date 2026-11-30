@@ -18,18 +18,18 @@ export default function HomePriorities({ data }) {
   const { heading, lede, mix_label, items } = data;
 
   return (
-    <HomeWrap id="priorities" aria-labelledby="priorities-heading" className="scroll-mt-16 bg-paper-warm py-20 max-lg:py-16">
+    <HomeWrap id="priorities" aria-labelledby="priorities-heading" className="scroll-mt-16 bg-paper-warm">
       <HomeSectionHead id="priorities-heading" heading={heading} lede={lede} />
 
-      <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-[18px] p-0 min-[600px]:grid-cols-2 lg:grid-cols-3">
+      <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[600px]:grid-cols-2 lg:grid-cols-3">
         {items.map((item, i) => (
           <Reveal
             key={item.title}
             as="li"
             delay={i % 3}
-            className="flex flex-col rounded-[14px] border border-ink/12 bg-white p-[22px]"
+            className="flex flex-col rounded-[14px] border border-ink/12 bg-white p-5"
           >
-            <Text as="h3" className="m-0 text-[19px] leading-[1.25] font-medium tracking-[-0.02em] text-ink">
+            <Text as="h3" className="m-0 text-[18px] leading-tight font-medium tracking-[-0.02em] text-ink">
               {item.title}
             </Text>
             <Text as="p" className="mt-2.5 mb-4 flex-1 text-[14px] leading-[1.55] text-ink-muted">
@@ -38,7 +38,7 @@ export default function HomePriorities({ data }) {
             {item.mix?.length > 0 && (
               <Box className="border-t border-ink/8 pt-3">
                 {mix_label && (
-                  <Text as="span" className="mb-2 block font-mono text-[9px] leading-[1.4] font-medium uppercase tracking-[0.07em] text-ink-muted">
+                  <Text as="span" className="mb-2 block font-mono text-[10px] leading-[1.4] font-medium uppercase tracking-[0.07em] text-ink-muted">
                     {mix_label}
                   </Text>
                 )}

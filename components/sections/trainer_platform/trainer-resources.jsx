@@ -16,7 +16,7 @@ export default function TrainerResources({ data }) {
   if (!items.length) return null;
 
   return (
-    <Section id="resources" className={SECTION_PADDING} innerClassName={SECTION_WIDTH}>
+    <Section id="resources">
       <SectionHead heading={data.heading} description={data.description} align="start" />
 
       <Box className="grid gap-5 min-[641px]:grid-cols-2 min-[1021px]:grid-cols-3">

@@ -21,7 +21,7 @@ export default function HomeChoose({ data }) {
     <HomeWrap
       id="choose"
       aria-labelledby="choose-heading"
-      className="scroll-mt-16 border-y border-ink/8 bg-white py-20 max-lg:py-16"
+      className="scroll-mt-16 border-y border-ink/8 bg-white"
     >
       <HomeSectionHead id="choose-heading" heading={heading} lede={lede} />
 
@@ -29,7 +29,7 @@ export default function HomeChoose({ data }) {
       <Reveal className="hidden overflow-x-auto md:block">
         <Box
           as="table"
-          className="w-full min-w-[680px] border-collapse overflow-hidden rounded-[12px] border border-ink/12 bg-white text-[14px]"
+          className="w-full min-w-170 border-collapse overflow-hidden rounded-[12px] border border-ink/12 bg-white text-[14px]"
         >
           <thead>
             <tr>
@@ -88,26 +88,26 @@ export default function HomeChoose({ data }) {
         {rows.map((row, i) => (
           <Reveal key={i} as="li" delay={i % 2} className="rounded-[12px] border border-ink/12 bg-white overflow-hidden">
             {/* Navy answer bar */}
-            <Box className="bg-navy px-4 py-3">
+            <Box className="bg-navy p-3">
               <Text as="span" className="mb-1 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-lime">
                 {col_answer}
               </Text>
-              <Text as="p" className="m-0 text-[14px] font-semibold leading-[1.5] text-paper">
+              <Text as="p" className="m-0 text-[14px] font-semibold leading-normal text-paper">
                 {row.answer}
               </Text>
             </Box>
             {/* Question + why */}
             <Box className="px-4 py-3">
-              <Text as="span" className="mb-1 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
+              <Text as="span" className="mb-1 block font-mono text-[8px] font-medium uppercase tracking-[0.07em] text-ink-muted">
                 {col_question}
               </Text>
-              <Text as="p" className="m-0 mb-3 text-[14px] font-medium leading-[1.5] text-ink">
+              <Text as="p" className="m-0 mb-3 text-[14px] font-medium leading-normal text-ink">
                 {row.question}
               </Text>
               <Text as="span" className="mb-1 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
                 {col_why}
               </Text>
-              <Text as="p" className="m-0 text-[13.5px] leading-[1.55] text-ink-muted">
+              <Text as="p" className="m-0 text-[12px] leading-[1.55] text-ink-muted">
                 {row.why}
               </Text>
             </Box>

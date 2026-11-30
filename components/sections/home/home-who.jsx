@@ -17,7 +17,7 @@ export default function HomeWho({ data }) {
   const { heading, lede, items } = data;
 
   return (
-    <HomeWrap id="who" aria-labelledby="who-heading" className="scroll-mt-16 bg-paper-warm py-16 lg:py-16">
+    <HomeWrap id="who" aria-labelledby="who-heading" className="scroll-mt-16 bg-paper-warm">
       {/* The design's own head here (`h2.sh` + `.lead`), not the split head:
           a smaller 38px title with the intro below it. */}
       <Reveal>
@@ -25,16 +25,16 @@ export default function HomeWho({ data }) {
           as="h2"
           id="who-heading"
           heading={heading}
-          className="m-0 max-w-[720px] text-[clamp(30px,3vw,38px)] font-medium leading-[1.08] tracking-[-0.03em] text-ink"
+          className="m-0 max-w-180 text-[clamp(30px,3vw,38px)] font-medium leading-[1.08] tracking-[-0.03em] text-ink"
         />
         {lede && (
-          <Text as="p" className="mt-[18px] mb-0 max-w-[680px] text-base leading-[1.65] text-ink-muted">
+          <Text as="p" className="mt-4 mb-0 max-w-170 text-base leading-[1.65] text-ink-muted">
             {lede}
           </Text>
         )}
       </Reveal>
 
-      <Box as="ul" className="m-0 mt-[30px] grid list-none grid-cols-1 gap-3 p-0 min-[600px]:grid-cols-2 lg:grid-cols-5">
+      <Box as="ul" className="m-0 mt-7 grid list-none grid-cols-1 gap-3 p-0 min-[600px]:grid-cols-2 lg:grid-cols-5">
         {items.map((item, i) => (
           <Reveal
             key={item.label}

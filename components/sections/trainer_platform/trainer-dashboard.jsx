@@ -29,7 +29,7 @@ export default function TrainerDashboard({ data }) {
   if (!items.length) return null;
 
   return (
-    <Section id="dashboard" className={cn("bg-navy text-paper", SECTION_PADDING)} innerClassName={SECTION_WIDTH}>
+    <Section id="dashboard" className={cn("bg-navy text-paper")}>
       <SectionHead heading={data.heading} description={data.description} align="start" dark />
 
       <Box className="grid gap-5 min-[561px]:grid-cols-2 min-[1021px]:grid-cols-4">
@@ -39,12 +39,12 @@ export default function TrainerDashboard({ data }) {
             <Reveal
               key={item.title}
               delay={Math.min(index + 1, 4)}
-              className="rounded-[18px] border border-paper/12 bg-navy-soft px-6.5 py-7.5 transition-[transform,border-color] duration-250 hover:-translate-y-1.5 hover:border-lime/40"
+              className="rounded-[18px] border border-paper/12 bg-navy-soft p-5 lg:p-7 transition-[transform,border-color] duration-250 hover:-translate-y-1.5 hover:border-lime/40"
             >
               <Box className="mb-5.5 grid size-11.5 place-items-center rounded-xl bg-lime text-navy">
                 <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
               </Box>
-              <Text as="p" className="mb-2 font-mono text-[10px] leading-[1.5] tracking-[0.16em] text-lime uppercase">
+              <Text as="p" className="mb-2 font-mono text-[10px] leading-normal tracking-[0.16em] text-lime uppercase">
                 {item.kicker}
               </Text>
               <Text as="h3" className="mb-2.5 text-[18px] leading-[1.3] font-medium text-paper">

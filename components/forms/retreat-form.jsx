@@ -141,7 +141,7 @@ export default function RetreatForm({
                   <Box as="li" key={point.title} className="flex gap-4">
                     {Icon ? <Icon size={22} strokeWidth={1.8} aria-hidden="true" className={cn("mt-0.5 flex-none", ACCENT[accent])} /> : null}
                     <Box>
-                      <Text as="span" className="block font-display text-[17px] font-semibold text-paper">
+                      <Text as="span" className="block font-display text-[16px] font-semibold text-paper">
                         {point.title}
                       </Text>
                       <Text as="span" className="mt-1 block text-[14px] text-paper/65">

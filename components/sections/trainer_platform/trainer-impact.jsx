@@ -9,17 +9,17 @@ import SectionHead, { SECTION_PADDING, SECTION_WIDTH } from "@/components/common
 const pad = (n) => String(n).padStart(2, "0");
 
 /**
- * "Expand the impact" — a framed illustration beside a numbered, ruled list
- * of the community benefits.
+- "Expand the impact" — a framed illustration beside a numbered, ruled list
+- of the community benefits.
  *
- * Design: Join as a Trainer `#impact`, `.impact`, `.imp-list`, `.imp`.
+- Design: Join as a Trainer `#impact`, `.impact`, `.imp-list`, `.imp`.
  */
 export default function TrainerImpact({ data }) {
   const items = data?.items ?? [];
   if (!items.length) return null;
 
   return (
-    <Section id="impact" className={SECTION_PADDING} innerClassName={SECTION_WIDTH}>
+    <Section id="impact">
       <SectionHead heading={data.heading} description={data.description} align="start" />
 
       <Box className="grid items-center gap-10 min-[901px]:grid-cols-[0.9fr_1.1fr] min-[901px]:gap-16">
@@ -38,8 +38,8 @@ export default function TrainerImpact({ data }) {
 
         <Reveal delay={1} className="border-t border-ink/12">
           {items.map((item, index) => (
-            <Box key={item.title} className="grid grid-cols-[44px_1fr] gap-4.5 border-b border-ink/12 py-6.5">
-              <Text as="span" aria-hidden="true" className="pt-1.5 font-mono text-[11px] leading-none tracking-[0.1em] text-olive">
+            <Box key={item.title} className="grid grid-cols-1 gap-4 border-b border-ink/12 py-5 lg:py-6.5 sm:grid-cols-[44px_1fr] sm:gap-4.5">
+              <Text as="span" aria-hidden="true" className="font-mono text-[12px] leading-none tracking-widest text-olive sm:pt-1.5">
                 {pad(index + 1)}
               </Text>
               <Box>
