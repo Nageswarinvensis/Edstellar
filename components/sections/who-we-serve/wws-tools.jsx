@@ -27,7 +27,7 @@ export default function WwsTools({ data }) {
     >
       {/* Section heading */}
       <Reveal>
-        <Box className="mb-10 max-w-[760px]">
+        <Box className="mb-10 max-w-190">
           <RichHeading
             as="h2"
             id="tools-h"
@@ -49,13 +49,13 @@ export default function WwsTools({ data }) {
             delay={ci + 1}
             className={
               ci === 0
-                ? "flex flex-col pr-8 border-r border-paper/[0.12] max-[1200px]:pr-0 max-[1200px]:pb-8 max-[1200px]:border-r-0 max-[1200px]:border-b"
+                ? "flex flex-col pr-8 border-r border-paper/12 max-[1200px]:pr-0 max-[1200px]:pb-8 max-[1200px]:border-r-0 max-[1200px]:border-b"
                 : "flex flex-col pl-8 max-[1200px]:pl-0 max-[1200px]:pt-8"
             }
           >
             <Text
               as="h3"
-              className="m-0 font-display text-[24px] font-bold leading-[1.25] tracking-[-0.02em] text-paper"
+              className="m-0 font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-paper"
             >
               {col.heading}
             </Text>
@@ -68,11 +68,11 @@ export default function WwsTools({ data }) {
               {col.tools.map((tool) => (
                 <Box
                   key={tool.name}
-                  className="flex flex-col rounded-[14px] border border-paper/[0.12] bg-navy-soft p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:shadow-[0_12px_32px_rgba(5,13,26,.6)] max-[600px]:p-5"
+                  className="flex flex-col rounded-[14px] border border-paper/12 bg-navy-soft p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.75 hover:shadow-[0_12px_32px_rgba(5,13,26,.6)] max-[600px]:p-5"
                 >
                   {/* Card top: icon + stage badge */}
                   <Box className="mb-5 flex items-start justify-between gap-3">
-                    <Box className="flex size-[52px] shrink-0 items-center justify-center rounded-[12px] bg-lime/10 text-lime">
+                    <Box className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-lime/10 text-lime">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -80,7 +80,7 @@ export default function WwsTools({ data }) {
                         strokeWidth="1.7"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="size-[26px]"
+                        className="size-6"
                         aria-hidden="true"
                       >
                         {TOOL_ICONS[tool.name] ?? <><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></>}
@@ -88,7 +88,7 @@ export default function WwsTools({ data }) {
                     </Box>
                     <Text
                       as="span"
-                      className="rounded-full border border-paper/[0.22] px-[10px] py-1 text-[12px] font-semibold leading-[1.4] text-paper/72"
+                      className="rounded-full border border-paper/22 px-2.5 py-1 text-[12px] font-semibold leading-[1.4] text-paper/72"
                     >
                       {tool.stage}
                     </Text>
@@ -96,7 +96,7 @@ export default function WwsTools({ data }) {
 
                   <Text
                     as="h4"
-                    className="m-0 mb-2 font-display text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-paper"
+                    className="m-0 mb-2 font-display text-[20px] font-bold leading-tight tracking-[-0.02em] text-paper"
                   >
                     {tool.name}
                   </Text>
@@ -107,7 +107,7 @@ export default function WwsTools({ data }) {
                   {tool.href && (
                     <Link
                       href={tool.href}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-lime no-underline hover:underline hover:underline-offset-[4px]"
+                      className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-lime no-underline hover:underline hover:underline-offset-4"
                     >
                       Explore {tool.name}
                       <svg
@@ -117,7 +117,7 @@ export default function WwsTools({ data }) {
                         strokeWidth="1.7"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="size-4 transition-transform duration-200 hover:translate-x-[3px]"
+                        className="size-4 transition-transform duration-200 hover:translate-x-0.75"
                         aria-hidden="true"
                       >
                         <path d="M5 12h14M13 6l6 6-6 6" />

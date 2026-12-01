@@ -30,8 +30,8 @@ export default function WwsHero({ data }) {
         <Box className="min-w-0">
           {data.eyebrow && (
             <Reveal>
-              <Text as="p" className="mb-4 flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
-                <span className="inline-block h-[2px] w-6 bg-lime" aria-hidden="true" />
+              <Text as="p" className="mb-4 flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-widest text-ink-muted">
+                <span className="inline-block h-0.5 w-6 bg-lime" aria-hidden="true" />
                 {data.eyebrow}
               </Text>
             </Reveal>
@@ -70,7 +70,7 @@ export default function WwsHero({ data }) {
               <Box as="ul" className="mt-5 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0">
                 {data.trustBar.map((item) => (
                   <Box as="li" key={item} className="flex items-center gap-1.5">
-                    <span className="size-[5px] rounded-full bg-lime" aria-hidden="true" />
+                    <span className="size-1 rounded-full bg-lime" aria-hidden="true" />
                     <Text as="span" className="font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-ink-muted">
                       {item}
                     </Text>
@@ -83,7 +83,7 @@ export default function WwsHero({ data }) {
 
         {/* Jump-to card */}
         <Reveal delay={2}>
-          <Box className="rounded-2xl border border-ink/12 bg-white p-5 shadow-[0_2px_16px_rgba(10,22,40,.07)] min-[901px]:ml-auto min-[901px]:max-w-[460px]">
+          <Box className="rounded-2xl border border-ink/12 bg-white p-5 shadow-[0_2px_16px_rgba(10,22,40,.07)] min-[901px]:ml-auto min-[901px]:max-w-115">
             {/* Card header */}
             <Box className="mb-4 flex items-center justify-between">
               <Text as="span" className="font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-ink-muted">

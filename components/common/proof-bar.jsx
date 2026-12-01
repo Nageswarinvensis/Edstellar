@@ -164,7 +164,7 @@ function ProofBar({
         className={cn(
           className,
           "flex flex-wrap items-center gap-2 rounded-[20px] bg-navy px-8.5 py-5.5 shadow-lift",
-          "max-[601px]:gap-[18px] max-[601px]:px-[22px] max-[601px]:py-[18px]",
+          "max-[601px]:gap-4.5 max-[601px]:px-5.5 max-[601px]:py-4.5",
         )}
       >
         {stats.map((stat, index) => (

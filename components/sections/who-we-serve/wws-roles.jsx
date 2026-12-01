@@ -6,7 +6,7 @@ import RichHeading from "@/components/common/rich-heading";
 
 function RoleCard({ card }) {
   return (
-    <Box className="flex flex-col rounded-2xl border border-ink/10 bg-white p-6">
+    <Box className="flex flex-col rounded-2xl border border-ink/10 bg-white p-5 lg:p-6">
       {/* Chip */}
       <Text as="span" className="mb-3 inline-block self-start rounded-md bg-paper-warm px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
         {card.chip}
@@ -18,7 +18,7 @@ function RoleCard({ card }) {
       </Text>
 
       {/* Goal + desc */}
-      <Text as="p" className="mb-5 flex-1 text-[14.5px] leading-[1.6] text-ink">
+      <Text as="p" className="mb-5 flex-1 text-[14px] leading-[1.6] text-ink">
         <strong>{card.goal}</strong>{" "}
         <Text as="span" className="text-ink-muted">{card.desc}</Text>
       </Text>
@@ -36,7 +36,7 @@ function RoleCard({ card }) {
               title={link.title}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] font-medium text-ink underline decoration-olive underline-offset-2 transition-colors hover:text-olive"
+              className="text-[12px] font-medium text-ink underline decoration-olive underline-offset-2 transition-colors hover:text-olive"
             >
               {link.label}
             </Link>
@@ -57,10 +57,10 @@ export default function WwsRoles({ data }) {
     <Section
       id="roles"
       aria-labelledby="roles-h"
-      className="scroll-mt-20 bg-paper py-16 lg:py-20"
+      className="scroll-mt-20 bg-paper"
     >
       {/* Split heading */}
-      <Box className="mb-14 grid gap-10 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-start">
+      <Box className="mb-8 lg:mb-14 grid gap-7 lg:gap-10 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-start">
         <RichHeading
           as="h2"
           id="roles-h"

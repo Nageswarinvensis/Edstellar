@@ -22,10 +22,10 @@ export default function WwsCtaBand({ data }) {
         <Box className="flex max-[900px]:justify-start min-[901px]:justify-end">
           <a
             href={data.btn.href}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-ink px-7 text-[14px] font-semibold text-lime transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(10,22,40,.12)]"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-ink px-7 text-[14px] font-semibold text-lime transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(10,22,40,.12)]"
           >
             {data.btn.text}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-[18px]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-4.5" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>

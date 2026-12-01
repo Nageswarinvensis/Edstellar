@@ -11,7 +11,7 @@ export default function WwsCompare({ data }) {
     <Section
       id="compare"
       aria-labelledby="compare-h"
-      className="scroll-mt-20 bg-white py-16 lg:py-20"
+      className="scroll-mt-20 bg-white"
     >
       {/* Split heading */}
       <Box className="mb-10 grid gap-6 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-end">
@@ -30,7 +30,7 @@ export default function WwsCompare({ data }) {
       <Box className="overflow-x-auto">
         <Box
           as="table"
-          className="w-full min-w-[700px] border-collapse text-left"
+          className="w-full min-w-175 border-collapse text-left"
           aria-label="How Edstellar adapts to each organization type"
         >
           <caption className="sr-only">
@@ -61,7 +61,7 @@ export default function WwsCompare({ data }) {
                 <Box as="td" className="px-4 py-4 text-[14px] leading-[1.4] text-olive">
                   {row.size}
                 </Box>
-                <Box as="td" className="px-4 py-4 text-[14px] leading-[1.5] text-ink">
+                <Box as="td" className="px-4 py-4 text-[14px] leading-normal text-ink">
                   {row.firstStep}
                 </Box>
                 <Box as="td" className="px-4 py-4 text-[14px] font-semibold leading-[1.4] text-ink">
@@ -75,7 +75,7 @@ export default function WwsCompare({ data }) {
 
       {/* Footnote */}
       {data.footnote && (
-        <Text as="p" className="mt-4 text-[12.5px] italic leading-[1.5] text-ink-muted">
+        <Text as="p" className="mt-4 text-[12.5px] italic leading-normal text-ink-muted">
           {data.footnote}
         </Text>
       )}
