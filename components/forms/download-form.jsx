@@ -50,7 +50,7 @@ export default function DownloadForm({
         ? { email: "Please enter email address." }
         : {}),
       ...(!company.trim() ? { company: "Enter your company name." } : {}),
-      ...(!/^\+?[\d\s()-]+$/.test(phone.trim()) || phone.replace(/\D/g, "").length < 6
+      ...(phone.length < 6
         ? { phone: "Enter a valid phone number." }
         : {}),
     };
@@ -131,11 +131,17 @@ export default function DownloadForm({
         id={`${idPrefix}-phone`}
         label="Phone number"
         type="tel"
-        inputMode="tel"
+        inputMode="numeric"
         autoComplete="tel"
-        placeholder="+91 98765 43210"
+        placeholder="919876543210"
         value={phone}
-        onChange={setPhone}
+        // Digits only: a non-digit key is blocked before it reaches the
+        // field, and anything else pasted or autofilled is stripped.
+        onKeyDown={(event) => {
+          if (event.ctrlKey || event.metaKey || event.altKey) return;
+          if (event.key.length === 1 && !/\d/.test(event.key)) event.preventDefault();
+        }}
+        onChange={(value) => setPhone(value.replace(/\D/g, ""))}
         error={fieldErrors.phone}
         className="mt-3"
       />

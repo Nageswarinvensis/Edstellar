@@ -107,19 +107,71 @@
       var d = iti ? iti.getSelectedCountryData().dialCode : "";
       H("phone_dial_code").value = d ? "+" + d : "";
     }
+    /* Phone: digits only. Anything else typed or pasted (letters, spaces,
+       + - ( ) …) is dropped as it arrives; the dial code sits beside the
+       field. Capture phase on the form, so it runs before intl-tel-input's
+       own input handler sees the value. */
+    function cleanPhone(v){ return v.replace(/\D/g, ""); }
+    /* Block a non-digit key before it reaches the field (keydown for
+       keyboards; beforeinput for mobile keyboards, whose keydown has no
+       key). Shortcuts (Ctrl/Cmd+A, C, V…) and keys like Backspace pass. */
+    form.addEventListener("keydown", function(e){
+      if (e.target !== phone || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key && e.key.length === 1 && !/\d/.test(e.key)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    form.addEventListener("beforeinput", function(e){
+      if (e.target !== phone || !e.data) return;
+      // Nothing numeric in it: refuse. Mixed text (a paste, a keyboard
+      // suggestion) goes in and the input handler below keeps its digits.
+      if (!/\d/.test(e.data)) e.preventDefault();
+    }, true);
+    form.addEventListener("input", function(e){
+      if (e.target !== phone) return;
+      var v = phone.value, clean = cleanPhone(v);
+      if (clean === v) return;
+      var caret = phone.selectionStart == null ? clean.length : cleanPhone(v.slice(0, phone.selectionStart)).length;
+      phone.value = clean;
+      try { phone.setSelectionRange(caret, caret); } catch(_){}
+    }, true);
+
+    function dropdownIso(){
+      var o = cSel.options[cSel.selectedIndex];
+      return (o && o.getAttribute("data-iso")) || "";
+    }
     cSel.addEventListener("change", function(){
-      var o = cSel.options[cSel.selectedIndex], iso = o && o.getAttribute("data-iso");
+      var iso = dropdownIso();
       if (iti && iso) { try { iti.setCountry(iso); } catch(_){} }
       setDial();
     });
     loadIti().then(function(intlTelInput){
       iti = intlTelInput(phone, {
-        initialCountry: "us",
+        // The script loads from a CDN, so the visitor may already have picked
+        // a country by now — start the flag there, not on the US. (Starting
+        // on the US turned an Indian "7676…" into +1 767, Dominica.)
+        initialCountry: dropdownIso() || "us",
         countryOrder: PREFERRED,
         separateDialCode: true,
         autoPlaceholder: "off"
       });
+      /* Keep the chosen country while digits are typed. intl-tel-input
+         re-guesses it from the number's area code (US "767…" → Dominica);
+         the country changes only when picked from the dropdown or the flag
+         menu, or when a full "+…" number is entered. `typing` is set in the
+         capture phase, before the library's own input handler runs. */
+      var typing = false, reverting = false, wrap = phone.parentNode;
+      wrap.addEventListener("input", function(e){ if (e.target === phone) typing = true; }, true);
+      phone.addEventListener("input", function(){
+        typing = false;
+        var want = dropdownIso() || "us";
+        if (want && phone.value.trim().charAt(0) !== "+" && iti.getSelectedCountryData().iso2 !== want) {
+          reverting = true;
+          try { iti.setCountry(want); } catch(_){}
+          reverting = false;
+          setDial();
+        }
+      });
       phone.addEventListener("countrychange", function(){
+        if (reverting || (typing && phone.value.trim().charAt(0) !== "+")) return;
         var iso = iti.getSelectedCountryData().iso2, name = byIso[iso];
         if (name && cSel.value !== name) { cSel.value = name; clearBad("country"); }
         setDial();
