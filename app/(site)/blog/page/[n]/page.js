@@ -18,6 +18,9 @@ export async function generateStaticParams() {
   return [];
 }
 
+// Same title and description as `/blog` (page 1): these pages are noindex,
+// so they never appear in search, and the page number adds nothing.
+const TITLE = "Edstellar Blog: Insights for HR, L&D and Business Leaders";
 const DESCRIPTION =
   "Read the Edstellar blog for practical insights on developing people, skills and teams. Explore guides, frameworks and workplace trends for HR, L&D and business leaders.";
 
@@ -30,8 +33,9 @@ export async function generateMetadata({ params }) {
   // set nofollow, so `robots` is set here.
   return {
     ...buildMetadata({
-      title: `Blog – Page ${page}`,
-      description: `${DESCRIPTION} Page ${page}.`,
+      title: TITLE,
+      absoluteTitle: true,
+      description: DESCRIPTION,
       path: `/blog/page/${page}`,
     }),
     robots: { index: false, follow: true },
@@ -55,8 +59,8 @@ export default async function BlogIndexPagedPage({ params }) {
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         "url": pageUrl,
-        "name": `Blog – Page ${page}`,
-        "description": `${DESCRIPTION} Page ${page}.`,
+        "name": TITLE,
+        "description": DESCRIPTION,
         "inLanguage": "en-US"
       }} />
       <BlogMainPageContent

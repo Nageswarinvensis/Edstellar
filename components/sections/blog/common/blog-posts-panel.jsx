@@ -32,11 +32,12 @@ const SEARCH_DEBOUNCE_MS = 400;
  * `${basePath}/page/${n}` after (TASTE.md §2.5):
  * - the controls are `<a href>`s in the HTML, so crawlers walk every page,
  *   but a plain click is intercepted and swaps in place;
- * - the address bar follows (`history.pushState`), so the URL can be shared
- *   and reloads to the same page; Back/Forward (`popstate`) swap in place;
+ * - the address bar does NOT change on a click (no `pushState`): the page
+ *   URLs are for crawlers only, so a visitor stays on `basePath` (or the
+ *   page URL they landed on) while paging;
  * - while a search is active its pagination is buttons with no URL, since
- *   search results are not pages, and clearing it returns to the page the
- *   URL names.
+ *   search results are not pages, and clearing it returns to the page that
+ *   was showing.
  * With `allPostsInHtml` (category and author pages) there are no page URLs: the server
  * sends EVERY post as `initialPosts`, all of them are rendered, and cards
  * off the current page are `hidden` — crawlers see every post in the page
@@ -90,11 +91,9 @@ export default function BlogPostsPanel({
   const inHtmlMode = allPostsInHtml && !query.trim();
   const perPage = initialPagination?.per_page || 12;
 
-  // The listing page the URL names (only meaningful with `basePath`).
+  // The listing page currently shown (only meaningful with `basePath`);
+  // clearing a search returns to it.
   const listingPage = useRef(initialPagination?.current_page ?? 1);
-  // The page title as the server rendered it for this page, minus any
-  // " – Page N", so in-place paging can keep the tab title in step.
-  const baseTitle = useRef(null);
 
   function showListingPage(n) {
     listingPage.current = n;
@@ -105,49 +104,11 @@ export default function BlogPostsPanel({
     } else {
       load(n, "");
     }
-    if (baseTitle.current) {
-      document.title =
-        n === 1
-          ? baseTitle.current
-          : baseTitle.current.replace(/( \| [^|]+)?$/, ` – Page ${n}$1`);
-    }
   }
 
+  // Page URLs exist only in the HTML, for crawlers; a click never puts them
+  // in the address bar.
   const listingHref = (n) => (n === 1 ? basePath : `${basePath}/page/${n}`);
-
-  // The page number in the address bar, or null when it is not one of this
-  // listing's URLs.
-  function pageFromUrl() {
-    const { pathname } = window.location;
-    if (pathname.replace(/\/page\/\d+\/?$/, "").replace(/\/$/, "") !== basePath) {
-      return null;
-    }
-    const match = pathname.match(/\/page\/(\d+)\/?$/);
-    return match ? Number(match[1]) : 1;
-  }
-
-  useEffect(() => {
-    if (!basePath) return;
-    baseTitle.current = document.title.replace(/ – Page \d+/, "");
-
-    // Returning to a pushed URL from another page (Back from a post), Next
-    // restores this route with the posts the server first sent — load the
-    // page the URL actually names.
-    const urlPage = pageFromUrl();
-    if (urlPage && urlPage !== listingPage.current) showListingPage(urlPage);
-
-    // Back/Forward between page URLs this panel pushed: swap in place.
-    function onPopState() {
-      const page = pageFromUrl();
-      if (!page) return;
-      setQuery("");
-      showListingPage(page);
-    }
-
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basePath]);
 
   // Debounced live search — an empty/whitespace-only query is not a filter
   // (see `getBlogMain`), so clearing the box restores the unfiltered list
@@ -194,7 +155,6 @@ export default function BlogPostsPanel({
     }
 
     if (basePath && !query.trim()) {
-      window.history.pushState(null, "", listingHref(n));
       showListingPage(n);
       return;
     }

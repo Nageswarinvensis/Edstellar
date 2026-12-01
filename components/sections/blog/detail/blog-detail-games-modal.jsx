@@ -286,10 +286,10 @@ export default function BlogDetailGamesModal() {
 
   return (
     <div className="fs-modal" id="fsModal" aria-hidden="true">
-      <div className="fs-shell" role="dialog" aria-modal="true">
+      <div className="fs-shell" role="dialog" aria-modal="true" aria-labelledby="fsTitle">
         <div className="fs-head">
           <div>
-            <h2 className="fs-title" id="fsTitle" />
+            <p className="fs-title" id="fsTitle" />
             <p className="fs-sub" id="fsSub">
               Click the demo to advance · Arrow keys work too · Esc to close
             </p>
