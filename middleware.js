@@ -190,9 +190,14 @@ async function guardListingPage(request, rawPage) {
   }
 
   const cmsUrl = `${CMS_BASE}/api/v2/blog?page=${rawPage}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CMS_TIMEOUT_MS);
 
   try {
-    const res = await fetch(cmsUrl, { headers: { Accept: "application/json" } });
+    const res = await fetch(cmsUrl, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
 
     if (res.status === 404) return notFoundResponse(request);
     if (!res.ok) return withNoindexOnPreview(NextResponse.next());
@@ -203,7 +208,10 @@ async function guardListingPage(request, rawPage) {
       return notFoundResponse(request);
     }
   } catch {
-    // CMS unreachable — fail open; the page has its own guard.
+    // CMS unreachable or slower than CMS_TIMEOUT_MS — fail open; the page
+    // has its own guard.
+  } finally {
+    clearTimeout(timer);
   }
   return withNoindexOnPreview(NextResponse.next());
 }
@@ -215,6 +223,110 @@ function withNoindexOnPreview(response) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return response;
+}
+
+/** How long the CMS's answer about a path is trusted before asking again —
+ * the same window as the pages' ISR `revalidate = 300`. */
+const VERDICT_TTL_MS = 5 * 60 * 1000;
+
+/** Most paths remembered per server process. The oldest goes first, so the
+ * cache cannot grow without bound. */
+const VERDICT_CACHE_MAX = 5000;
+
+/** A CMS lookup slower than this fails open, so a slow CMS cannot stall
+ * every page behind it. */
+const CMS_TIMEOUT_MS = 3000;
+
+/** pathname → { verdict, expiresAt }. Per process; not shared between PM2
+ * instances, which is fine — each asks the CMS at most once per path per
+ * TTL. */
+const verdicts = new Map();
+
+function rememberedVerdict(pathname) {
+  const entry = verdicts.get(pathname);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    verdicts.delete(pathname);
+    return null;
+  }
+  return entry.verdict;
+}
+
+function remember(pathname, verdict) {
+  if (verdicts.size >= VERDICT_CACHE_MAX) {
+    verdicts.delete(verdicts.keys().next().value);
+  }
+  verdicts.set(pathname, { verdict, expiresAt: Date.now() + VERDICT_TTL_MS });
+}
+
+/**
+ * Asks the CMS what it knows about a path and reduces the answer to a
+ * verdict: { kind: "pass" | "gone" | "missing" } or
+ * { kind: "redirect", sitePath }. Returns null when the CMS could not
+ * answer (5xx, timeout, network error) — never remembered, fails open.
+ *
+ * Only the status and final URL are needed, so the body is cancelled
+ * rather than downloaded.
+ */
+async function lookUpCms(cmsUrl) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CMS_TIMEOUT_MS);
+
+  try {
+    // Default redirect:"follow" works in both edge and Node.js runtimes.
+    // redirect:"manual" returns an opaque response (status=0) in edge runtime,
+    // making it impossible to read the status or Location header.
+    const res = await fetch(cmsUrl, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    await res.body?.cancel();
+
+    // 410 is never followed; read it directly.
+    if (res.status === 410) return { kind: "gone" };
+
+    // Next.js edge runtime never sets res.redirected even when a redirect was
+    // followed; compare the final URL against the requested one instead.
+    const followed = new URL(res.url).href !== new URL(cmsUrl).href;
+    if (followed) {
+      const sitePath = sitePathFromCmsUrl(res.url);
+      return sitePath ? { kind: "redirect", sitePath } : { kind: "pass" };
+    }
+
+    if (res.status === 404) return { kind: "missing" };
+    if (res.ok) return { kind: "pass" };
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Turns a verdict into the response. A null verdict fails open. */
+function respondTo(verdict, request, pathname, search) {
+  if (verdict?.kind === "gone") {
+    // Rewrite to the branded /gone page while preserving the 410 status so
+    // crawlers de-index the URL.
+    return withNoindexOnPreview(
+      NextResponse.rewrite(new URL("/gone", request.url), { status: 410 })
+    );
+  }
+
+  if (verdict?.kind === "redirect") {
+    const dest = new URL(verdict.sitePath, request.url);
+    dest.search = search; // preserve query string
+    return withNoindexOnPreview(NextResponse.redirect(dest, { status: 301 }));
+  }
+
+  // Gone from the CMS (and not redirected) — a real 404 now, whatever the
+  // page cache holds. Checked only for a direct 404: a redirect's target
+  // can itself answer 404 and must still redirect.
+  if (verdict?.kind === "missing" && cmsMissingIs404(pathname)) {
+    return notFoundResponse(request);
+  }
+
+  return withNoindexOnPreview(NextResponse.next());
 }
 
 export async function middleware(request) {
@@ -243,11 +355,12 @@ export async function middleware(request) {
     return guardListingPage(request, listingPage[1]);
   }
 
-  // Skip Next.js internals, static assets, and API routes.
+  // Skip Next.js internals, static assets (including the platform pages'
+  // `public/*.html`), and API routes — none of them has a CMS record.
   if (
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/api/") ||
-    /\.(ico|png|jpg|jpeg|svg|webp|avif|gif|css|js|woff2?|ttf|otf|map)$/.test(pathname)
+    /\.(ico|png|jpg|jpeg|svg|webp|avif|gif|css|js|woff2?|ttf|otf|map|html|txt|xml|pdf)$/.test(pathname)
   ) {
     return NextResponse.next();
   }
@@ -255,56 +368,32 @@ export async function middleware(request) {
   const cmsUrl = getCmsUrl(pathname);
   if (!cmsUrl) return withNoindexOnPreview(NextResponse.next());
 
-  try {
-    // Default redirect:"follow" works in both edge and Node.js runtimes.
-    // redirect:"manual" returns an opaque response (status=0) in edge runtime,
-    // making it impossible to read the status or Location header.
-    const res = await fetch(cmsUrl, {
-      headers: { Accept: "application/json" },
-    });
-
-    // 410 Gone — rewrite to the branded /gone page while preserving the 410
-    // status so crawlers de-index the URL. 410 is not a redirect so it is
-    // never followed; we read it directly from the response.
-    if (res.status === 410) {
-      return withNoindexOnPreview(
-        NextResponse.rewrite(new URL("/gone", request.url), { status: 410 })
-      );
-    }
-
-    // No redirect was followed — 200 or 404, pass through to the page renderer.
-    // Next.js edge runtime never sets res.redirected even when a redirect was
-    // followed; compare the final URL against the requested one instead.
-    const followed = new URL(res.url).href !== new URL(cmsUrl).href;
-    if (!followed) {
-      // Gone from the CMS (and not redirected) — a real 404 now, whatever the
-      // page cache holds. The rewrite target matches no route, so Next
-      // renders the site's 404 page. Checked only here: a redirect's target
-      // can itself answer 404 and must still redirect.
-      if (res.status === 404 && cmsMissingIs404(pathname)) {
-        return withNoindexOnPreview(
-          NextResponse.rewrite(new URL("/__not-found", request.url), { status: 404 })
-        );
-      }
-      return withNoindexOnPreview(NextResponse.next());
-    }
-
-    // A redirect was followed. res.url is the final CMS URL after all hops;
-    // reverse-map it to the site path and issue a permanent 301.
-    const sitePath = sitePathFromCmsUrl(res.url);
-    if (!sitePath) return withNoindexOnPreview(NextResponse.next());
-
-    const dest = new URL(sitePath, request.url);
-    dest.search = search; // preserve query string
-    return withNoindexOnPreview(NextResponse.redirect(dest, { status: 301 }));
-  } catch {
-    // CMS unreachable — fail open, pass through to the page renderer.
-    return withNoindexOnPreview(NextResponse.next());
+  let verdict = rememberedVerdict(pathname);
+  if (verdict === null) {
+    verdict = await lookUpCms(cmsUrl);
+    if (verdict !== null) remember(pathname, verdict);
   }
+
+  return respondTo(verdict, request, pathname, search);
 }
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
+    {
+      source:
+        "/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml).*)",
+      // Router prefetches skip the middleware entirely. A prefetch only warms
+      // the client router for an on-screen link; asking the CMS for each one
+      // is what turned one crawler into ~2,000 CMS calls a minute on 1 Dec
+      // 2026. Full loads and real navigations (RSC without the prefetch
+      // header) are still checked. This has to be done here, not with a
+      // header check inside `middleware()`: Next 15 deletes the RSC and
+      // `Next-Router-Prefetch` headers from the request middleware sees
+      // (next/dist/server/web/adapter.js), so such a check never matches.
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
   ],
 };
