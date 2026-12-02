@@ -522,7 +522,10 @@ export default function ChangeFrameworks({ data }) {
       </Box>
 
       <Reveal delay={2}>
+        {/* `hiddenUntilFound` keeps closed panels in the HTML (as the FAQ
+            does), so every framework's content is crawlable. */}
         <Accordion
+          hiddenUntilFound
           defaultValue={items[0] ? [items[0].id] : []}
           className="mx-auto flex max-w-[970px] flex-col gap-3"
         >

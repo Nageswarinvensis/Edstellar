@@ -206,7 +206,7 @@ export default function LdFormats({ data }) {
                   <th
                     key={column}
                     scope="col"
-                    className={`${COLUMN_WIDTHS[index] ?? ""} border-b border-ink/12 bg-paper-warm px-4.5 py-3.5 text-left font-mono text-[10px] leading-[1.7] font-bold tracking-[0.1em] text-ink-muted uppercase`}
+                    className={`${COLUMN_WIDTHS[index] ?? ""} border-b border-ink/12 bg-paper-warm px-4.5 py-3.5 text-left font-mono text-[10px] leading-[1.7] font-medium tracking-[0.1em] text-ink-muted uppercase`}
                   >
                     {column}
                   </th>

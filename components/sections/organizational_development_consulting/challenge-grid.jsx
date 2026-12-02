@@ -51,7 +51,7 @@ export default function ChallengeGrid({ data }) {
               <Box className="mb-3 flex items-center gap-3">
                 <Text
                   as="span"
-                  className="font-mono text-[13px] leading-none font-semibold text-navy opacity-40"
+                  className="font-mono text-[13px] leading-none font-medium text-navy opacity-40"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </Text>

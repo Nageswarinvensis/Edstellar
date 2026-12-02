@@ -297,7 +297,7 @@ export default function CurriculumModules({ modules, topic }) {
                   <Text
                     as="span"
                     className={cn(
-                      "mb-3.5 inline-block rounded-[5px] px-2.25 py-1 font-mono text-[9.5px] font-semibold tracking-[0.1em] uppercase",
+                      "mb-3.5 inline-block rounded-[5px] px-2.25 py-1 font-mono text-[9.5px] font-medium tracking-[0.1em] uppercase",
                       BAND_CLASSES[module.learning_phase.toLowerCase()],
                     )}
                   >

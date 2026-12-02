@@ -142,7 +142,7 @@ export function HubTopPrograms({ data }) {
       <Box className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {data.items.map((item, i) => (
           <Reveal key={item.label} delay={i * 0.04} className={cn(CARD, "flex flex-col gap-3 p-5")}>
-            <Text as="span" className={cn("inline-block self-start rounded px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] uppercase", TAG_STYLE[item.tag] ?? "bg-ink/8 text-ink")}>
+            <Text as="span" className={cn("inline-block self-start rounded px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.1em] uppercase", TAG_STYLE[item.tag] ?? "bg-ink/8 text-ink")}>
               {item.tag}
             </Text>
             <Text as="h3" className="flex-1 text-[15px] font-semibold leading-snug">
@@ -448,7 +448,7 @@ export function HubDelivery({ data }) {
             Delivered in 10+ languages, including
           </Text>
           {data.languages.map((lang) => (
-            <Text key={lang} as="span" className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-ink">
+            <Text key={lang} as="span" className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-ink">
               {lang}
             </Text>
           ))}

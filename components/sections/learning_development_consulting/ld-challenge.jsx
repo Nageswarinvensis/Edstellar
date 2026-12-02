@@ -45,7 +45,7 @@ export default function LdChallenge({ data }) {
             <Box className="flex items-baseline gap-5.5 border-b border-ink/12 py-6 max-[760px]:gap-4 max-[760px]:py-5">
               <Text
                 as="span"
-                className="min-w-7 font-mono text-[15px] leading-none font-semibold text-navy opacity-40"
+                className="min-w-7 font-mono text-[15px] leading-none font-medium text-navy opacity-40"
               >
                 {String(index + 1).padStart(2, "0")}
               </Text>

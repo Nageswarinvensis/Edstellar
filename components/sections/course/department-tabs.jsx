@@ -41,7 +41,7 @@ function ColumnLabel({ className, children }) {
     <Text
       as="p"
       className={cn(
-        "mb-3.75 font-mono text-[10.5px] font-semibold tracking-[0.12em] uppercase",
+        "mb-3.75 font-mono text-[10.5px] font-medium tracking-[0.12em] uppercase",
         className,
       )}
     >
@@ -73,7 +73,7 @@ export default function DepartmentTabs({ departments, topic }) {
       <Box className="flex items-center gap-6 border-b border-ink/12 bg-paper px-7.5 py-4.5 max-md:flex-col max-md:items-start max-md:gap-3 max-sm:px-5">
         <Text
           as="span"
-          className="flex-none font-mono text-[10.5px] font-semibold tracking-[0.12em] text-ink-muted uppercase"
+          className="flex-none font-mono text-[10.5px] font-medium tracking-[0.12em] text-ink-muted uppercase"
         >
           Explore by Function/Department/Teams
         </Text>

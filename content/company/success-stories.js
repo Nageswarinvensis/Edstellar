@@ -107,28 +107,8 @@ export const SUCCESS_STORIES_PAGE = {
 
   clients: {
     label: "Clients We've Empowered Globally",
-    logos: [
-      "vesuvius",
-      "vedanta",
-      "solflare",
-      "cenovus-energy",
-      "transunion",
-      "s-p-global",
-      "cloyes",
-      "renishaw",
-      "zs-associates",
-      "daund-sugar",
-      "tadmur-holding",
-      "medsynaptic",
-      "eviden",
-      "wiredscore",
-      "artha-bharat",
-      "kns-express",
-      "agratas",
-      "pcapi",
-      "assetz-property-group",
-      "silverline",
-    ],
+    // Logos: the home page's list (`content/home.json` `clients.logos`),
+    // applied in lib/content/success-stories.js.
   },
 
   stories: {

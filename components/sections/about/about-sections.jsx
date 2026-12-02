@@ -127,7 +127,7 @@ export function AboutJourney({ data }) {
                 </Box>
                 {/* Content */}
                 <Box className="pb-7">
-                  <Text as="span" className="font-mono text-[11px] font-semibold tracking-[0.14em] text-olive uppercase">
+                  <Text as="span" className="font-mono text-[11px] font-medium tracking-[0.14em] text-olive uppercase">
                     {item.year}
                   </Text>
                   <Text as="p" className="mt-1 text-[15.5px] leading-[1.6] text-ink">
