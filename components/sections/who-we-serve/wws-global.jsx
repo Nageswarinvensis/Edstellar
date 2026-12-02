@@ -28,7 +28,7 @@ export default function WwsGlobal({ data }) {
     >
       {/* xhead: heading left, lede right */}
       <Reveal>
-        <Box className="mb-12 grid gap-6 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.15fr_1fr] min-[901px]:items-end">
+        <Box className="mb-8 lg:mb-12 grid gap-6 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.15fr_1fr] min-[901px]:items-end">
           <RichHeading
             as="h2"
             id="global-h"
@@ -57,7 +57,7 @@ export default function WwsGlobal({ data }) {
               {data.scale.map(({ heading, lo, hi, icon }) => (
                 <Box
                   key={heading}
-                  className="flex items-start gap-4 rounded-[14px] border border-paper/[0.12] bg-navy-soft px-6 py-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(5,13,26,.5)]"
+                  className="flex items-start gap-4 rounded-[14px] border border-paper/12 bg-navy-soft p-5 lg:p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(5,13,26,.5)]"
                 >
                   <Box className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-lime/10 text-lime">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
@@ -65,19 +65,19 @@ export default function WwsGlobal({ data }) {
                     </svg>
                   </Box>
                   <Box className="min-w-0 flex-1">
-                    <Text as="h4" className="m-0 mb-[14px] font-display text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-paper">
+                    <Text as="h4" className="m-0 mb-3 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-paper">
                       {heading}
                     </Text>
                     {/* Gradient bar */}
                     <Box
-                      className="relative mx-[7px] h-[6px] rounded-full bg-gradient-to-r from-lime/22 to-lime"
+                      className="relative mx-1.75 h-1.5 rounded-full bg-linear-to-r from-lime/22 to-lime"
                       role="img"
                       aria-label={`${heading}: from ${lo} to ${hi}`}
                     >
                       {/* Lo end dot */}
-                      <Box className="absolute left-0 top-1/2 size-[14px] rounded-full border-2 border-paper/60 bg-navy-soft" style={{ transform: "translate(-50%,-50%)" }} />
+                      <Box className="absolute left-0 top-1/2 size-3 rounded-full border-2 border-paper/60 bg-navy-soft" style={{ transform: "translate(-50%,-50%)" }} />
                       {/* Hi end dot */}
-                      <Box className="absolute right-0 top-1/2 size-[14px] rounded-full border-2 border-ink bg-lime shadow-[0_0_0_2px_#c8f135]" style={{ transform: "translate(50%,-50%)" }} />
+                      <Box className="absolute right-0 top-1/2 size-3 rounded-full border-2 border-ink bg-lime shadow-[0_0_0_2px_#c8f135]" style={{ transform: "translate(50%,-50%)" }} />
                     </Box>
                     <Box className="mt-3 flex justify-between gap-3 text-[14px] text-paper/72">
                       <span>{lo}</span>
@@ -90,7 +90,7 @@ export default function WwsGlobal({ data }) {
           </Box>
 
           {/* Right: world map */}
-          <Box className="flex flex-col justify-center gap-4 rounded-[14px] border border-paper/[0.12] bg-navy-deep p-6">
+          <Box className="flex flex-col justify-center gap-4 rounded-[14px] border border-paper/12 bg-navy-deep p-5 lg:p-6">
             <Box aria-label="World map showing Edstellar delivery locations" className="overflow-hidden rounded-xl">
               <style>{`
                 @keyframes wws-hub-pulse {
@@ -139,7 +139,7 @@ export default function WwsGlobal({ data }) {
             <Box
               as="li"
               key={mode.label}
-              className="flex items-start gap-[14px] rounded-[14px] border border-paper/[0.12] px-5 py-4"
+              className="flex items-start gap-3 rounded-[14px] border border-paper/12 px-5 py-4"
             >
               <Box className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-lime/10 text-lime">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">

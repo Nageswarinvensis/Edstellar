@@ -5,7 +5,7 @@ import RichHeading from "@/components/common/rich-heading";
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 size-[18px] shrink-0 text-olive" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 size-4.5 shrink-0 text-olive" aria-hidden="true">
       <circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" />
     </svg>
   );
@@ -38,7 +38,7 @@ function OrgCard({ type }) {
           <Text as="p" className="mb-1 font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
             Common problem
           </Text>
-          <Text as="p" className="m-0 text-[13px] leading-[1.5] text-ink">
+          <Text as="p" className="m-0 text-[13px] leading-normal text-ink">
             {type.problem}
           </Text>
         </Box>
@@ -119,7 +119,7 @@ export default function WwsOrgExplorer({ data }) {
     <Section
       id="types"
       aria-labelledby="types-h"
-      className="scroll-mt-20 bg-paper py-16 lg:py-20"
+      className="scroll-mt-20 bg-paper"
     >
       {/* Split heading */}
       <Box className="mb-10 grid gap-6 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-end">

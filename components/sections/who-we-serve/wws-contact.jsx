@@ -12,7 +12,7 @@ export default function WwsContact({ data }) {
     <Section
       id="contact"
       aria-labelledby="c-h"
-      className="scroll-mt-20 bg-navy py-16 lg:py-20"
+      className="scroll-mt-20 bg-navy"
     >
       <Box className="grid gap-12 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1fr_1fr] min-[901px]:items-start">
 
@@ -33,7 +33,7 @@ export default function WwsContact({ data }) {
               <Box as="ul" className="mt-6 flex list-none flex-col gap-3 p-0">
                 {data.bullets.map((b) => (
                   <Box as="li" key={b} className="flex items-start gap-3 text-[15px] leading-[1.6] text-paper/72">
-                    <Box as="span" className="mt-[7px] size-[6px] shrink-0 rounded-full bg-lime" aria-hidden="true" />
+                    <Box as="span" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
                     {b}
                   </Box>
                 ))}

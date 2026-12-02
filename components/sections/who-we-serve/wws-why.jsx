@@ -16,7 +16,7 @@ export default function WwsWhy({ data }) {
     >
       {/* Heading */}
       <Reveal>
-        <Box className="mb-12 max-w-[760px]">
+        <Box className="mb-12 max-w-190">
           <RichHeading
             as="h2"
             id="why-h"
@@ -31,7 +31,7 @@ export default function WwsWhy({ data }) {
 
       {/* 5A Flow — dark card */}
       <Reveal delay={1}>
-        <Box className="rounded-[14px] bg-ink p-8 text-paper max-[600px]:p-[22px]">
+        <Box className="rounded-[14px] bg-ink p-8 text-paper max-[600px]:p-5">
           <Text
             as="h3"
             className="mb-6 flex items-center gap-3 m-0 font-display text-[20px] font-bold tracking-[-0.02em] text-paper"
@@ -53,19 +53,19 @@ export default function WwsWhy({ data }) {
             {/* Horizontal connector line (desktop) */}
             <Box
               aria-hidden="true"
-              className="pointer-events-none absolute left-[18px] right-[18px] top-[18px] h-[2px] bg-gradient-to-r from-lime/22 to-lime max-[900px]:hidden"
+              className="pointer-events-none absolute left-4 right-4 top-4 h-0.5 bg-linear-to-r from-lime/22 to-lime max-[900px]:hidden"
             />
             {/* Vertical connector line (mobile) */}
             <Box
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[18px] left-[17px] top-[18px] w-[2px] bg-gradient-to-b from-lime/22 to-lime min-[901px]:hidden"
+              className="pointer-events-none absolute bottom-4 left-4 top-4 w-0.5 bg-linear-to-b from-lime/22 to-lime min-[901px]:hidden"
             />
 
             {data.flow.steps.map((step) => (
               <Box
                 as="li"
                 key={step.n}
-                className="relative max-[900px]:grid max-[900px]:grid-cols-[36px_1fr] max-[900px]:gap-x-[14px]"
+                className="relative max-[900px]:grid max-[900px]:grid-cols-[36px_1fr] max-[900px]:gap-x-3"
               >
                 {/* Dot */}
                 <Box className="relative mb-3 flex size-9 items-center justify-center rounded-full border border-lime bg-ink font-mono text-[12px] font-medium text-lime max-[900px]:row-span-2 max-[900px]:mb-0">
@@ -74,7 +74,7 @@ export default function WwsWhy({ data }) {
                 <Text as="b" className="block text-[16px] font-semibold text-paper">
                   {step.label}
                 </Text>
-                <Text as="span" className="mt-0.5 block text-[14px] leading-[1.5] text-paper/72">
+                <Text as="span" className="mt-0.5 block text-[14px] leading-normal text-paper/72">
                   {step.desc}
                 </Text>
               </Box>
@@ -89,7 +89,7 @@ export default function WwsWhy({ data }) {
           {data.tiles.map((tile) => (
             <Box
               key={tile.heading}
-              className="flex flex-col rounded-[14px] bg-white p-7 shadow-[0_1px_2px_rgba(10,22,40,.07),0_4px_16px_rgba(10,22,40,.07)] transition-[transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:shadow-[0_8px_32px_rgba(10,22,40,.12)]"
+              className="flex flex-col rounded-[14px] bg-white p-7 shadow-[0_1px_2px_rgba(10,22,40,.07),0_4px_16px_rgba(10,22,40,.07)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.75 hover:shadow-[0_8px_32px_rgba(10,22,40,.12)]"
             >
               <Box className="mb-4 flex size-11 items-center justify-center rounded-[12px] bg-paper-warm">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5 text-ink" aria-hidden="true">
@@ -99,7 +99,7 @@ export default function WwsWhy({ data }) {
               <Text as="b" className="block font-display text-[44px] font-bold leading-none tracking-[-0.03em] text-ink">
                 {tile.big}
               </Text>
-              <Text as="span" className="mb-4 mt-1.5 block border-b border-ink/[0.12] pb-4 text-[14px] text-ink-muted">
+              <Text as="span" className="mb-4 mt-1.5 block border-b border-ink/12 pb-4 text-[14px] text-ink-muted">
                 {tile.unit}
               </Text>
               <Text as="h3" className="m-0 mb-1.5 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
@@ -118,10 +118,10 @@ export default function WwsWhy({ data }) {
         <Box className="mt-8">
           <Link
             href={data.moreHref}
-            className="inline-flex items-center gap-1 text-[14px] font-semibold text-ink underline underline-offset-[4px]"
+            className="inline-flex items-center gap-1 text-[14px] font-semibold text-ink underline underline-offset-4"
           >
             Read Edstellar success stories
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-[18px] ml-[6px] transition-transform duration-200 hover:translate-x-[3px]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-4 ml-1.5 transition-transform duration-200 hover:translate-x-0.75" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </Link>

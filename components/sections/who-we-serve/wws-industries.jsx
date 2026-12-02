@@ -10,10 +10,10 @@ export default function WwsIndustries({ data }) {
     <Section
       id="industries"
       aria-labelledby="ind-h"
-      className="scroll-mt-20 bg-white py-16 lg:py-20"
+      className="scroll-mt-20 bg-white"
     >
       {/* Split heading */}
-      <Box className="mb-14 grid gap-10 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-start">
+      <Box className="mb-8 lg:mb-14 grid gap-7 lg:gap-10 max-[900px]:grid-cols-1 min-[901px]:grid-cols-[1.1fr_1fr] min-[901px]:items-start">
         <RichHeading
           as="h2"
           id="ind-h"
@@ -31,7 +31,7 @@ export default function WwsIndustries({ data }) {
         className="list-none p-0 rounded-2xl border border-ink/10 overflow-hidden grid grid-cols-1 min-[900px]:grid-cols-4 divide-y divide-ink/10 min-[900px]:divide-y-0 min-[900px]:divide-x"
       >
         {data.steps.map((s) => (
-          <Box as="li" key={s.n} className="px-6 py-7">
+          <Box as="li" key={s.n} className="p-5 lg:p-7">
             <Text as="span" className="mb-4 block font-mono text-[10px] font-medium text-ink-muted">
               {s.n}
             </Text>
@@ -46,7 +46,7 @@ export default function WwsIndustries({ data }) {
       </Box>
 
       {/* Industry pill cloud */}
-      <Box as="ul" className="mt-12 flex list-none flex-wrap gap-2.5 p-0">
+      <Box as="ul" className="mt-8 lg:mt-12 flex list-none flex-wrap gap-2.5 p-0">
         {data.industries.map((ind) => (
           <Box as="li" key={ind.label}>
             {ind.href ? (

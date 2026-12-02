@@ -28,12 +28,12 @@ export default function WwsFaq({ data }) {
 
       {/* FAQ list */}
       <Reveal delay={1}>
-        <Box className="mx-auto max-w-[880px] border-t border-ink/[0.12]">
+        <Box className="mx-auto max-w-220 border-t border-ink/12">
           {data.items.map((item, i) => (
             <Box
               key={i}
               as="details"
-              className="group border-b border-ink/[0.12]"
+              className="group border-b border-ink/12"
               open={i === 0 ? true : undefined}
             >
               <Box
@@ -46,7 +46,7 @@ export default function WwsFaq({ data }) {
                 <Box
                   as="span"
                   aria-hidden="true"
-                  className="relative size-8 shrink-0 rounded-full border border-ink/[0.22] text-ink transition-[background,border-color,color] duration-200 group-open:border-ink group-open:bg-ink group-open:text-lime"
+                  className="relative size-8 shrink-0 rounded-full border border-ink/22 text-ink transition-[background,border-color,color] duration-200 group-open:border-ink group-open:bg-ink group-open:text-lime"
                 >
                   {/* Horizontal bar (always visible) */}
                   <Box
