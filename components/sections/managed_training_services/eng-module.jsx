@@ -47,7 +47,7 @@ function ModuleCard({ cardData }) {
     >
       {/* Most Popular Badge */}
       {badge && (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-lime px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-navy uppercase shadow-sm">
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-lime px-3 py-1 font-mono text-[10px] font-medium tracking-wider text-navy uppercase shadow-sm">
           {badge}
         </span>
       )}

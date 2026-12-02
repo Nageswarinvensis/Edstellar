@@ -78,7 +78,7 @@ function InclusionsCard({ inclusions }) {
                         >
                           <Text
                             as="span"
-                            className="row-span-2 grid size-5.25 place-items-center rounded-full bg-lime font-mono text-[10.5px] font-semibold text-ink"
+                            className="row-span-2 grid size-5.25 place-items-center rounded-full bg-lime font-mono text-[10.5px] font-medium text-ink"
                           >
                             {stepIndex + 1}
                           </Text>

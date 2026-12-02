@@ -73,7 +73,7 @@ export default function Methodology({ data }) {
                       <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-[#0a162838] -z-10" />
 
                       {/* Dynamic Numbered Circle Badge */}
-                      <Box className="size-8 rounded-full bg-ink text-lime font-mono text-xs font-bold flex items-center justify-center shadow-sm z-10 shrink-0">
+                      <Box className="size-8 rounded-full bg-ink text-lime font-mono text-xs font-medium flex items-center justify-center shadow-sm z-10 shrink-0">
                         {idx + 1}
                       </Box>
                     </Box>
@@ -128,7 +128,7 @@ export default function Methodology({ data }) {
                       {/* Deliverable Box */}
                       {step.deliverable && (
                         <Box className="mt-4 inline-block w-auto lg:w-full lg:block rounded-xl bg-lime-soft px-3 py-2 lg:p-3">
-                          <Text className="font-mono text-[8px] tracking-widest text-[#0a1628]/70 uppercase font-bold block mb-1">
+                          <Text className="font-mono text-[8px] tracking-widest text-[#0a1628]/70 uppercase font-medium block mb-1">
                             YOU GET
                           </Text>
                           <Text className="font-bold text-xs sm:text-[12px] text-ink leading-tight block">

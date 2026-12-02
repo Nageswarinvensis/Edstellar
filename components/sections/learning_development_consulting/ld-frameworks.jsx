@@ -33,7 +33,7 @@ function FrameworkPanel({ item }) {
               {step.marker ? (
                 <Box
                   as="span"
-                  className="grid h-4.75 min-w-4.75 place-items-center rounded-full bg-lime px-0.75 font-mono text-[10px] font-semibold text-navy"
+                  className="grid h-4.75 min-w-4.75 place-items-center rounded-full bg-lime px-0.75 font-mono text-[10px] font-medium text-navy"
                 >
                   {step.marker}
                 </Box>

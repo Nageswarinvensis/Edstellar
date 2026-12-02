@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Search,
-  Clock3,
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -93,47 +91,33 @@ function FilterButton({ active, children, onClick }) {
   );
 }
 
-function DeliveryBadge({ delivery, data, className = "mb-2" }) {
+/** "INSTRUCTOR-LED · ON-SITE · VIRTUAL" — bare markup; the grid styles it
+ * (`COURSE_GRID`). */
+function DeliveryBadge({ delivery, data }) {
   const { instructorLed, separator, onSite, virtual } =
     data.catalog.deliveryBadge;
 
-  const items = [];
-
-  if (delivery?.instructorLed) {
-    items.push(instructorLed);
-  }
-
-  if (delivery?.onSite) {
-    items.push(onSite);
-  }
-
-  if (delivery?.virtual) {
-    items.push(virtual);
-  }
+  const items = [
+    delivery?.instructorLed && instructorLed,
+    delivery?.onSite && onSite,
+    delivery?.virtual && virtual,
+  ].filter(Boolean);
 
   if (!items.length) {
     return null;
   }
 
   return (
-    <div className={`flex ${className}`}>
-      <div className="flex items-center gap-1.25">
-        <span className="h-1.25 w-1.25 shrink-0 rounded-full bg-olive" />
-
-        <Text
-          as="span"
-          className="text-[8px] font-semibold uppercase tracking-[1px] text-[#07182C]"
-        >
-          {items.map((item, index) => (
-            <span key={`${item}-${index}`}>
-              {index > 0 && <span className="mx-1">{separator}</span>}
-
-              {item}
-            </span>
-          ))}
-        </Text>
-      </div>
-    </div>
+    <span data-d="">
+      <span>
+        {items.map((item, index) => (
+          <span key={item}>
+            {index > 0 && <i>{separator}</i>}
+            {item}
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }
 
@@ -159,18 +143,68 @@ function Duration({ duration, data }) {
   }
 
   return (
-    <div className="flex items-center gap-1.75">
-      <Clock3 size={12} strokeWidth={1.5} className="text-[#7A818A]" />
-
-      <Text
-        as="span"
-        className="text-[10px] font-medium uppercase tracking-[1.3px] text-ink-muted"
-      >
-        {durationText}
-      </Text>
-    </div>
+    <span data-t="">
+      <svg aria-hidden="true"><use href="#dp-clock" /></svg>
+      {durationText}
+    </span>
   );
 }
+
+/** One-time icon definitions the cards point at with `<use>`, instead of a
+ * full inline SVG drawing in every card. */
+function CardIcons() {
+  return (
+    <svg aria-hidden="true" className="absolute size-0 overflow-hidden">
+      <symbol id="dp-arrow" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </g>
+      </symbol>
+      <symbol id="dp-clock" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6h4" />
+        </g>
+      </symbol>
+    </svg>
+  );
+}
+
+/**
+ * The course grid's styles, written once here for every card instead of on
+ * each card's elements: a domain lists up to ~160 cards (most `hidden`, all in
+ * the HTML for crawlers), and per-card class lists and inline icons made each
+ * card ~2.3 KB of markup for ~150 bytes of text. Cards are bare markup —
+ * `[data-card]` (with `[data-proposed]`), `h3`, `p`, `b` (proposed tag),
+ * `footer`, `[data-d]` (delivery), `[data-t]` (duration), `[data-r]`
+ * (request link) — styled from here. `!` on the `h3 span` rules beats the
+ * global unlayered `h3 span` serif-italic accent.
+ */
+const COURSE_GRID = [
+  "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3",
+  // Card
+  "*:flex *:h-full *:min-h-[142px] *:flex-col *:overflow-hidden *:rounded-[12px] *:border *:border-[#D7DADF] *:bg-white *:p-4 *:transition-all *:duration-300",
+  "[&>*:hover]:-translate-y-0.75 [&>*:hover]:shadow-[0_12px_30px_rgba(7,24,44,0.09)]",
+  "[&>[data-proposed]]:border-dashed [&>[data-proposed]]:bg-paper-warm [&>[data-proposed]:hover]:border-[#0A1628]",
+  // Proposed tag
+  "[&_b]:mb-1.25 [&_b]:self-start [&_b]:rounded-lg [&_b]:bg-lime [&_b]:px-1.5 [&_b]:py-0.5 [&_b]:font-body [&_b]:text-[10px] [&_b]:font-bold [&_b]:uppercase [&_b]:tracking-[0.5px] [&_b]:text-[#0A1628]",
+  // Title, last word + arrow kept together
+  "[&_h3]:font-display [&_h3]:text-[15px] [&_h3]:leading-[1.2] [&_h3]:font-medium [&_h3]:tracking-[-0.25px] [&_h3]:break-words [&_h3]:hyphens-none [&_h3]:text-[#07182C] [&_h3:hover]:underline",
+  "[&_h3_span]:whitespace-nowrap [&_h3_span]:font-display! [&_h3_span]:font-medium! [&_h3_span]:not-italic!",
+  "[&_h3_svg]:ml-1 [&_h3_svg]:inline-block [&_h3_svg]:size-3.5 [&_h3_svg]:align-[-0.1em] [&_h3_svg]:transition-transform [&_h3_svg]:duration-200 [&>*:hover_h3_svg]:translate-x-0.75",
+  // Description
+  "[&_p]:mt-1.25 [&_p]:mb-4 [&_p]:line-clamp-2 [&_p]:font-body [&_p]:text-[11px] [&_p]:leading-[1.45] [&_p]:break-words [&_p]:hyphens-none [&_p]:text-ink-muted",
+  // Footer row: delivery (or duration) left, duration (or request link) right
+  "[&_footer]:mt-auto [&_footer]:flex [&_footer]:items-center [&_footer]:justify-between [&_footer]:gap-3 [&_footer]:border-t [&_footer]:border-[#E0E2E5] [&_footer]:pt-3",
+  "[&_[data-d]]:flex [&_[data-d]]:items-center [&_[data-d]]:gap-1.25 [&_[data-d]]:font-body [&_[data-d]]:text-[8px] [&_[data-d]]:font-semibold [&_[data-d]]:tracking-[1px] [&_[data-d]]:break-words [&_[data-d]]:text-[#07182C] [&_[data-d]]:uppercase",
+  "[&_[data-d]]:before:size-1.25 [&_[data-d]]:before:shrink-0 [&_[data-d]]:before:rounded-full [&_[data-d]]:before:bg-olive [&_[data-d]]:before:content-['']",
+  "[&_[data-d]_i]:mx-1 [&_[data-d]_i]:not-italic",
+  "[&_[data-t]]:flex [&_[data-t]]:items-center [&_[data-t]]:gap-1.75 [&_[data-t]]:font-body [&_[data-t]]:text-[10px] [&_[data-t]]:font-medium [&_[data-t]]:tracking-[1.3px] [&_[data-t]]:break-words [&_[data-t]]:text-ink-muted [&_[data-t]]:uppercase",
+  "[&_[data-t]_svg]:size-3 [&_[data-t]_svg]:shrink-0 [&_[data-t]_svg]:text-[#7A818A]",
+  "[&_[data-r]]:flex [&_[data-r]]:shrink-0 [&_[data-r]]:items-center [&_[data-r]]:gap-1 [&_[data-r]]:font-mono [&_[data-r]]:text-[9px] [&_[data-r]]:font-medium [&_[data-r]]:tracking-[0.5px] [&_[data-r]]:text-[#07182C] [&_[data-r]]:uppercase",
+  "[&_[data-r]_svg]:size-[13px] [&_[data-r]_svg]:transition-transform [&_[data-r]_svg]:duration-200 [&>*:hover_[data-r]_svg]:translate-x-0.75",
+].join(" ");
 
 function CourseCard({ course, data, hidden }) {
   const cardData = data.catalog.card;
@@ -178,106 +212,49 @@ function CourseCard({ course, data, hidden }) {
   const lastSpace = title.lastIndexOf(" ");
   const titleHead = title.slice(0, lastSpace + 1);
   const titleTail = title.slice(lastSpace + 1);
+  const linkTitle = programLinkTitle(course.title);
 
-  const cardClasses = [
-    "group flex h-full flex-col overflow-hidden rounded-[12px]",
-    course.proposed
-      ? "border border-dashed border-[#D7DADF] hover:border-[#0A1628]"
-      : "border border-solid border-[#D7DADF]",
-    course.proposed ? "bg-paper-warm" : "bg-white",
-    "transition-all duration-300",
-    "hover:-translate-y-0.75",
-    "hover:shadow-[0_12px_30px_rgba(7,24,44,0.09)]",
-  ].join(" ");
-
+  // Styled by `COURSE_GRID` on the grid around it.
   return (
-    <Box className={cardClasses} hidden={hidden}>
-      <Box className="flex min-h-35 flex-1 flex-col px-4 py-4">
-        {/* The topic is not shown on the card (it is the catalog's filter);
-            only a proposed program carries a tag here. */}
-        {course.proposed && (
-          <div className="mb-1.25 flex items-center">
-            <Text
-              as="span"
-              className="rounded-lg bg-lime px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.5px] text-[#0A1628]"
-            >
-              {cardData.proposedLabel}
-            </Text>
-          </div>
+    <div data-card="" data-proposed={course.proposed ? "" : undefined} hidden={hidden}>
+      {/* The topic is not shown on the card (it is the catalog's filter);
+          only a proposed program carries a tag here. */}
+      {course.proposed && <b>{cardData.proposedLabel}</b>}
+
+      <a href={course.href} target="_blank" rel="noopener" title={linkTitle}>
+        <h3>
+          {titleHead}
+          {/* The arrow is glued to the last word so it never wraps onto a
+              line by itself. */}
+          <span>
+            {titleTail}
+            <svg aria-hidden="true"><use href="#dp-arrow" /></svg>
+          </span>
+        </h3>
+      </a>
+
+      <p>{course.description}</p>
+
+      <footer>
+        {/* Delivery modes bottom-left, duration bottom-right. A proposed
+            program has no delivery modes yet, so it keeps its "Request
+            program" link instead. */}
+        {course.proposed ? (
+          <>
+            <Duration duration={course.duration} data={data} />
+            <a data-r="" href={course.href} target="_blank" rel="noopener" title={linkTitle}>
+              {cardData.requestProgram}
+              <svg aria-hidden="true"><use href="#dp-arrow" /></svg>
+            </a>
+          </>
+        ) : (
+          <>
+            <DeliveryBadge delivery={course.delivery ?? data.defaultDelivery} data={data} />
+            <Duration duration={course.duration} data={data} />
+          </>
         )}
-
-        <a href={course.href} target="_blank" rel="noopener" title={programLinkTitle(course.title)}>
-          <Text
-            as="h3"
-            // [&_span]…!: undo the global `h3 span` serif-italic accent for the
-            // last-word + arrow wrapper below. That rule is unlayered CSS, so it
-            // beats any layered utility — only `!important` overrides it.
-            className="text-[15px] font-medium leading-[1.2] tracking-[-0.25px] text-[#07182C] hover:underline [&_span]:font-display! [&_span]:font-medium! [&_span]:not-italic!"
-          >
-            {titleHead}
-            {/* The arrow is glued to the last word so it never wraps onto a
-                line by itself. */}
-            <Box as="span" className="whitespace-nowrap">
-              {titleTail}
-              <ArrowRight
-                size={14}
-                strokeWidth={1.8}
-                aria-hidden="true"
-                className="ml-1 inline-block align-[-0.1em] text-[#07182C] transition-transform duration-200 group-hover:translate-x-0.75"
-              />
-            </Box>
-          </Text>
-        </a>
-
-        <Text
-          as="p"
-          className="mt-1.25 mb-4 line-clamp-2 text-[11px] leading-[1.45] text-ink-muted"
-        >
-          {course.description}
-        </Text>
-
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E0E2E5] pt-3">
-          {/* Delivery modes bottom-left, duration bottom-right. A proposed
-              program has no delivery modes yet, so it keeps its "Request
-              program" link instead. */}
-          {course.proposed ? (
-            <>
-              <Duration duration={course.duration} data={data} />
-
-              <a
-                href={course.href}
-                target="_blank"
-                rel="noopener"
-                title={programLinkTitle(course.title)}
-                className="group flex shrink-0 items-center gap-1"
-              >
-                <Text
-                  as="span"
-                  className="font-mono text-[9px] font-semibold uppercase tracking-[0.5px] text-[#07182C]"
-                >
-                  {cardData.requestProgram}
-                </Text>
-
-                <ArrowRight
-                  size={13}
-                  strokeWidth={1.8}
-                  className="text-[#07182C] transition-transform duration-200 group-hover:translate-x-0.75"
-                />
-              </a>
-            </>
-          ) : (
-            <>
-              <DeliveryBadge
-                delivery={course.delivery ?? data.defaultDelivery}
-                data={data}
-                className=""
-              />
-              <Duration duration={course.duration} data={data} />
-            </>
-          )}
-        </div>
-      </Box>
-    </Box>
+      </footer>
+    </div>
   );
 }
 
@@ -826,8 +803,9 @@ export default function Program({ data, courses: cmsCourses }) {
         </Box>
 
         {/* ================= COURSES ================= */}
+        <CardIcons />
         {filteredCourses.length > 0 ? (
-          <Box className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Box className={COURSE_GRID}>
             {filteredCourses.map((course, index) => (
               <CourseCard
                 key={course.id}

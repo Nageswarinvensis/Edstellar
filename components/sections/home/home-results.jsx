@@ -33,7 +33,7 @@ export default function HomeResults({ data }) {
           {stats.map((stat, i) => (
             <Reveal key={i} as="li" delay={i} className="relative rounded-[14px] border border-ink/12 bg-white p-5">
               {stat.sample && (
-                <Box as="span" className="absolute right-3 top-3 rounded-[4px] border border-yellow-300 bg-yellow-100 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.08em] text-yellow-700">
+                <Box as="span" className="absolute right-3 top-3 rounded-[4px] border border-yellow-300 bg-yellow-100 px-1.5 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.08em] text-yellow-700">
                   Sample
                 </Box>
               )}
@@ -62,7 +62,7 @@ export default function HomeResults({ data }) {
             }`}
           >
             {c.sample && (
-              <Box as="span" className="absolute right-3 top-3 rounded-[4px] border border-yellow-300 bg-yellow-100 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.08em] text-yellow-700">
+              <Box as="span" className="absolute right-3 top-3 rounded-[4px] border border-yellow-300 bg-yellow-100 px-1.5 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.08em] text-yellow-700">
                 Sample
               </Box>
             )}

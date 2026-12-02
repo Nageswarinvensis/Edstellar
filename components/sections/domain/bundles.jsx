@@ -455,8 +455,7 @@ export default function Bundles({ data: bundlesData, courses }) {
     activeCat === "all"
       ? bundles
       : bundles.filter((bundle) => bundle.cat === activeCat);
-  const shownBundles = visible.slice(0, shownCount);
-  const remaining = visible.length - shownBundles.length;
+  const remaining = Math.max(0, visible.length - shownCount);
 
   return (
     <Section id="bundles" className="bg-paper-cream">
@@ -520,8 +519,10 @@ export default function Bundles({ data: bundlesData, courses }) {
             role="list"
             className="grid list-none grid-cols-4 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1"
           >
-            {shownBundles.map((bundle) => (
-              <Box as="li" key={bundle.name} className="h-full">
+            {/* Every bundle is in the HTML so crawlers read them all; those
+                past `shownCount` stay `hidden` until "View more". */}
+            {visible.map((bundle, index) => (
+              <Box as="li" key={bundle.name} hidden={index >= shownCount} className="h-full">
                 <BundleCard bundle={bundle} onOpen={setOpenBundle} />
                 {/* The drawer mounts only when opened, so the bundle's
                     programs are also listed here, `hidden`, to keep them in

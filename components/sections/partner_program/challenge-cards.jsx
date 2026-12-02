@@ -47,7 +47,7 @@ export default function ChallengeCards({ data }) {
             <Box className="relative h-full overflow-hidden rounded-[14px] border border-ink/12 bg-white px-6 pt-6.5 pb-5.5 shadow-rest">
               <Box aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-lime" />
               <Box className="mb-3 flex items-center gap-3">
-                <Text as="span" className="font-mono text-[13px] leading-none font-semibold text-navy opacity-42">
+                <Text as="span" className="font-mono text-[13px] leading-none font-medium text-navy opacity-42">
                   {String(index + 1).padStart(2, "0")}
                 </Text>
                 <Text as="h3" className="font-display text-[19px] leading-[1.2] font-medium tracking-normal text-navy">

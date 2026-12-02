@@ -96,7 +96,7 @@ function ProgramCard({ program }) {
             <Text
               as="span"
               className={[
-                "font-mono text-[8px] font-semibold uppercase tracking-[0.1em]",
+                "font-mono text-[8px] font-medium uppercase tracking-[0.1em]",
                 program.is_featured ? "text-white/80" : "text-[#07182C]",
               ].join(" ")}
             >

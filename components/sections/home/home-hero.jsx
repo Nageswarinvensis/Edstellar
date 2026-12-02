@@ -113,7 +113,7 @@ export default function HomeHero({ data }) {
                   <Box
                     as="span"
                     className={cn(
-                      "flex size-7.5 flex-none items-center justify-center rounded-full border font-mono text-[11px] font-semibold leading-none",
+                      "flex size-7.5 flex-none items-center justify-center rounded-full border font-mono text-[11px] font-medium leading-none",
                       tier.active
                         ? "border-navy bg-navy text-lime"
                         : "border-ink/22 text-ink"
