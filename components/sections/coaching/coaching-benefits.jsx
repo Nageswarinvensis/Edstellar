@@ -68,7 +68,7 @@ export default function CoachingBenefits({ data, panelHeight = "h-110" }) {
               className={cn(
                 "relative min-w-0 overflow-hidden rounded-[14px] border border-ink/12 bg-white transition-[flex-grow,box-shadow,border-color] duration-450 ease-[cubic-bezier(.2,.7,.2,1)] max-[900px]:flex-none motion-reduce:transition-none",
                 open
-                  ? "flex-[5] shadow-lift after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,rgba(255,255,255,1)_0%,rgba(255,255,255,1)_46%,rgba(255,255,255,.85)_58%,rgba(255,255,255,0)_78%)] after:content-[''] max-[900px]:after:bg-[linear-gradient(180deg,rgba(255,255,255,.97)_0%,rgba(255,255,255,.92)_60%,rgba(255,255,255,.6)_100%)]"
+                  ? "flex-5 shadow-lift after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,rgba(255,255,255,1)_0%,rgba(255,255,255,1)_46%,rgba(255,255,255,.85)_58%,rgba(255,255,255,0)_78%)] after:content-[''] max-[900px]:after:bg-[linear-gradient(180deg,rgba(255,255,255,.97)_0%,rgba(255,255,255,.92)_60%,rgba(255,255,255,.6)_100%)]"
                   : "flex-1 hover:border-ink/22",
               )}
             >
@@ -100,7 +100,7 @@ export default function CoachingBenefits({ data, panelHeight = "h-110" }) {
                 </Text>
                 <Text
                   as="span"
-                  className="max-h-75 rotate-180 font-display text-[17px] leading-[1.25] font-semibold text-ink [writing-mode:vertical-rl] max-[900px]:max-h-none max-[900px]:rotate-0 max-[900px]:text-[16px] max-[900px]:[writing-mode:horizontal-tb]"
+                  className="max-h-75 rotate-180 font-display text-[17px] leading-tight font-semibold text-ink [writing-mode:vertical-rl] max-[900px]:max-h-none max-[900px]:rotate-0 max-[900px]:text-[16px] max-[900px]:[writing-mode:horizontal-tb]"
                 >
                   {item.title}
                 </Text>

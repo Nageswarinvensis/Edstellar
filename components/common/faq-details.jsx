@@ -63,7 +63,7 @@ export default function FaqDetails({ items, className, startAt = 1, openFirst = 
             <Text
               as="span"
               aria-hidden="true"
-              className="flex-[0_0_24px] pt-1.25 font-mono text-[11px] leading-none font-medium tracking-[0.1em] text-olive"
+              className="flex-[0_0_24px] pt-1.25 font-mono text-[11px] leading-none font-medium tracking-widest text-olive"
             >
               {pad(index + startAt)}
             </Text>

@@ -18,7 +18,7 @@ export default function SecCta({ title, description, cta }) {
         <Box className="min-w-0 flex-1 basis-75 max-[620px]:basis-auto">
           <Text
             as="p"
-            className="font-display text-[18.5px] leading-[1.28] font-bold tracking-[-0.025em] text-ink"
+            className="font-display text-[18.5px] leading-[1.28] font-bold tracking-tight text-ink"
           >
             {title}
           </Text>

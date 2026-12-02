@@ -80,7 +80,7 @@ function PanelLink({ link, divider, active, onNavigate, onPreview }) {
         <Box
           as="span"
           onMouseEnter={() => onPreview(link)}
-          className={`flex items-center gap-2.5 py-[5px] text-[14px] leading-snug text-navy ${
+          className={`flex items-center gap-2.5 py-1 text-[14px] leading-snug text-navy ${
             link.main ? "font-semibold" : dotClasses(active, false)
           }`}
         >
@@ -95,7 +95,7 @@ function PanelLink({ link, divider, active, onNavigate, onPreview }) {
           onClick={onNavigate}
           onMouseEnter={() => onPreview(link)}
           onFocus={() => onPreview(link)}
-          className={`flex items-center gap-2.5 py-[5px] text-[14px] leading-snug text-navy transition-transform duration-200 hover:translate-x-[3px] hover:underline hover:underline-offset-4 ${
+          className={`flex items-center gap-2.5 py-1 text-[14px] leading-snug text-navy transition-transform duration-200 hover:translate-x-0.75 hover:underline hover:underline-offset-4 ${
             link.main ? "font-semibold" : dotClasses(active, true)
           }`}
         >
@@ -112,7 +112,7 @@ function PanelLink({ link, divider, active, onNavigate, onPreview }) {
           onClick={onNavigate}
           onMouseEnter={() => onPreview(link)}
           onFocus={() => onPreview(link)}
-          className={`flex items-center gap-2.5 py-[5px] text-[14px] leading-snug text-navy transition-transform duration-200 hover:translate-x-[3px] hover:underline hover:underline-offset-4 ${
+          className={`flex items-center gap-2.5 py-1 text-[14px] leading-snug text-navy transition-transform duration-200 hover:translate-x-.75 hover:underline hover:underline-offset-4 ${
             link.main ? "font-semibold" : dotClasses(active, true)
           }`}
         >
@@ -156,7 +156,7 @@ function PanelGroup({ group, first, activeKey, onNavigate, onPreview }) {
           rel="noopener"
           title={linkTitle(group.more)}
           onClick={onNavigate}
-          className="mt-3.5 inline-flex w-fit max-w-full items-center gap-2 py-1 text-[14px] leading-[1.45] font-semibold text-navy transition-transform duration-200 hover:translate-x-[3px] hover:underline hover:underline-offset-4"
+          className="mt-3.5 inline-flex w-fit max-w-full items-center gap-2 py-1 text-[14px] leading-[1.45] font-semibold text-navy transition-transform duration-200 hover:translate-x-0.75 hover:underline hover:underline-offset-4"
         >
           {group.more.label}
           <Arrow className="size-4 flex-none" />
@@ -175,7 +175,7 @@ function Preview({ pv, ctaHref, ctaTitle }) {
       <Text as="p" className="font-display text-[18px] font-semibold leading-tight tracking-[-0.01em] text-navy">{pv.t}</Text>
       <Text as="p" className="text-[14px] leading-relaxed text-ink-muted">{pv.d}</Text>
       {pv.s?.length > 0 && (
-        <Text as="p" className="self-start rounded-full bg-lime-soft px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-navy">
+        <Text as="p" className="self-start rounded-full bg-lime-soft px-2.5 py-1 font-mono text-[11px] uppercase tracking-wides text-navy">
           5A · {pv.s.join(" · ")}
         </Text>
       )}
@@ -203,7 +203,7 @@ function Preview({ pv, ctaHref, ctaTitle }) {
 function Rail({ lit, onOpenBrief }) {
   return (
     <Box className="flex-none bg-navy text-paper/60">
-      <Box className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-5 gap-y-3 px-10 py-2.5">
+      <Box className="mx-auto flex max-w-340 flex-wrap items-center gap-x-5 gap-y-3 px-10 py-2.5">
         <Text as="p" className="font-mono text-[11px] uppercase tracking-[0.12em] text-lime">
           Edstellar 5A methodology
         </Text>
@@ -213,7 +213,7 @@ function Rail({ lit, onOpenBrief }) {
             return (
               <li
                 key={stage.name}
-                className={`flex gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] ${
+                className={`flex gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest ${
                   on ? "bg-lime font-medium text-navy" : "text-paper/60"
                 }`}
               >
@@ -231,7 +231,7 @@ function Rail({ lit, onOpenBrief }) {
             type="button"
             onClick={onOpenBrief}
             title="Build a brief, get matched programs and services"
-            className="inline-flex cursor-pointer items-center gap-2 font-semibold text-lime transition-transform duration-200 hover:translate-x-[3px]"
+            className="inline-flex cursor-pointer items-center gap-2 font-semibold text-lime transition-transform duration-200 hover:translate-x-0.75"
           >
             Build your brief
             <span className="text-paper">
@@ -344,7 +344,7 @@ export default function MegaMenu({ onOpenBrief }) {
                   onClick={() => onTabClick(item.id)}
                   onMouseEnter={() => onTabEnter(item.id)}
                   onMouseLeave={clearTimers}
-                  className={`relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap px-2 py-[22px] font-body text-[14px] font-medium text-navy max-[1439px]:px-1.5 max-[1279px]:px-1 ${TAB_UNDERLINE} ${
+                  className={`relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap px-2 py-5 font-body text-[14px] font-medium text-navy max-[1439px]:px-1.5 max-[1279px]:px-1 ${TAB_UNDERLINE} ${
                     isOpen ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-[0.35]"
                   }`}
                 >
@@ -363,7 +363,7 @@ export default function MegaMenu({ onOpenBrief }) {
               title="Click here to view Edstellar's contact details"
               onMouseEnter={close}
               onFocus={close}
-              className={`relative inline-flex items-center whitespace-nowrap px-2 py-[22px] font-body text-[14px] font-medium text-navy max-[1439px]:px-1.5 max-[1279px]:px-1 ${TAB_UNDERLINE} after:scale-x-0 hover:after:scale-x-100`}
+              className={`relative inline-flex items-center whitespace-nowrap px-2 py-5 font-body text-[14px] font-medium text-navy max-[1439px]:px-1.5 max-[1279px]:px-1 ${TAB_UNDERLINE} after:scale-x-0 hover:after:scale-x-100`}
             >
               Contact Us
             </Link>
@@ -391,7 +391,7 @@ export default function MegaMenu({ onOpenBrief }) {
             }`}
           >
             <Box className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <Box className="mx-auto max-w-[1360px] px-10 pt-7 pb-6">
+              <Box className="mx-auto max-w-340 px-10 pt-7 pb-6">
                 <Box
                   className={
                     item.full
@@ -423,7 +423,7 @@ export default function MegaMenu({ onOpenBrief }) {
                       rel="noopener"
                       title={linkTitle(item.foot)}
                       onClick={close}
-                      className="inline-flex items-center gap-2 text-[14px] font-semibold text-navy transition-transform duration-200 hover:translate-x-[3px] hover:underline hover:underline-offset-4"
+                      className="inline-flex items-center gap-2 text-[14px] font-semibold text-navy transition-transform duration-200 hover:translate-x-0.75 hover:underline hover:underline-offset-4"
                     >
                       {item.foot.label}
                       <Arrow className="size-4" />

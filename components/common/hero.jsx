@@ -25,7 +25,7 @@ function Hero({ hero, breadcrumbs }) {
   return (
     <Section
       id="top"
-      className="relative overflow-hidden py-[40px] lg:py-[40px]"
+      className="relative overflow-hidden py-10"
     >
       <Box className="grid grid-cols-1 items-center gap-6.5 lg:gap-8.5">
         <HeroMedia

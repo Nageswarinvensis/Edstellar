@@ -20,7 +20,7 @@ function Chevron() {
 
 function ArrowSmall() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ml-1.5 inline-block size-3.5 align-[-2px] transition-transform duration-200 group-hover/all:translate-x-[3px]">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ml-1.5 inline-block size-3.5 align-[-2px] transition-transform duration-200 group-hover/all:translate-x-0.75">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
@@ -50,7 +50,7 @@ function FooterLink({ link, stage }) {
   const inner = link.desc ? (
     <span>
       {label}
-      <span className="text-[12.5px] text-paper/[0.62]"> - {link.desc}</span>
+      <span className="text-[12.5px] text-paper/62"> - {link.desc}</span>
     </span>
   ) : (
     label
@@ -177,7 +177,7 @@ export default function FooterIndex({ brand, contact }) {
               Select a stage to highlight the services and tools for it.
             </Text>
           </Box>
-          <Box role="group" aria-label="Edstellar 5A stages" className="relative grid grid-cols-5 before:absolute before:inset-x-[10%] before:top-[15px] before:h-px before:bg-paper/22">
+          <Box role="group" aria-label="Edstellar 5A stages" className="relative grid grid-cols-5 before:absolute before:inset-x-[10%] before:top-3.75 before:h-px before:bg-paper/22">
             {FOOTER_STAGES.map((item, index) => {
               const on = stage === item.key;
               return (
@@ -194,7 +194,7 @@ export default function FooterIndex({ brand, contact }) {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "grid size-[30px] place-items-center rounded-full border-[1.5px] font-mono text-[11px] leading-none transition-transform duration-200 group-hover/st:scale-[1.08] max-sm:size-7",
+                      "grid size-7.5 place-items-center rounded-full border-[1.5px] font-mono text-[11px] leading-none transition-transform duration-200 group-hover/st:scale-[1.08] max-sm:size-7",
                       on ? "border-lime bg-lime text-navy" : "border-paper/45 bg-navy-soft text-paper",
                     )}
                   >

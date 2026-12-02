@@ -337,7 +337,7 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
       aria-hidden={!open}
       className={`${
         isSheet
-          ? `fixed inset-x-0 top-17 bottom-0 z-[899] overflow-y-auto nav:hidden transition-[opacity,visibility] duration-200 ${
+          ? `fixed inset-x-0 top-17 bottom-0 z-899 overflow-y-auto nav:hidden transition-[opacity,visibility] duration-200 ${
               open ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
             }`
           : `absolute inset-x-0 top-full z-20 max-h-[calc(100vh-72px)] overflow-y-auto border-b border-ink/12 shadow-[0_12px_32px_rgba(10,22,40,0.10)] max-nav:hidden transition-[opacity,transform,visibility] duration-200 ${
@@ -345,7 +345,7 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
             }`
       } bg-paper-warm`}
     >
-      <Box className="mx-auto max-w-[1360px] px-10 pt-7 pb-8 max-sm:px-4">
+      <Box className="mx-auto max-w-340 px-10 pt-7 pb-8 max-sm:px-4">
         {/* Header row */}
         <Box className="relative pr-14">
           <Box
@@ -406,7 +406,7 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
                 aria-describedby={`${pid("needs-hint")} ${pid("needs-err")}`}
                 aria-invalid={errors.needs ? "true" : undefined}
                 onInput={clearError("needs")}
-                className="min-h-42 w-full flex-1 resize-y rounded-[10px] border border-ink/22 bg-white px-3 py-2.5 font-body text-[14px] leading-normal text-navy outline-none focus:border-navy focus:shadow-[0_0_0_1px_var(--color-navy),0_0_0_4px_rgba(10,22,40,0.10)] aria-[invalid=true]:border-error aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error)]"
+                className="min-h-42 w-full flex-1 resize-y rounded-[10px] border border-ink/22 bg-white px-3 py-2.5 font-body text-[14px] leading-normal text-navy outline-none focus:border-navy focus:shadow-[0_0_0_1px_var(--color-navy),0_0_0_4px_rgba(10,22,40,0.10)] aria-invalid:border-error aria-invalid:shadow-[0_0_0_1px_var(--color-error)]"
               />
               <Text as="span" id={pid("needs-err")} className="min-h-0 text-right text-[12px] text-error empty:hidden">
                 {errors.needs}

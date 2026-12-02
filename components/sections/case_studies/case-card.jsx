@@ -29,7 +29,7 @@ export default function CaseCard({ study, featured = false }) {
           // corner). A soft navy fade on the right edge meets the copy.
           featured
             ? "min-h-60 lg:min-h-105 after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,transparent_60%,rgba(10,22,40,0.25))] after:content-['']"
-            : "aspect-[4/3]",
+            : "aspect-4/3",
         )}
       >
         <img
@@ -56,7 +56,7 @@ export default function CaseCard({ study, featured = false }) {
           as="span"
           className={cn(
             "font-display font-bold tracking-[-0.02em] text-navy",
-            featured ? "text-[clamp(24px,2.6vw,34px)] leading-[1.15]" : "text-[20px] leading-[1.25]",
+            featured ? "text-[clamp(24px,2.6vw,34px)] leading-[1.15]" : "text-[20px] leading-tight",
           )}
         >
           {title}

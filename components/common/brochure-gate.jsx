@@ -62,16 +62,16 @@ export default function BrochureGate({ brochureKey, title = "Brochure", children
 
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-[1300] bg-navy/50 backdrop-blur-[2px] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-          <Dialog.Popup className="fixed inset-y-0 right-0 z-[1301] flex w-[min(480px,94vw)] flex-col bg-white shadow-[-24px_0_60px_rgba(5,13,26,0.26)] outline-none transition-transform duration-[360ms] ease-[cubic-bezier(.4,0,.1,1)] data-ending-style:translate-x-full data-starting-style:translate-x-full">
+          <Dialog.Backdrop className="fixed inset-0 z-1300 bg-navy/50 backdrop-blur-[2px] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+          <Dialog.Popup className="fixed inset-y-0 right-0 z-1301 flex w-[min(480px,94vw)] flex-col bg-white shadow-[-24px_0_60px_rgba(5,13,26,0.26)] outline-none transition-transform duration-360 ease-[cubic-bezier(.4,0,.1,1)] data-ending-style:translate-x-full data-starting-style:translate-x-full">
             <Dialog.Close
               aria-label="Close"
-              className="absolute top-[18px] right-[18px] z-[4] grid size-10 cursor-pointer place-items-center rounded-[10px] border border-ink/12 bg-white text-ink transition-colors duration-200 hover:bg-paper-warm"
+              className="absolute top-4.5 right-4.5 z-4 grid size-10 cursor-pointer place-items-center rounded-[10px] border border-ink/12 bg-white text-ink transition-colors duration-200 hover:bg-paper-warm"
             >
               <X size={18} strokeWidth={1.7} aria-hidden="true" />
             </Dialog.Close>
 
-            <Box className="flex-none border-b border-ink/12 px-[34px] pt-[34px] pb-[22px] max-sm:px-5">
+            <Box className="flex-none border-b border-ink/12 px-8 pt-8 pb-5.5 max-sm:px-5">
               <Text
                 as="span"
                 className="mb-2 block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted"
@@ -92,7 +92,7 @@ export default function BrochureGate({ brochureKey, title = "Brochure", children
               </Dialog.Description>
             </Box>
 
-            <Box className="flex-1 overflow-y-auto overscroll-contain px-[34px] pt-6 pb-7 max-sm:px-5">
+            <Box className="flex-1 overflow-y-auto overscroll-contain px-8.5 pt-6 pb-7 max-sm:px-5">
               <DownloadForm
                 brochureKey={brochureKey}
                 idPrefix="brochure-gate"

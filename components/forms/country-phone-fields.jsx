@@ -149,7 +149,7 @@ export default function CountryPhoneFields({
             (dark
               ? cn(
                   darkInputClasses,
-                  "appearance-none bg-[linear-gradient(45deg,transparent_50%,var(--color-lime)_50%),linear-gradient(135deg,var(--color-lime)_50%,transparent_50%)] bg-[length:5px_5px] bg-[position:calc(100%-18px)_55%,calc(100%-13px)_55%] bg-no-repeat pr-9 [&_option]:text-ink",
+                  "appearance-none bg-[linear-gradient(45deg,transparent_50%,var(--color-lime)_50%),linear-gradient(135deg,var(--color-lime)_50%,transparent_50%)] bg-size-[5px_5px] bg-position-[calc(100%-18px)_55%,calc(100%-13px)_55%] bg-no-repeat pr-9 [&_option]:text-ink",
                 )
               : formInputClasses)
           }
@@ -286,7 +286,7 @@ export function HoneypotField({ register }) {
       tabIndex={-1}
       autoComplete="off"
       aria-hidden="true"
-      className="absolute -left-[9999px] size-px opacity-0"
+      className="absolute left-[-9999px] size-px opacity-0"
     />
   );
 }

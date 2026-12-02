@@ -218,7 +218,7 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
               </Box>
 
               {submitError ? (
-                <Text as="p" role="alert" className="mt-6 text-[13.5px] leading-[1.5] text-destructive">
+                <Text as="p" role="alert" className="mt-6 text-[13.5px] leading-normal text-destructive">
                   {submitError}
                 </Text>
               ) : null}

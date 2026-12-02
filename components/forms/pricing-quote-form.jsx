@@ -122,9 +122,9 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
       as="aside"
       id={data.id}
       aria-label={data.heading}
-      className="relative scroll-mt-24 overflow-hidden rounded-[22px] bg-navy px-7 py-8 max-sm:px-4 max-sm:py-7.5 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-[''] min-[961px]:sticky min-[961px]:top-24"
+      className="relative scroll-mt-24 overflow-hidden rounded-[22px] bg-navy p-7 max-sm:px-4 max-sm:py-7.5 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-[''] min-[961px]:sticky min-[961px]:top-24"
     >
-      <Text as="p" className="mb-2 font-mono text-[10px] leading-[1.5] tracking-[0.2em] text-lime uppercase">
+      <Text as="p" className="mb-2 font-mono text-[10px] leading-normal tracking-[0.2em] text-lime uppercase">
         {data.label}
       </Text>
       <Text as="h3" className="mb-5.5 text-[24px] leading-[1.2] text-paper">
@@ -132,7 +132,7 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
       </Text>
 
       {enquiry ? (
-        <Text as="p" className="-mt-3 mb-5 text-[13px] leading-[1.5] text-paper/72">
+        <Text as="p" className="-mt-3 mb-5 text-[12px] leading-normal text-paper/72">
           Enquiring about: <Text as="span" className="font-semibold text-lime">{enquiry.origin}</Text>
         </Text>
       ) : null}
@@ -146,7 +146,7 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
                 <Box
                   as="li"
                   key={item}
-                  className="rounded-full border border-paper/12 px-2.5 py-1.25 font-mono text-[10px] leading-none tracking-[0.1em] text-paper uppercase"
+                  className="rounded-full border border-paper/12 px-2.5 py-1.25 font-mono text-[10px] leading-none tracking-widest text-paper uppercase"
                 >
                   {item}
                 </Box>
@@ -224,7 +224,7 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
         />
 
         {submitError ? (
-          <Text as="p" role="alert" className="text-[12.5px] leading-[1.5] text-red-300">
+          <Text as="p" role="alert" className="text-[12.5px] leading-normal text-red-300">
             {submitError}
           </Text>
         ) : null}

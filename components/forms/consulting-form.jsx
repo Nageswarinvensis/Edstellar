@@ -329,7 +329,7 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
             </Box>
 
             {submitError ? (
-              <Text as="p" role="alert" className="mt-6 text-[13.5px] leading-[1.5] text-destructive">
+              <Text as="p" role="alert" className="mt-6 text-[13.5px] leading-normal text-destructive">
                 {submitError}
               </Text>
             ) : null}

@@ -45,7 +45,7 @@ function Column({ icon: Icon, label, items, dark }) {
           <li
             key={item}
             className={cn(
-              "relative pl-4 text-[15.5px] leading-[1.5] before:absolute before:top-2.5 before:left-0 before:size-1.5 before:rounded-full before:content-['']",
+              "relative pl-4 text-[15.5px] leading-normal before:absolute before:top-2.5 before:left-0 before:size-1.5 before:rounded-full before:content-['']",
               dark ? "text-paper before:bg-lime" : "text-ink before:bg-ink",
             )}
           >

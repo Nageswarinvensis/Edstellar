@@ -61,8 +61,8 @@ export default function HeaderSearch({ className }) {
         hidden={!open}
         className="absolute inset-x-0 top-full z-10 border-b border-ink/12 bg-white shadow-[0_12px_32px_rgba(10,22,40,0.10)]"
       >
-        <Box className="mx-auto max-w-[1360px] px-10 py-5">
-          <SiteSearch id={INPUT_ID} mobile className="mx-auto max-w-[720px]" />
+        <Box className="mx-auto max-w-340 px-10 py-5">
+          <SiteSearch id={INPUT_ID} mobile className="mx-auto max-w-180" />
         </Box>
       </Box>
     </Box>

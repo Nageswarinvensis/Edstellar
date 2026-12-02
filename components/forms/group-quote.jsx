@@ -344,7 +344,7 @@ export default function GroupQuote({
       <Box>
         <Text
           as="h3"
-          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-[-0.025em] text-ink"
+          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-tight text-ink"
         >
           How many team members need training?
         </Text>
@@ -432,7 +432,7 @@ export default function GroupQuote({
       <Box>
         <Text
           as="h3"
-          className="mb-5 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-[-0.025em] text-ink"
+          className="mb-5 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-tight text-ink"
         >
           Which programs do you need?
         </Text>
@@ -465,7 +465,7 @@ export default function GroupQuote({
         </Box>
 
         {programMode === "catalog" ? (
-          <Box className="mx-auto max-w-[440px]">
+          <Box className="mx-auto max-w-110">
             <Box className="relative mb-3.5">
               <Search
                 size={15}
@@ -499,7 +499,7 @@ export default function GroupQuote({
 
             <Box
               className={cn(
-                "max-h-[266px] overflow-y-auto rounded-xl border border-ink/12 bg-white",
+                "max-h-66 overflow-y-auto rounded-xl border border-ink/12 bg-white",
                 isSearching && "opacity-50",
               )}
             >
@@ -528,7 +528,7 @@ export default function GroupQuote({
                         {locked ? (
                           <Text
                             as="span"
-                            className="mt-0.5 block font-mono text-[10px] tracking-[0.05em] text-ink-muted"
+                            className="mt-0.5 block font-mono text-[10px] tracking-wider text-ink-muted"
                           >
                             this course
                           </Text>
@@ -557,7 +557,7 @@ export default function GroupQuote({
             </Box>
           </Box>
         ) : (
-          <Box className="mx-auto max-w-[440px]">
+          <Box className="mx-auto max-w-110">
             <Box as="ol" className="mb-4.5 list-none p-0">
               <Box
                 as="li"
@@ -618,7 +618,7 @@ export default function GroupQuote({
               </Text>
               <Text
                 as="span"
-                className="font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase"
+                className="font-mono text-[10px] tracking-widest text-ink-muted uppercase"
               >
                 .xls or .xlsx · up to 4 MB
               </Text>
@@ -642,7 +642,7 @@ export default function GroupQuote({
         )}
 
         {selected.size >= 3 ? (
-          <Box className="mx-auto mt-4 max-w-[440px] rounded-[10px] bg-paper-warm px-4 py-3.25 text-[13px] leading-[1.55] text-ink/70">
+          <Box className="mx-auto mt-4 max-w-110 rounded-[10px] bg-paper-warm px-4 py-3.25 text-[13px] leading-[1.55] text-ink/70">
             Selecting several programs? We will quote per-program{" "}
             <b className="text-ink">and</b> as an annual package, and tell you
             which comes out cheaper. Nothing to choose here.
@@ -672,7 +672,7 @@ export default function GroupQuote({
       <Box>
         <Text
           as="h3"
-          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-[-0.025em] text-ink"
+          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-tight text-ink"
         >
           Is this a one-time program or a recurring one?
         </Text>
@@ -803,7 +803,7 @@ export default function GroupQuote({
       <Box>
         <Text
           as="h3"
-          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-[-0.025em] text-ink"
+          className="mb-6 text-center font-display text-[clamp(19px,2vw,25px)] font-medium tracking-tight text-ink"
         >
           Review and send your request.
         </Text>
@@ -982,7 +982,7 @@ export default function GroupQuote({
                 <Text
                   as="p"
                   role="alert"
-                  className="mt-3 text-[13px] leading-[1.5] text-destructive sm:col-span-2"
+                  className="mt-3 text-[13px] leading-normal text-destructive sm:col-span-2"
                 >
                   {submitError}
                 </Text>
@@ -1107,7 +1107,7 @@ export default function GroupQuote({
         >
           <Text
             as="h3"
-            className="mb-2.5 max-w-[26ch] font-display text-[clamp(19px,2vw,24px)] font-medium leading-[1.25] tracking-[-0.025em] text-ink"
+            className="mb-2.5 max-w-[26ch] font-display text-[clamp(19px,2vw,24px)] font-medium leading-tight tracking-tight text-ink"
           >
             {courseName
               ? `${stripTrainingSuffix(courseName)} Training Packages & Pricing`
@@ -1132,11 +1132,11 @@ export default function GroupQuote({
                   pack.best ? "border-2 border-navy" : "border-ink/12",
                 )}
               >
-                <Box className="mb-2.5 h-[19px]">
+                <Box className="mb-2.5 h-4.5">
                   {pack.best ? (
                     <Text
                       as="span"
-                      className="inline-block rounded bg-lime px-2 py-0.75 font-mono text-[10px] tracking-[0.1em] text-navy uppercase"
+                      className="inline-block rounded bg-lime px-2 py-0.75 font-mono text-[10px] tracking-widest text-navy uppercase"
                     >
                       Most chosen
                     </Text>
@@ -1156,19 +1156,19 @@ export default function GroupQuote({
                 </Text>
                 <Text
                   as="span"
-                  className="mt-1.5 mb-3.5 block font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase"
+                  className="mt-1.5 mb-3.5 block font-mono text-[10px] tracking-widest text-ink-muted uppercase"
                 >
                   {pack.unit}
                 </Text>
                 <Text
                   as="p"
-                  className="border-t border-ink/10 pt-3 text-[13px] leading-[1.5] text-ink"
+                  className="border-t border-ink/10 pt-3 text-[13px] leading-normal text-ink"
                 >
                   {pack.hours}
                 </Text>
                 <Text
                   as="p"
-                  className="mt-auto pt-2.5 text-xs leading-[1.5] text-ink-muted"
+                  className="mt-auto pt-2.5 text-xs leading-normal text-ink-muted"
                 >
                   {pack.who}
                 </Text>

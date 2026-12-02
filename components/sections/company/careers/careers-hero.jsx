@@ -15,7 +15,7 @@ export default function CareersHero({ heading, breadcrumbs, image }) {
       id="top"
       className="flex flex-col bg-paper px-10 pt-6 pb-5.5 max-[900px]:pt-16 max-[900px]:pb-18 max-[600px]:px-4 max-[600px]:pt-9 max-[600px]:pb-11 min-[901px]:min-h-[calc(100svh-69px)]"
     >
-      <Box className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col">
+      <Box className="mx-auto flex w-full max-w-300 flex-1 flex-col">
         <Box className="flex flex-1 flex-col justify-center">
           <Box className="grid grid-cols-[1.15fr_0.85fr] items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
             <Reveal>

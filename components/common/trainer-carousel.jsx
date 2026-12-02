@@ -166,7 +166,7 @@ export default function TrainerCarousel({ people, desktopCards = 3 }) {
         role="group"
         aria-label="Instructors"
         className={cn(
-          "grid grid-flow-col gap-5 overflow-x-auto pt-1.5 pb-3 [scroll-snap-type:x_mandatory] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "grid grid-flow-col gap-5 overflow-x-auto pt-1.5 pb-3 [scroll-snap-type:x_mandatory] [scrollbar-none] [&::-webkit-scrollbar]:hidden",
           AUTO_COLS,
         )}
       >

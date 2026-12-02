@@ -18,7 +18,7 @@ export default function DeliveryModes({
     <Section
       id="delivery"
       className={cn(
-        "scroll-mt-[calc(44px_+_var(--mobile-toc-h,0px))] lg:scroll-mt-[calc(4px_+_var(--mobile-toc-h,0px))] border-t border-ink/10",
+        "scroll-mt-[calc(44px+var(--mobile-toc-h,0px))] lg:scroll-mt-[calc(4px+var(--mobile-toc-h,0px))] border-t border-ink/10",
         className,
       )}
     >
