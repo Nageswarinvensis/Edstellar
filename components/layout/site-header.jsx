@@ -98,7 +98,7 @@ export default function SiteHeader() {
             title="Edstellar"
             className="mr-3 flex shrink-0 items-center duration-200 min-[1280px]:mr-6"
           >
-            <Image src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={139} height={50} priority />
+            <Image src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={139} height={49} priority />
           </Link>
 
           <MegaMenu onOpenBrief={brief.show} />

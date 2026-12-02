@@ -44,7 +44,7 @@ export default function HomeHero({ data }) {
               key={i}
               as="p"
               className={cn(
-                "max-w-140 text-[17px] leading-[1.6] text-ink-muted [&_strong]:font-bold [&_strong]:text-ink",
+                "lg:max-w-140 text-[17px] leading-[1.6] text-ink-muted [&_strong]:font-bold [&_strong]:text-ink",
                 i === 0 ? "mt-6.5" : "mt-3"
               )}
             >
@@ -85,7 +85,7 @@ export default function HomeHero({ data }) {
 
         {/* Right rail — tier stack card */}
         {panel && (
-          <Reveal className="max-lg:mx-auto max-lg:w-full max-lg:max-w-130">
+          <Reveal className="max-lg:w-full">
             <Box as="aside" aria-label="How Edstellar's L&D layers fit together" className="rounded-[14px] border border-ink/12 bg-white px-5 pb-5 pt-5">
 
               {/* Card header */}

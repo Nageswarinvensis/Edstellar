@@ -60,8 +60,11 @@ export default function HomeClients({ data }) {
                     src={logo.src}
                     alt={logo.alt}
                     title={logo.alt}
-                    width={120}
-                    height={32}
+                    // Ratio only: CSS sets the size. Kept above the 120px
+                    // cap so a capped wide logo never matches one attribute
+                    // exactly (Next warns when only one side differs).
+                    width={240}
+                    height={64}
                     className="h-7 w-auto max-w-[120px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                   />
                 </Box>

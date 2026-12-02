@@ -98,6 +98,10 @@ const DEFAULT_SECTIONS = [
   "faqs",
 ];
 
+// Sub-pages kept out of search: `noindex, nofollow` (still reachable from
+// the menu and hub, just not indexed).
+const NO_INDEX = new Set(["360-degree-feedback"]);
+
 export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
@@ -110,6 +114,7 @@ export async function generateMetadata({ params }) {
     description: service.seo.description,
     path: `/${PILLAR}/${slug}`,
     image: service.seo.image,
+    noIndex: NO_INDEX.has(slug),
   });
 }
 
