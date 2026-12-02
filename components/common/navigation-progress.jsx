@@ -183,7 +183,7 @@ export default function NavigationProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[1001] h-[2px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-1001 h-0.5"
     >
       <div
         className="h-full w-full origin-left bg-navy"

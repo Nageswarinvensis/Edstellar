@@ -249,7 +249,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
 
       <Box as="form" aria-label="Build your brief" noValidate onSubmit={handleSubmit(onSubmit, onInvalid)} className="relative">
         {alert ? (
-          <Text as="p" role="alert" className="mt-4 rounded-[10px] border border-[#FF8A80]/45 bg-[#FF8A80]/8 px-3 py-2.5 text-[13px] leading-[1.5] text-[#FFB4AB]">
+          <Text as="p" role="alert" className="mt-4 rounded-[10px] border border-[#FF8A80]/45 bg-[#FF8A80]/8 px-3 py-2.5 text-[13px] leading-normal text-[#FFB4AB]">
             {alert}
           </Text>
         ) : null}
@@ -259,7 +259,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
           <label htmlFor="brief-needs" className={cn(LABEL, "mb-2 tracking-[0.14em]")}>
             Or describe what you need in your own words
           </label>
-          <Text as="p" id="brief-needs-hint" className="-mt-0.5 mb-2 text-[13px] leading-[1.5] text-paper/60">
+          <Text as="p" id="brief-needs-hint" className="-mt-0.5 mb-2 text-[13px] leading-normal text-paper/60">
             Goals, audience, number of people, locations, timelines. Optional if you chose a service above.
           </Text>
           <textarea
@@ -269,7 +269,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
             aria-describedby="brief-needs-hint"
             aria-invalid={Boolean(errors.requirements)}
             {...register("requirements")}
-            className={cn(INPUT, "block min-h-24 resize-y leading-[1.5]")}
+            className={cn(INPUT, "block min-h-24 resize-y leading-normal")}
           />
           <FieldError message={errors.requirements?.message} />
         </Box>
@@ -303,7 +303,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
           </Box>
           <CountryPhoneFields form={{ register, control, watch, setValue, errors }} phoneLabel="Phone" dark labelled country={false} />
 
-          <Text as="p" className="mt-1.5 text-[13px] leading-[1.5] text-paper/55">
+          <Text as="p" className="mt-1.5 text-[13px] leading-normal text-paper/55">
             Edstellar uses these details to reply to your brief. See the{" "}
             <a href="/privacy-policy" title="Click here to read the privacy policy" className="text-paper underline underline-offset-3">privacy policy</a>.
           </Text>

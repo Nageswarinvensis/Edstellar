@@ -115,7 +115,7 @@ function Visual({ visual, alt = "" }) {
             return (
               <Box key={node.label} className="flex items-center">
                 {i > 0 ? <Arrow /> : null}
-                <span className={cn("flex flex-col items-center gap-2 text-[10.5px] uppercase tracking-[0.1em]", node.active ? "font-medium text-navy" : "text-ink-muted")}>
+                <span className={cn("flex flex-col items-center gap-2 text-[10.5px] uppercase tracking-widest", node.active ? "font-medium text-navy" : "text-ink-muted")}>
                   <span
                     className={cn(
                       "flex size-15 rounded-xl border max-[420px]:size-11",
@@ -124,7 +124,7 @@ function Visual({ visual, alt = "" }) {
                     )}
                   >
                     {node.kind === "bars"
-                      ? NODE_BARS.map((cls, k) => <i key={k} className={cn("flex-1 rounded-[2px]", cls)} />)
+                      ? NODE_BARS.map((cls, k) => <i key={k} className={cn("flex-1 rounded-xs", cls)} />)
                       : Icon ? <Icon size={22} strokeWidth={1.7} /> : null}
                   </span>
                   {node.label}
@@ -142,7 +142,7 @@ function Visual({ visual, alt = "" }) {
               <Lock size={12} />
             </b>
             {visual.vault.map((label) => (
-              <span key={label} className="rounded-full bg-paper/10 px-2.5 py-1 text-center text-[10px] uppercase tracking-[0.1em] text-paper">
+              <span key={label} className="rounded-full bg-paper/10 px-2.5 py-1 text-center text-[10px] uppercase tracking-widest text-paper">
                 {label}
               </span>
             ))}
@@ -179,7 +179,7 @@ function Visual({ visual, alt = "" }) {
                   zone.active ? "scale-112 border-navy bg-navy max-[420px]:scale-100" : "border-ink/12 bg-white",
                 )}
               >
-                <b className={cn("text-[9.5px] font-normal tracking-[0.1em] max-[420px]:text-[8.5px]", zone.active ? "text-paper/70" : "text-ink-muted")}>{zone.zone}</b>
+                <b className={cn("text-[9.5px] font-normal tracking-widest max-[420px]:text-[8.5px]", zone.active ? "text-paper/70" : "text-ink-muted")}>{zone.zone}</b>
                 <span className={cn("text-[13px] max-[420px]:text-[11px]", zone.active ? "text-lime" : "text-navy")}>{zone.time}</span>
               </span>
             ))}
@@ -189,7 +189,7 @@ function Visual({ visual, alt = "" }) {
     case "venn":
       return visual.svg ? (
         <Box
-          className="w-full p-2.5 [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-67.5 [&_text]:font-mono [&_text]:text-[9px] [&_text]:tracking-[0.1em]"
+          className="w-full p-2.5 [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-67.5 [&_text]:font-mono [&_text]:text-[9px] [&_text]:tracking-widest"
           dangerouslySetInnerHTML={{ __html: visual.svg }}
         />
       ) : null;

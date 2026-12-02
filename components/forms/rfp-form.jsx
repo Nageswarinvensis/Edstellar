@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 const ACCEPT = [".pdf", ".docx", ".xlsx"];
 const INPUT =
-  "w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-[15px] text-ink outline-none placeholder:text-ink/40 focus:border-navy aria-[invalid=true]:border-red-500";
+  "w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-[16px] text-ink outline-none placeholder:text-ink/40 focus:border-navy aria-[invalid=true]:border-red-500";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -74,7 +74,7 @@ function Part({ number, title, children }) {
     <Box as="fieldset" className="m-0 border-0 border-b border-ink/12 p-0 pb-9 not-first:pt-9 last:border-b-0">
       <legend className="sr-only">{title}</legend>
       <Text as="p" aria-hidden="true" className="mb-6 flex items-baseline gap-3 font-display text-[21px] font-semibold text-ink">
-        <Text as="span" className="font-mono text-[11px] text-ink-muted">
+        <Text as="span" className="font-mono text-[12px] text-ink-muted">
           {pad(number)}
         </Text>
         {title}
@@ -313,7 +313,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
             <textarea id="rfp-msg" rows={4} {...register("message")} placeholder="Evaluation criteria, documents you need, key dates" className={cn(INPUT, "resize-y")} />
           </Field>
           {submitError ? (
-            <Text as="p" role="alert" className="mt-6 text-[13px] leading-[1.5] text-red-600">
+            <Text as="p" role="alert" className="mt-6 text-[12px] leading-normal text-red-600">
               {submitError}
             </Text>
           ) : null}
@@ -329,7 +329,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
       </Box>
 
       <Box as="aside" aria-labelledby="rfp-after-h" className="rounded-[20px] bg-navy p-8 text-paper lg:sticky lg:top-24">
-        <Text as="p" className="mb-2 font-mono text-[11px] tracking-[0.16em] text-lime uppercase">
+        <Text as="p" className="mb-2 font-mono text-[12px] tracking-[0.16em] text-lime uppercase">
           {data.after.kicker}
         </Text>
         <RichHeading as="h3" id="rfp-after-h" heading={data.after.heading} className="mb-6 text-paper" emphasisClassName="text-lime" />
@@ -340,7 +340,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
               <Text
                 as="span"
                 className={cn(
-                  "relative grid size-10 flex-none place-items-center rounded-full border font-display text-[15px] font-semibold",
+                  "relative grid size-10 flex-none place-items-center rounded-full border font-display text-[16px] font-semibold",
                   index === data.after.steps.length - 1 ? "border-lime bg-lime text-navy" : "border-paper/30 text-paper",
                 )}
               >

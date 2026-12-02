@@ -169,7 +169,7 @@ export default function CoachingProcess({ data }) {
               <Box as="li" key={stat.value} className="flex flex-col gap-1 rounded-[14px] border border-ink/12 bg-white p-5">
                 {Icon ? <Icon size={20} strokeWidth={1.6} className="mb-2 text-navy" aria-hidden="true" /> : null}
                 <Text as="b" className="font-display text-[18px] font-bold leading-[1.2] text-ink">{stat.value}</Text>
-                <Text as="span" className="text-[14px] leading-[1.5] text-ink-muted">{stat.label}</Text>
+                <Text as="span" className="text-[14px] leading-normal text-ink-muted">{stat.label}</Text>
               </Box>
             );
           })}

@@ -89,11 +89,11 @@ export default function CoachingConfidentialCompare({ data }) {
               {points.map((pt, i) => {
                 const Icon = POINT_ICONS[pt.icon] ?? Lock;
                 return (
-                  <Reveal as="li" key={pt.title} delay={i + 3} className="flex gap-3.5 text-[14.5px] leading-[1.5] text-ink-muted">
+                  <Reveal as="li" key={pt.title} delay={i + 3} className="flex gap-3.5 text-[14.5px] leading-normal text-ink-muted">
                       <Box
                         as="span"
                         aria-hidden="true"
-                        className="flex size-[38px] flex-none items-center justify-center rounded-[11px] bg-lime-soft text-navy"
+                        className="flex size-9 flex-none items-center justify-center rounded-[11px] bg-lime-soft text-navy"
                       >
                         <Icon size={18} strokeWidth={1.7} />
                       </Box>
@@ -118,13 +118,13 @@ export default function CoachingConfidentialCompare({ data }) {
               aria-hidden="true"
               className="flex items-center gap-1.5 bg-navy px-4 py-2.5"
             >
-              <span className="size-[9px] rounded-full bg-lime" />
-              <span className="size-[9px] rounded-full bg-paper/25" />
-              <span className="size-[9px] rounded-full bg-paper/25" />
+              <span className="size-2 rounded-full bg-lime" />
+              <span className="size-2 rounded-full bg-paper/25" />
+              <span className="size-2 rounded-full bg-paper/25" />
               <Text as="span" className="ml-2.5 font-display font-semibold text-[13px] text-paper">
                 {win.title ?? "Team's view"}
               </Text>
-              <Text as="span" className="ml-auto font-mono text-[11px] uppercase tracking-[0.1em] text-lime">
+              <Text as="span" className="ml-auto font-mono text-[11px] uppercase tracking-widest text-lime">
                 {win.session}
               </Text>
             </Box>
@@ -147,7 +147,7 @@ export default function CoachingConfidentialCompare({ data }) {
                     {/* Label — mono uppercase */}
                     <Text
                       as="b"
-                      className="font-mono text-[10.5px] font-normal uppercase tracking-[0.1em] text-ink-muted max-[600px]:col-start-1"
+                      className="font-mono text-[10.5px] font-normal uppercase tracking-widest text-ink-muted max-[600px]:col-start-1"
                     >
                       {row.label}
                     </Text>

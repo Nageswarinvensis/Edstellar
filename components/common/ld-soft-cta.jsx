@@ -50,7 +50,7 @@ export default function LdSoftCta({ data }) {
               {heading}
             </Text>
             {description ? (
-              <Text as="p" className="m-0 text-[15px] leading-[1.5] text-ink-muted">
+              <Text as="p" className="m-0 text-[15px] leading-normal text-ink-muted">
                 {description}
               </Text>
             ) : null}

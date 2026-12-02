@@ -64,7 +64,7 @@ export default function FooterBand() {
 
   return (
     <Box as="section" aria-labelledby="footer-band-h" className="border-t border-ink/12 bg-paper-warm text-ink">
-      <Box className="mx-auto grid max-w-[1360px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-6 px-10 py-10 max-[900px]:grid-cols-1 max-sm:px-4 max-sm:py-8">
+      <Box className="mx-auto grid max-w-340 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-12 gap-y-6 px-10 py-10 max-[900px]:grid-cols-1 max-sm:px-4 max-sm:py-8">
         <Text as="h2" id="footer-band-h" className="m-0 text-[clamp(24px,2.6vw,28px)] leading-[1.1] font-bold tracking-[-0.03em]">
           {band.heading}
           <em className="font-serif font-normal text-ink">{band.emphasis}</em>

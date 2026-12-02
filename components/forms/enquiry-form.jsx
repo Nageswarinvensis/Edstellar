@@ -177,7 +177,7 @@ export default function EnquiryForm({ data, thankYou = "contact-us", program, qu
 
         <Box className={drawer ? undefined : "sm:col-span-2"}>
           {submitError ? (
-            <Text as="p" role="alert" className="mb-4 text-[13.5px] leading-[1.5] text-destructive">
+            <Text as="p" role="alert" className="mb-4 text-[13.5px] leading-normal text-destructive">
               {submitError}
             </Text>
           ) : null}

@@ -23,7 +23,7 @@ const pad = (n) => String(n).padStart(2, "0");
 /** Heading + intro at the top of a section. */
 function Head({ id, data, dark = false, center = false }) {
   return (
-    <Reveal className={cn("mb-11 max-w-[60rem]", center && "mx-auto text-center")}>
+    <Reveal className={cn("mb-11 max-w-240", center && "mx-auto text-center")}>
       <RichHeading as="h2" id={`${id}-h`} heading={data.heading} className={cn("max-w-[26ch]", center && "mx-auto", dark && "text-paper")} emphasisClassName={dark ? "text-lime" : "text-ink"} />
       {data.description ? (
         <Text as="p" className={cn("mt-4 max-w-[62ch] text-[17px] leading-[1.7]", center && "mx-auto", dark && "text-paper/75")}>

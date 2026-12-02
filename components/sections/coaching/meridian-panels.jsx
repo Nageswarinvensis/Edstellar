@@ -27,7 +27,7 @@ function MatchPanel({ panel }) {
           {panel.brief.fields.map((field) => (
             <Box key={field.label}>
               <Box as="dt" className="mt-1.5 text-[11.5px] text-paper/55">{field.label}</Box>
-              <Box as="dd" className="m-0 flex flex-wrap gap-1 text-[13px] leading-[1.5] text-paper">
+              <Box as="dd" className="m-0 flex flex-wrap gap-1 text-[13px] leading-normal text-paper">
                 {field.tags?.length
                   ? field.tags.map((tag) => (
                       <Text as="span" key={tag} className={CHIP}>{tag}</Text>
@@ -111,7 +111,7 @@ function QuestionsPanel({ panel }) {
               as="p"
               key={line.text}
               className={cn(
-                "mb-1.5 max-w-[90%] rounded-[10px] px-2.75 py-2 text-[13px] leading-[1.5] text-paper",
+                "mb-1.5 max-w-[90%] rounded-[10px] px-2.75 py-2 text-[13px] leading-normal text-paper",
                 line.side === "coach" ? "ml-auto bg-lime/10" : "bg-paper/6",
               )}
             >
@@ -128,7 +128,7 @@ function QuestionsPanel({ panel }) {
             <Box
               key={question.text}
               className={cn(
-                "mb-1.5 flex justify-between gap-2.5 rounded-[10px] border border-paper/10 px-2.75 py-2.25 text-[13px] leading-[1.5] text-paper",
+                "mb-1.5 flex justify-between gap-2.5 rounded-[10px] border border-paper/10 px-2.75 py-2.25 text-[13px] leading-normal text-paper",
                 question.used && "opacity-55",
               )}
             >
@@ -174,7 +174,7 @@ function ReportPanel({ panel }) {
           })}
         </Box>
         <Text as="p" className="mt-1 mb-2 font-display text-[13px] font-semibold text-ink">{panel.assignment_label}</Text>
-        <Text as="p" className="m-0 rounded-lg bg-lime-soft px-3 py-2.5 text-[13px] leading-[1.5] text-ink">{panel.assignment}</Text>
+        <Text as="p" className="m-0 rounded-lg bg-lime-soft px-3 py-2.5 text-[13px] leading-normal text-ink">{panel.assignment}</Text>
       </Box>
       <Box as="aside" className="flex min-w-0 flex-col gap-3.5">
         <Box className="grid gap-2">

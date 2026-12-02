@@ -122,10 +122,10 @@ export default function StickyFooter({ data }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className={`
-        fixed inset-x-0 bottom-0 z-[920] px-5 lg:px-10
+        fixed inset-x-0 bottom-0 z-920 px-5 lg:px-10
         border-t border-lime/22 bg-navy
         shadow-[0_-18px_40px_-30px_rgba(10,22,40,0.9)]
-        transition-transform duration-[450ms] ease-out
+        transition-transform duration-450ms ease-out
         ${visible ? "translate-y-0" : "translate-y-[110%]"}
       `}
     >

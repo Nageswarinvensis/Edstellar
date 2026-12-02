@@ -70,7 +70,7 @@ export default function CoachingTracks({ data }) {
         <Box
           role="tablist"
           aria-label="Coaching focus areas"
-          className="relative mx-auto aspect-square w-full max-w-[540px]"
+          className="relative mx-auto aspect-square w-full max-w-135"
         >
           {/* SVG background: dashed outer ring, navy center circle, lime dashed ring */}
           <svg
@@ -105,7 +105,7 @@ export default function CoachingTracks({ data }) {
             aria-hidden="true"
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none"
           >
-            <Text as="small" className="font-mono text-[10px] uppercase tracking-[0.14em] text-lime leading-[1.5] whitespace-pre-line">
+            <Text as="small" className="font-mono text-[10px] uppercase tracking-[0.14em] text-lime leading-normal whitespace-pre-line">
               {centerLines.join("\n")}
             </Text>
           </Box>
@@ -127,8 +127,8 @@ export default function CoachingTracks({ data }) {
                 onClick={() => setActive(index)}
                 style={{ top: pos.top, left: pos.left }}
                 className={cn(
-                  "absolute -translate-x-1/2 -translate-y-1/2 w-[156px] rounded-[14px] border px-3 py-3.5 text-left font-display font-semibold text-[14px] leading-[1.25] transition-all duration-250 cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-navy focus-visible:outline-offset-[4px]",
-                  "max-[600px]:w-[104px] max-[600px]:text-[11.5px] max-[600px]:px-1.5 max-[600px]:py-2.5",
+                  "absolute -translate-x-1/2 -translate-y-1/2 w-39 rounded-[14px] border px-3 py-3.5 text-left font-display font-semibold text-[14px] leading-tight transition-all duration-250 cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-navy focus-visible:outline-offset-4",
+                  "max-[600px]:w-26 max-[600px]:text-[11.5px] max-[600px]:px-1.5 max-[600px]:py-2.5",
                   isActive
                     ? "bg-navy text-paper border-navy shadow-[0_0_0_6px_rgba(200,241,53,.35)]"
                     : "bg-white border-ink/22 text-ink hover:border-navy hover:shadow-lift",
@@ -137,7 +137,7 @@ export default function CoachingTracks({ data }) {
                 <Text
                   as="span"
                   className={cn(
-                    "mb-1 block font-mono font-normal text-[11px] leading-[1]",
+                    "mb-1 block font-mono font-normal text-[11px] leading-none",
                     isActive ? "text-lime" : "text-ink-muted",
                   )}
                 >
@@ -183,7 +183,7 @@ export default function CoachingTracks({ data }) {
                   <Text as="p" className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2.5">
                     What the team works on
                   </Text>
-                  <Box as="ul" className="m-0 list-none p-0 flex flex-col gap-[9px]">
+                  <Box as="ul" className="m-0 list-none p-0 flex flex-col gap-2">
                     {item.work_on.map((point) => (
                       <Box as="li" key={point} className="flex items-center gap-2.5 text-[15px] text-ink">
                         <Check size={18} strokeWidth={1.8} className="flex-none text-navy" aria-hidden="true" />

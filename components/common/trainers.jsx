@@ -14,7 +14,7 @@ export default function Trainers({ trainers, desktopCards }) {
   return (
     <Section
       id="trainers"
-      className="scroll-mt-[calc(44px_+_var(--mobile-toc-h,0px))] lg:scroll-mt-[calc(4px_+_var(--mobile-toc-h,0px))] border-t border-ink/10"
+      className="scroll-mt-[calc(44px+var(--mobile-toc-h,0px))] lg:scroll-mt-[calc(4px+var(--mobile-toc-h,0px))] border-t border-ink/10"
     >
       <Reveal delay={1}>
         <RichHeading

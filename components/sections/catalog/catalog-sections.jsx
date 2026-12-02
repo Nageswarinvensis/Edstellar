@@ -59,7 +59,7 @@ export function CatalogHero({ data, breadcrumbs }) {
             height={data.image.height}
             fetchPriority="high"
             decoding="async"
-            className="block aspect-[8/7] w-full rounded-[16px] object-cover shadow-[0_30px_60px_-30px_rgba(10,22,40,0.5)]"
+            className="block aspect-8/7 w-full rounded-[16px] object-cover shadow-[0_30px_60px_-30px_rgba(10,22,40,0.5)]"
           />
         </Reveal>
       </Box>

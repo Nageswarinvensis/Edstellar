@@ -28,7 +28,7 @@ export default function BlogPostCard({ post }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/12 bg-white transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1.5 hover:border-ink/22 hover:shadow-[0_18px_40px_-18px_rgba(10,22,40,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {/* Not a link: only the title is clickable. */}
-      <Box className="relative block aspect-[2/1] flex-none overflow-hidden bg-paper-cream after:absolute after:inset-x-0 after:bottom-0 after:h-0.75 after:origin-left after:scale-x-0 after:bg-lime after:transition-transform after:duration-300 after:content-[''] group-hover:after:scale-x-100">
+      <Box className="relative block aspect-2/1 flex-none overflow-hidden bg-paper-cream after:absolute after:inset-x-0 after:bottom-0 after:h-0.75 after:origin-left after:scale-x-0 after:bg-lime after:transition-transform after:duration-300 after:content-[''] group-hover:after:scale-x-100">
         {post.cover_image ? (
           <img decoding="async"
             src={post.cover_image}
@@ -74,7 +74,7 @@ export default function BlogPostCard({ post }) {
 
         <Box className="mt-auto flex items-center justify-between gap-3 pt-6">
           {post.published_at ? (
-            <Text as="span" className="text-[13px] leading-[1.5] text-ink-muted">
+            <Text as="span" className="text-[13px] leading-normal text-ink-muted">
               Updated on:{" "}
               <time dateTime={post.published_at}>
                 {format(new Date(post.published_at), "MMMM d, yyyy")}
