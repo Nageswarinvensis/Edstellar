@@ -45,7 +45,7 @@ export default function V2Instructor({ data }) {
                 <Image src={card.image} alt={card.image_alt || ""} title={card.image_alt || undefined} loading="lazy" width={card.image_width || 588} height={card.image_height || 400} className="block h-full w-auto max-w-full object-contain" />
               </Box>
             )}
-            <Text as="h3" className="mt-1 mb-2.5 text-[21px] leading-[1.25]">{card.heading}</Text>
+            <Text as="h3" className="mt-1 mb-2.5 text-[18px] leading-[1.3]">{card.heading}</Text>
             <Text className="text-[14.5px] leading-[1.55] text-ink">{card.text}</Text>
           </Reveal>
         ))}

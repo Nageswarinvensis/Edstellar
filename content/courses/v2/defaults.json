@@ -67,6 +67,20 @@
       "ISO 27001 certified"
     ]
   },
+  "course_globe": {
+    "caption": "Training Delivered Across the Globe",
+    "regions": [
+      "North America",
+      "Latin America",
+      "Europe",
+      "Middle East",
+      "Africa",
+      "India",
+      "Southeast Asia",
+      "East Asia",
+      "Australia and New Zealand"
+    ]
+  },
   "course_products": {
     "heading": "Edstellar Products That Extend Your Training",
     "text": "Alongside its instructor-led programs, Edstellar offers seven products that find skill gaps, run learning, assess leaders and keep teams improving after the training ends.",

@@ -18,8 +18,13 @@ import RichHeading from "@/components/common/rich-heading";
  * `CourseInfoStrip` (always dark); the domain page uses `ProofBar`.
  *
  * Design: `header.hero` on the course page.
+ *
+ * `headingSize` is the H1's below-desktop size; the course page passes `""`
+ * for the site default (38px on mobile, above the 32px H2).
  */
-function Hero({ hero, breadcrumbs }) {
+const MOBILE_H1 = "max-lg:text-[clamp(32px,5vw,50px)]";
+
+function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1 }) {
   if (!hero) return null;
 
   return (
@@ -47,7 +52,7 @@ function Hero({ hero, breadcrumbs }) {
             <RichHeading
               as="h1"
               heading={hero.heading}
-              className="mb-2.5 max-lg:text-[clamp(32px,5vw,50px)]"
+              className={`mb-2.5 ${headingSize}`.trim()}
             />
           </Reveal>
 

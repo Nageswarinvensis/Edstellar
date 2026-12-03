@@ -94,7 +94,7 @@ export default function V2Products({ data }) {
         <V2Heading
           parts={heading}
           as="h3"
-          className="text-[clamp(21px,2.3vw,27px)] leading-[1.2] font-medium tracking-[-0.02em]"
+          className="text-[clamp(20px,2vw,24px)] leading-[1.25] font-medium tracking-[-0.02em]"
         />
         {text && <Text className="mt-2.5 max-w-[760px] text-[15.5px] leading-[1.55] text-ink-muted">{text}</Text>}
       </Box>

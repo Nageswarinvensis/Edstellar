@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
@@ -50,6 +50,97 @@ function ColumnLabel({ className, children }) {
   );
 }
 
+/** Pointer travel (px) before a press on the strip counts as a drag, not a
+ * tab click. */
+const DRAG_THRESHOLD = 5;
+
+/**
+ * Makes a hidden-scrollbar horizontal strip usable with a mouse: click-drag
+ * scrolls it, a vertical wheel scrolls it sideways (until it hits an end, then
+ * the page scrolls as normal), and `fade` says which edges have more tabs
+ * past them. Touch and trackpads keep their native scrolling.
+ */
+function useDragScroll() {
+  const ref = useRef(null);
+  const drag = useRef(null);
+  const [fade, setFade] = useState({ start: false, end: false });
+
+  const updateFade = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setFade({ start: el.scrollLeft > 1, end: el.scrollLeft < max - 1 });
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+
+    function onWheel(event) {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const atEnd = event.deltaY > 0 ? el.scrollLeft >= max - 1 : el.scrollLeft <= 1;
+      if (max <= 0 || atEnd) return;
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    }
+
+    function onPointerDown(event) {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag.current = { x: event.clientX, left: el.scrollLeft, moved: false };
+    }
+
+    function onPointerMove(event) {
+      const state = drag.current;
+      if (!state) return;
+      const dx = event.clientX - state.x;
+      if (!state.moved && Math.abs(dx) < DRAG_THRESHOLD) return;
+      state.moved = true;
+      el.scrollLeft = state.left - dx;
+    }
+
+    function onPointerUp() {
+      const state = drag.current;
+      drag.current = null;
+      if (!state?.moved) return;
+      // A drag ends with a click on whichever tab is under the pointer;
+      // swallow that click so dragging never switches tabs. The click, if
+      // any, fires right after pointerup, so the flag is cleared next tick.
+      suppressClick = true;
+      setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+    }
+
+    let suppressClick = false;
+    function onClickCapture(event) {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    updateFade();
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", updateFade, { passive: true });
+    el.addEventListener("pointerdown", onPointerDown);
+    el.addEventListener("click", onClickCapture, true);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("resize", updateFade);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", updateFade);
+      el.removeEventListener("pointerdown", onPointerDown);
+      el.removeEventListener("click", onClickCapture, true);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("resize", updateFade);
+    };
+  }, [updateFade]);
+
+  return { ref, fade };
+}
+
 /**
  * Audience's "teams that benefit" body: a department tab strip that swaps
  * the panel below it — heading and lede, the workflow friction each team
@@ -65,6 +156,7 @@ function ColumnLabel({ className, children }) {
  */
 export default function DepartmentTabs({ departments, topic }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { ref: stripRef, fade } = useDragScroll();
 
   if (!departments?.length) return null;
 
@@ -78,35 +170,58 @@ export default function DepartmentTabs({ departments, topic }) {
           Explore by Function/Department/Teams
         </Text>
 
-        <Box
-          role="tablist"
-          aria-label="Departments"
-          className="no-scrollbar -mx-1 flex max-w-full gap-2 overflow-x-auto px-1 py-0.5"
-        >
-          {departments.map((department, index) => {
-            const isActive = index === activeIndex;
+        {/* One row; mouse users drag or wheel it sideways (`useDragScroll`),
+            and a fade on either edge shows there are more tabs past it. */}
+        <Box className="relative min-w-0 max-w-full">
+          <Box
+            ref={stripRef}
+            role="tablist"
+            aria-label="Departments"
+            className="no-scrollbar -mx-1 flex max-w-full cursor-grab gap-2 overflow-x-auto px-1 py-0.5 select-none active:cursor-grabbing"
+          >
+            {departments.map((department, index) => {
+              const isActive = index === activeIndex;
 
-            return (
-              <button
-                key={department.name}
-                id={`dept-tab-${index}`}
-                type="button"
-                role="tab"
-                title={`Click here to view how ${topic || "this training"} benefits ${department.name}`}
-                aria-selected={isActive}
-                aria-controls={`dept-panel-${index}`}
-                onClick={() => setActiveIndex(index)}
-                className={cn(
-                  "flex-none cursor-pointer rounded-full border px-4.5 py-2.25 font-display text-[13.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime/60",
-                  isActive
-                    ? "border-navy bg-navy text-lime"
-                    : "border-ink/15 bg-white text-ink/65 hover:border-navy hover:text-ink",
-                )}
-              >
-                {department.name}
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={department.name}
+                  id={`dept-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  title={`Click here to view how ${topic || "this training"} benefits ${department.name}`}
+                  aria-selected={isActive}
+                  aria-controls={`dept-panel-${index}`}
+                  onClick={(event) => {
+                    setActiveIndex(index);
+                    // Bring a half-hidden tab fully into view.
+                    event.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                  }}
+                  className={cn(
+                    "flex-none cursor-pointer rounded-full border px-4.5 py-2.25 font-display text-[13.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime/60",
+                    isActive
+                      ? "border-navy bg-navy text-lime"
+                      : "border-ink/15 bg-white text-ink/65 hover:border-navy hover:text-ink",
+                  )}
+                >
+                  {department.name}
+                </button>
+              );
+            })}
+          </Box>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 -left-1 w-10 bg-linear-to-r from-paper to-transparent transition-opacity duration-200",
+              fade.start ? "opacity-100" : "opacity-0",
+            )}
+          />
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 -right-1 w-14 bg-linear-to-l from-paper to-transparent transition-opacity duration-200",
+              fade.end ? "opacity-100" : "opacity-0",
+            )}
+          />
         </Box>
       </Box>
 

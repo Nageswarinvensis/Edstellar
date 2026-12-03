@@ -337,7 +337,7 @@ export default function V2Delivery({ data }) {
           <V2Heading
             parts={panelHeading}
             as="h3"
-            className="text-[21px] leading-[1.25] font-medium tracking-[-0.02em] [text-wrap:balance] text-white"
+            className="text-[18px] leading-[1.3] font-medium tracking-[-0.02em] [text-wrap:balance] text-white"
             emClassName="font-display font-medium tracking-[-0.02em] not-italic text-lime"
           />
           {panel_kicker && (
@@ -353,7 +353,7 @@ export default function V2Delivery({ data }) {
                   {SCALE_S[scale]} · {format_words?.[fmt]?.[1] ?? fmt}
                 </span>
               </Box>
-              <h4 className="font-display text-[19px] leading-[1.25] font-medium tracking-[-0.02em] text-white">{s.heading}</h4>
+              <h4 className="font-display text-[16px] leading-[1.5] font-semibold tracking-[-0.01em] text-white">{s.heading}</h4>
               <p className="text-[14.5px] text-white/72">{s.text}</p>
               {s.steps?.length > 0 && (
                 <ol className="relative my-1 grid grid-cols-2 gap-x-1.5 gap-y-3 min-[720px]:grid-cols-4 min-[720px]:gap-y-1.5 min-[720px]:before:absolute min-[720px]:before:top-[5px] min-[720px]:before:right-[12%] min-[720px]:before:left-1 min-[720px]:before:border-t min-[720px]:before:border-dashed min-[720px]:before:border-lime/65">

@@ -78,7 +78,7 @@ export default function CoursePageV2({ course: data, cmsCourse }) {
       <V2RealWorld data={course.course_realworld} />
       <V2Delivery data={course.course_delivery} />
       <V2Instructor data={course.course_instructor} />
-      <V2Why data={course.course_why} credentials={course.course_credentials} products={course.course_products} />
+      <V2Why data={course.course_why} credentials={course.course_credentials} globe={course.course_globe} products={course.course_products} />
       <V2Faq data={course.course_faq} />
       {/* The live site's sections, shared with the old layout (not v2 sections),
           fed from the page's own CMS course as live is. */}

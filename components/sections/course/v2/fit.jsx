@@ -380,8 +380,10 @@ export default function V2Fit({ data }) {
   if (!data?.levels?.length) return null;
   const { heading, lead, select_label, scale_note, selected_label, tabs = {}, levels, hint_kinds, learn_note, apply_note, learn_label, apply_label, apply_book_label, apply_badge, capability_label, sample_note, close = [], cta } = data;
   // Only the tabs the levels carry: a course without "apply" playbooks shows
-  // Learn and Practice.
-  const tabList = TABS.filter((t) => levels.some((l) => l[t]));
+  // Learn and Practice. A tab counts only when it has a heading — the CMS
+  // sends an unfilled tab as a blank object (`{ heading: null, … }`), not
+  // leaves it out, and that rendered an empty tab and an empty <h4>.
+  const tabList = TABS.filter((t) => levels.some((l) => l[t]?.heading));
   const steps = levels.slice(0, 3);
   const mixed = levels[3];
 
@@ -430,7 +432,7 @@ export default function V2Fit({ data }) {
 
       <Box className="grid gap-[26px] min-[900px]:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] min-[900px]:items-start min-[900px]:gap-[clamp(24px,3vw,44px)]">
         <Box className="min-w-0">
-          {select_label && <Text as="h3" className="mt-1.5 mb-3.5 text-[clamp(20px,1.9vw,25px)] min-[900px]:mb-5">{select_label}</Text>}
+          {select_label && <Text as="h3" className="mt-1.5 mb-3.5 text-[clamp(20px,2vw,24px)] leading-[1.25] min-[900px]:mb-5">{select_label}</Text>}
 
           {/* Desktop: the staircase */}
           <Box role="group" aria-label={select_label} className="hidden min-[900px]:block">
@@ -475,7 +477,7 @@ export default function V2Fit({ data }) {
               <Box className="px-4 pt-[18px] pb-4 min-[701px]:px-7 min-[701px]:pt-6 min-[701px]:pb-5">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-olive">{selected_label}</span>
                 <Box className="mb-3.5">
-                  <Text as="h3" className="mt-2.5 mb-1 text-[clamp(19px,1.9vw,25px)] leading-[1.25]">{l.heading}</Text>
+                  <Text as="h3" className="mt-2.5 mb-1 text-[clamp(20px,2vw,24px)] leading-[1.25]">{l.heading}</Text>
                   <Text className="text-[14.5px]">{l.description}</Text>
                 </Box>
 
@@ -503,7 +505,7 @@ export default function V2Fit({ data }) {
                 <Box key={round} className="@container relative">
                   {tabList.map((t) => (
                     <Box key={t} role="tabpanel" hidden={tab !== t}>
-                      <Text as="h4" className="mb-1.5 text-[18px] leading-[1.3]">{l[t]?.heading}</Text>
+                      {l[t]?.heading && <Text as="h4" className="mb-1.5 text-[14px] leading-[1.45]">{l[t].heading}</Text>}
                       <Text className="mb-3.5 text-[14.5px] leading-[1.6]">{l[t]?.description}</Text>
                       {t === "learn" && <LearnView level={l} label={learn_label} note={learn_note} />}
                       {t === "practice" && <PracticeView level={l} kinds={hint_kinds} />}

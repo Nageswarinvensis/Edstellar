@@ -22,7 +22,7 @@ function Panel({ chip, lensKey }) {
   return (
     <Box className="grid min-w-0 content-start gap-2.5">
       <span className="justify-self-start font-mono text-[10px] uppercase tracking-[0.14em] text-olive">{lensKey}</span>
-      <Text as="h3" className="text-[21px] leading-[1.25] [text-wrap:balance]">{chip.heading}</Text>
+      <Text as="h3" className="text-[18px] leading-[1.3] [text-wrap:balance]">{chip.heading}</Text>
       <Text className="text-[15px] text-ink">{chip.summary}</Text>
       <Box className="mt-1 grid gap-4 min-[720px]:grid-cols-2">
         <Box>
@@ -240,7 +240,7 @@ export default function V2Audience({ data }) {
 
       {progression?.rows?.length > 0 && (
         <Reveal className="mt-[34px]">
-          <V2Heading parts={progression.heading} as="h3" className="mb-1.5 text-[clamp(20px,2vw,24px)] leading-[1.25]" emClassName="font-display tracking-[-0.02em]" />
+          <V2Heading parts={progression.heading} as="h3" className="mb-1.5 text-[clamp(20px,2vw,24px)] leading-[1.25]" emClassName="font-display font-medium tracking-[-0.02em]" />
           <Text ref={progressionRef} className="mb-4 text-[14px]">{progression.text}</Text>
           {/* Phones: one card per skill — a four-stop track and its labels
               cannot fit a table cell at this width without overlapping. */}

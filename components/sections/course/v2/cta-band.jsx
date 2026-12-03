@@ -23,7 +23,7 @@ export default function V2CtaBand({ cta: value, className, tone = "paper", butto
       )}
     >
       {cta.heading && (
-        <Text as="h3" className={cn("mb-1.5 text-[19px] leading-[1.3]", dark && "text-white")}>
+        <Text as="h3" className={cn("mb-1.5 text-[18px] leading-[1.3]", dark && "text-white")}>
           {cta.heading}
         </Text>
       )}
