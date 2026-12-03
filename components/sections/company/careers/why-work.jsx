@@ -12,7 +12,7 @@ export default function WhyWork({ data }) {
 
   return (
     <Section id="why" aria-labelledby="why-h" className="border-t border-ink/12 bg-paper-warm">
-      <Reveal className="mb-11 max-w-[62ch]">
+      <Reveal className="mb-8 lg:mb-11 max-w-[62ch]">
         <RichHeading
           as="h2"
           id="why-h"
@@ -30,8 +30,8 @@ export default function WhyWork({ data }) {
       <Box className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {data.items.map((item, index) => (
           <Reveal key={item.title} delay={(index % 2) + 1}>
-            <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-7 transition-[transform,box-shadow] duration-250 hover:-translate-y-1.25 hover:shadow-[0_22px_46px_-28px_rgba(10,22,40,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <IconTile name={item.icon} className="mb-4 size-10.5 rounded-[11px] bg-lime-soft text-navy" />
+            <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-5 lg:p-7 transition-[transform,box-shadow] duration-250 hover:-translate-y-1.25 hover:shadow-[0_22px_46px_-28px_rgba(10,22,40,0.5)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <IconTile name={item.icon} className="mb-4 size-10.5 rounded-[12px] bg-lime-soft text-navy" />
               <Text as="h3" className="mb-2 text-base leading-[1.3] font-bold tracking-[-0.01em]">
                 {item.title}
               </Text>

@@ -5,12 +5,12 @@ import Reveal from "@/components/common/reveal";
 import IconTile from "@/components/sections/company/icon";
 
 /** "Who can contribute" role tiles, a note, then the focused-area topics.
- * Design: become-a-guest-author `.role-grid`, `.role-tile`, `.topic-grid`. */
+- Design: become-a-guest-author `.role-grid`, `.role-tile`, `.topic-grid`. */
 export default function Contributors({ data }) {
   if (!data?.roles?.length) return null;
 
   return (
-    <Section aria-labelledby="who-h" className="bg-paper-warm lg:py-30">
+    <Section aria-labelledby="who-h" className="bg-paper-warm">
       <Reveal className="max-w-[62ch]">
         <Text
           as="h2"
@@ -24,11 +24,11 @@ export default function Contributors({ data }) {
         </Text>
       </Reveal>
 
-      <Box className="mt-8 mb-6 grid grid-cols-1 gap-4 min-[481px]:grid-cols-2 md:grid-cols-5">
+      <Box className="my-6 grid grid-cols-1 gap-4 min-[469px]:grid-cols-3 lg:grid-cols-5 lg:my-6">
         {data.roles.map((role, index) => (
           <Reveal key={role.label} delay={Math.min(index + 1, 4)}>
-            <Box className="h-full rounded-[14px] border border-ink/12 bg-white px-4.5 py-6 text-center shadow-[0_1px_2px_rgba(10,22,40,0.06)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.75 hover:shadow-[0_6px_24px_rgba(10,22,40,0.08)]">
-              <IconTile name={role.icon} className="mx-auto mb-3.5" />
+            <Box className="flex h-full flex-col items-start rounded-[14px] border border-ink/12 bg-white p-5 text-left shadow-[0_1px_2px_rgba(10,22,40,0.06)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.75 hover:shadow-[0_6px_24px_rgba(10,22,40,0.08)] min-[469px]:block min-[469px]:text-center lg:p-6">
+              <IconTile name={role.icon} className="mb-3.5 min-[469px]:mx-auto" />
               <Text as="h3" className="text-[14.5px] leading-[1.3] font-medium tracking-normal">
                 {role.label}
               </Text>
@@ -38,7 +38,7 @@ export default function Contributors({ data }) {
       </Box>
 
       {data.note ? (
-        <Text as="p" className="mb-16 max-w-[72ch] text-[15.5px] leading-[1.65]">
+        <Text as="p" className="mb-8 max-w-[72ch] text-[16px] leading-[1.65] lg:mb-16">
           {data.note}
         </Text>
       ) : null}
@@ -53,7 +53,7 @@ export default function Contributors({ data }) {
               {data.topics_heading}
             </Text>
             {data.topics_description ? (
-              <Text as="p" className="text-[15.5px] leading-[1.65]">
+              <Text as="p" className="text-[16px] leading-[1.65]">
                 {data.topics_description}
               </Text>
             ) : null}

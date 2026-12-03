@@ -24,7 +24,7 @@ export default function CompanyHero({ id, heading, description, breadcrumbs, ima
     >
       <Box
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[10%] -bottom-[40%] size-105 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-lime)_22%,transparent),transparent_70%)]"
+        className="pointer-events-none absolute right-[-10%] bottom-[-40%] size-105 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-lime)_22%,transparent),transparent_70%)]"
       />
 
       <Box
@@ -90,7 +90,7 @@ export default function CompanyHero({ id, heading, description, breadcrumbs, ima
 
         {image ? (
           <Reveal delay={1}>
-            <Box className="aspect-video overflow-hidden rounded-[14px] border border-white/16 bg-navy-soft shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:aspect-[4/3]">
+            <Box className="aspect-video overflow-hidden rounded-[14px] border border-white/16 bg-navy-soft shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:aspect-4/3">
               <img loading="eager"
                 src={image.src}
                 alt={image.alt}

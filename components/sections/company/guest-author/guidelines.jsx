@@ -10,7 +10,7 @@ export default function Guidelines({ data }) {
   if (!data?.items?.length) return null;
 
   return (
-    <Section aria-labelledby="guide-h" className="bg-paper-warm lg:py-30">
+    <Section aria-labelledby="guide-h" className="bg-paper-warm">
       <Reveal>
         <SectionHead id="guide-h" heading={data.heading} />
       </Reveal>
@@ -19,12 +19,12 @@ export default function Guidelines({ data }) {
           <Reveal
             key={item.title}
             delay={(index % 4) + 1}
-            className="rounded-[14px] border border-l-3 border-ink/12 border-l-lime bg-white px-8 py-6"
+            className="rounded-[14px] border border-l-3 border-ink/12 border-l-lime bg-white p-5 lg:p-7"
           >
-            <Text as="h3" className="mb-1.5 text-[15.5px] leading-[1.35] font-medium tracking-normal">
+            <Text as="h3" className="mb-1.5 text-[16px] leading-[1.35] font-medium tracking-normal">
               {item.title}
             </Text>
-            <Text as="p" className="text-[14.5px] leading-[1.6]">
+            <Text as="p" className="text-[16px] leading-[1.6]">
               {item.description}
             </Text>
           </Reveal>
