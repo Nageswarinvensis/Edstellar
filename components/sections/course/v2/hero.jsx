@@ -73,7 +73,7 @@ export default function V2Hero({ hero, breadcrumbs }) {
         </Box>
 
         {illustration_url && (
-          <figure className="relative mx-auto w-full max-w-[760px] min-w-0 pt-11 lg:pt-0">
+          <figure className="relative mx-auto w-full max-w-[760px] min-w-0">
             <Box className="relative aspect-[560/485] w-full">
               {/* An <img>, not an <object>: <object> cannot carry alt or title.
                   The hero SVGs animate with CSS @keyframes only, which play
