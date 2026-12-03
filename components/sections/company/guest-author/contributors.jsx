@@ -58,7 +58,7 @@ export default function Contributors({ data }) {
               </Text>
             ) : null}
           </Reveal>
-          <Reveal as="ul" delay={1} className="mt-8 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5 p-0">
+          <Reveal as="ul" delay={1} className="mt-8 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 lg:gap-4 p-0">
             {data.topics.map((topic) => (
               <Box
                 as="li"
