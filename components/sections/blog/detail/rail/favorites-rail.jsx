@@ -15,17 +15,13 @@ export const FAVORITES_URL = "https://www.google.com/preferences/favorites?q=eds
  * button is the sticky bottom bar (`FavoritesBar`), so the card is hidden. A plain link, so no third-party script loads; clicks are
  * counted in GA4 as `add_to_favorites` (`FavoritesLink`).
  *
- * The heading is fixed and one line ("Liked this article?"); the text names
- * the article (`articleTitle`, the CMS's `blog.title`): Add Edstellar on
- * Google to see more like "{title}" in Search and Discover. Trailing
- * punctuation is dropped so a question title does not end `?"`. Without a
- * title the text falls back to the generic line. Option 2 of the heading
- * options page (approved).
+ * The heading is "Get more articles like this"; the body is always
+ * "Add Edstellar as a preferred source on Google to see more of our articles
+ * in Search and Discover."
  *
  * Design: `google-favorites-edstellar-example.html`, example 1.
  */
-export default function FavoritesRail({ articleTitle, variant = "rail" }) {
-  const title = articleTitle?.trim().replace(/[\s?!.:;,]+$/, "");
+export default function FavoritesRail({ variant = "rail" }) {
   // The same card in two places: pinned in the desktop rail ("rail"), and
   // floating at the bottom of the screen below `lg` ("sticky", inside
   // `FavoritesBar`) — there as one row, heading beside the button, no text.
@@ -46,15 +42,11 @@ export default function FavoritesRail({ articleTitle, variant = "rail" }) {
         id={headingId}
         className={cn("m-0 font-display text-[14px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink", sticky && "min-w-0 flex-1 truncate")}
       >
-        Liked this article?
+        Get more articles like this
       </Text>
       {!sticky && (
         <Text as="p" className="m-0 mt-1 text-[11px] leading-[1.5] text-pretty text-ink-muted">
-          {title ? (
-            <>Add Edstellar on Google to see more like “{title}” in Search and Discover.</>
-          ) : (
-            <>Get our content prioritized in your Google Search and Discover feed.</>
-          )}
+          <>Add Edstellar as a preferred source on Google to see more of our articles in Search and Discover.</>
         </Text>
       )}
       <FavoritesLink
