@@ -37,7 +37,7 @@ export default function V2Hero({ hero, breadcrumbs, askAi = null }) {
             {heading}
           </Text>
           {subhead && (
-            <Text className="mb-5 font-serif text-[clamp(26px,2.5vw,38px)] font-medium italic leading-[1.15] tracking-[-0.01em] text-ink">
+            <Text className="mb-3.5 font-serif text-[clamp(17px,1.6vw,21px)] leading-[1.3] text-ink italic">
               {subhead}
             </Text>
           )}

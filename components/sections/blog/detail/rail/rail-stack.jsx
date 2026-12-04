@@ -56,7 +56,7 @@ export default function RailStack({ pinned, children }) {
   return (
     <Box ref={ref} className="lg:sticky lg:top-[79px]">
       {pinned}
-      <Box className="relative mt-3 max-lg:flex max-lg:flex-col max-lg:gap-3">
+      <Box className="relative mt-3 max-lg:mt-0 max-lg:flex max-lg:flex-col max-lg:gap-3">
         {cards.map((card, index) => (
           <Box
             key={card.key ?? index}

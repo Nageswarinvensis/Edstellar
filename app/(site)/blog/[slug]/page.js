@@ -22,6 +22,8 @@ import BlogDetailToc from "@/components/sections/blog/detail/blog-detail-toc";
 import BlogDetailCategories from "@/components/sections/blog/detail/blog-detail-categories";
 import BlogDetailMoreInsights from "@/components/sections/blog/detail/blog-detail-more-insights";
 import BlogRail from "@/components/sections/blog/detail/rail/blog-rail";
+import FavoritesBar from "@/components/sections/blog/detail/rail/favorites-bar";
+import FavoritesRail from "@/components/sections/blog/detail/rail/favorites-rail";
 
 import JsonLd from "@/components/seo/json-ld";
 
@@ -329,6 +331,11 @@ export default async function BlogPostPage({ params }) {
           </Box>
         </Box>
       </Section>
+
+      {/* Below lg: "Add to favorites" fixed to the bottom of the screen. */}
+      <FavoritesBar>
+        <FavoritesRail articleTitle={blog.title} variant="sticky" />
+      </FavoritesBar>
 
       <BlogDetailSubscribeCta />
 

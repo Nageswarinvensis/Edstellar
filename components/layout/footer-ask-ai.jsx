@@ -1,5 +1,6 @@
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
+import AskAiRow from "@/components/common/ask-ai-row";
 import { FOOTER_ASK_AI } from "@/lib/constants";
 
 /** Exported for the course hero's Ask AI row (`course-ask-ai.jsx`); `className` sets its colour. */
@@ -21,14 +22,13 @@ export function ArrowOut() {
 
 /**
  * "Ask AI about Edstellar": four links that open ChatGPT, Gemini, Claude or
- * Perplexity in a new tab with a ready-made evaluation prompt. A Server
- * Component — the hrefs are built here, so no client JS is needed.
+ * Perplexity in a new tab with a ready-made evaluation prompt. The links are
+ * plain tool URLs; `AskAiRow` attaches the prompt on click.
  *
  * Design: `Ask AI on Edstellar – Working Demo.html`, homepage footer card.
  */
 export default function FooterAskAi() {
   const { heading, text, fine, tools, prompt } = FOOTER_ASK_AI;
-  const q = encodeURIComponent(prompt);
 
   return (
     <Box className="rounded-[14px] border border-paper/12 bg-navy-soft px-6 py-5">
@@ -43,11 +43,12 @@ export default function FooterAskAi() {
       <Text as="p" className="m-0 mt-2 text-[14px] leading-[1.6] text-paper/60">
         {text}
       </Text>
-      <Box as="ul" aria-label={heading} className="m-0 mt-4 grid list-none grid-cols-4 gap-2.5 p-0 max-[700px]:grid-cols-2">
+      <AskAiRow prompt={prompt} aria-label={heading} className="m-0 mt-4 grid list-none grid-cols-4 gap-2.5 p-0 max-[700px]:grid-cols-2">
         {tools.map((tool) => (
           <li key={tool.name}>
             <a
-              href={tool.base + q}
+              href={tool.href}
+              data-ai-base={tool.base}
               target="_blank"
               rel="nofollow noopener noreferrer"
               title={`Ask ${tool.name} about Edstellar`}
@@ -59,7 +60,7 @@ export default function FooterAskAi() {
             </a>
           </li>
         ))}
-      </Box>
+      </AskAiRow>
       <Text as="p" className="m-0 mt-3 text-[12px] leading-[1.5] text-paper/60">
         {fine}
       </Text>

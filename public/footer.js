@@ -15,6 +15,16 @@
     var ft = document.querySelector('.ft');
     if (!ft) return;
 
+    /* --- Ask AI: links are plain tool URLs; the prompt is attached on click --- */
+    ft.querySelectorAll('.askai-row[data-ai-prompt]').forEach(function (row) {
+      row.addEventListener('click', function (e) {
+        var link = e.target.closest('a[data-ai-base]');
+        if (!link) return;
+        e.preventDefault();
+        window.open(link.getAttribute('data-ai-base') + encodeURIComponent(row.getAttribute('data-ai-prompt')), '_blank', 'noopener,noreferrer');
+      });
+    });
+
     /* --- mobile accordions --- */
     var mq = window.matchMedia('(max-width:600px)');
     var toggles = document.querySelectorAll('.fh-m');
