@@ -13,6 +13,7 @@
  *
  * Design: `Edstellar-New-Lanch SETUP/Edstellar_Corporate_Training_Hub 6.html`.
  */
+
 const CONTACT = { label: "Request a training proposal", href: "#contact", title: "Click here to request a corporate training proposal from Edstellar" };
 const CATALOG = { label: "Browse the training catalog", href: "/corporate-training-catalog", title: "Click here to browse the full Edstellar corporate training catalog" };
 
