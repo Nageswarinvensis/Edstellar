@@ -112,12 +112,13 @@ function Group({ group, stage, open, onToggle }) {
  * groups, then Company, Resources, Work with Edstellar and the contact block.
  * Selecting a stage highlights the services tagged with it — never hides any
  * — and on phones opens the groups that hold a match. A client leaf only for
- * that stage state; all links are in the server HTML.
+ * that stage state; all links are in the server HTML. `askAi` (server-rendered)
+ * sits under the 5A rail.
  *
  * Design: footer-option-c-v3-launch 51 `.ft-top`, `.rail`, `.stages`, `.svc`,
  * `.lower`.
  */
-export default function FooterIndex({ brand, contact }) {
+export default function FooterIndex({ brand, contact, askAi }) {
   const [stage, setStage] = useState(null);
   const [closed, setClosed] = useState(() => new Set());
 
@@ -168,46 +169,49 @@ export default function FooterIndex({ brand, contact }) {
       <Box className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-start gap-x-16 gap-y-10 pb-10 max-[900px]:grid-cols-1">
         {brand}
 
-        <Box className="rounded-[14px] border border-paper/12 bg-navy-soft px-6 py-5">
-          <Box className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <Text as="p" className="m-0 font-serif text-[22px] leading-[1.2] font-semibold text-paper">
-              Find services by Edstellar 5A stage
-            </Text>
-            <Text as="p" className="m-0 text-[14px] text-paper/60">
-              Select a stage to highlight the services and tools for it.
-            </Text>
-          </Box>
-          <Box role="group" aria-label="Edstellar 5A stages" className="relative grid grid-cols-5 before:absolute before:inset-x-[10%] before:top-3.75 before:h-px before:bg-paper/22">
-            {FOOTER_STAGES.map((item, index) => {
-              const on = stage === item.key;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => pick(item.key)}
-                  className={cn(
-                    "group/st relative flex min-h-14 cursor-pointer flex-col items-center gap-2 rounded-[10px] px-1 font-body text-[14px] leading-[1.3] font-medium max-sm:text-[12px]",
-                    on ? "text-lime" : "text-paper/60",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
+        <Box className="flex flex-col gap-4.5">
+          <Box className="rounded-[14px] border border-paper/12 bg-navy-soft px-6 py-5">
+            <Box className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <Text as="p" className="m-0 font-serif text-[22px] leading-[1.2] font-semibold text-paper">
+                Find services by Edstellar 5A stage
+              </Text>
+              <Text as="p" className="m-0 text-[14px] text-paper/60">
+                Select a stage to highlight the services and tools for it.
+              </Text>
+            </Box>
+            <Box role="group" aria-label="Edstellar 5A stages" className="relative grid grid-cols-5 before:absolute before:inset-x-[10%] before:top-3.75 before:h-px before:bg-paper/22">
+              {FOOTER_STAGES.map((item, index) => {
+                const on = stage === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => pick(item.key)}
                     className={cn(
-                      "grid size-7.5 place-items-center rounded-full border-[1.5px] font-mono text-[11px] leading-none transition-transform duration-200 group-hover/st:scale-[1.08] max-sm:size-7",
-                      on ? "border-lime bg-lime text-navy" : "border-paper/45 bg-navy-soft text-paper",
+                      "group/st relative flex min-h-14 cursor-pointer flex-col items-center gap-2 rounded-[10px] px-1 font-body text-[14px] leading-[1.3] font-medium max-sm:text-[12px]",
+                      on ? "text-lime" : "text-paper/60",
                     )}
                   >
-                    {pad(index + 1)}
-                  </span>
-                  {item.label}
-                </button>
-              );
-            })}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "grid size-7.5 place-items-center rounded-full border-[1.5px] font-mono text-[11px] leading-none transition-transform duration-200 group-hover/st:scale-[1.08] max-sm:size-7",
+                        on ? "border-lime bg-lime text-navy" : "border-paper/45 bg-navy-soft text-paper",
+                      )}
+                    >
+                      {pad(index + 1)}
+                    </span>
+                    {item.label}
+                  </button>
+                );
+              })}
+            </Box>
+            <Text as="p" role="status" className="m-0 mt-3 text-[14px] text-lime-soft empty:hidden">
+              {stage ? `${label}: ${hitCount} services and tools highlighted below.` : ""}
+            </Text>
           </Box>
-          <Text as="p" role="status" className="m-0 mt-3 text-[14px] text-lime-soft empty:hidden">
-            {stage ? `${label}: ${hitCount} services and tools highlighted below.` : ""}
-          </Text>
+          {askAi}
         </Box>
       </Box>
 

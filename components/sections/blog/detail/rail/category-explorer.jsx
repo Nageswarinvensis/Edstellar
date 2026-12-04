@@ -17,6 +17,11 @@ const fmt = (n) => n.toLocaleString("en-US");
  *
  * Design: Blog page v2 `.rx`, `.rx-chips`, `.rx-feat`, `.rx-list`,
  * `.rx-row`, `.rx-panel`, `.rx-all`.
+ *
+ * Short desktop screens (rail beside the article, under 860px tall): the card must fit under the pinned rail
+ * card without scrolling, so the delivery chips hide and the categories go
+ * two to a row with a smaller icon, the name and the open/close chevron
+ * (counts move to the `title`); an opened category spans both columns.
  */
 export default function CategoryExplorer({ categories = [], featuredDomain }) {
   const [open, setOpen] = useState(null);
@@ -40,7 +45,7 @@ export default function CategoryExplorer({ categories = [], featuredDomain }) {
         emphasis="your teams"
       />
 
-      <Box as="ul" aria-label="Delivery options" className="mt-3 flex list-none flex-wrap gap-1.5 p-0">
+      <Box as="ul" aria-label="Delivery options" className="mt-3 flex list-none flex-wrap gap-1.5 p-0 [@media(min-width:1141px)_and_(max-height:860px)]:hidden">
         {["Onsite", "Virtual", "Customized"].map((chip) => (
           <Box
             as="li"
@@ -76,7 +81,7 @@ export default function CategoryExplorer({ categories = [], featuredDomain }) {
         </a>
       ) : null}
 
-      <Box as="ul" className="mt-2.5 flex list-none flex-col gap-1.5 p-0">
+      <Box as="ul" className="mt-2.5 flex list-none flex-col gap-1.5 p-0 [@media(min-width:1141px)_and_(max-height:860px)]:grid [@media(min-width:1141px)_and_(max-height:860px)]:grid-cols-2 [@media(min-width:1141px)_and_(max-height:860px)]:gap-1">
         {categories.map((group) => {
           const isOpen = open === group.key;
           const count = group.domains.reduce((sum, d) => sum + d.course_count, 0);
@@ -88,23 +93,23 @@ export default function CategoryExplorer({ categories = [], featuredDomain }) {
               key={group.key}
               className={cn(
                 "rounded-xl border transition-colors duration-300",
-                isOpen ? "border-ink/22 bg-white" : "border-ink/12 bg-paper",
+                isOpen ? "border-ink/22 bg-white [@media(min-width:1141px)_and_(max-height:860px)]:col-span-2" : "border-ink/12 bg-paper",
               )}
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                title={`Click here to ${isOpen ? "hide" : "show"} ${group.label} training domains`}
+                title={`Click here to ${isOpen ? "hide" : "show"} ${group.label} training domains (${group.domains.length} ${group.domains.length === 1 ? "domain" : "domains"}, ${fmt(count)} courses)`}
                 onClick={() => setOpen(isOpen ? null : group.key)}
-                className="flex w-full cursor-pointer items-center gap-3 rounded-xl py-2 pr-2.5 pl-2 text-left transition-transform duration-200 hover:translate-x-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="flex w-full cursor-pointer items-center gap-3 rounded-xl py-2 pr-2.5 pl-2 text-left [@media(min-width:1141px)_and_(max-height:860px)]:gap-1 [@media(min-width:1141px)_and_(max-height:860px)]:py-1.5 [@media(min-width:1141px)_and_(max-height:860px)]:pr-1 [@media(min-width:1141px)_and_(max-height:860px)]:pl-1.5 transition-transform duration-200 hover:translate-x-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
-                <GroupIcon group={group.key} />
+                <GroupIcon group={group.key} compact />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <b className="font-display text-[14px] leading-[1.3] font-semibold text-ink">
+                  <b className="font-display text-[14px] leading-[1.3] font-semibold text-ink [@media(min-width:1141px)_and_(max-height:860px)]:text-[11px] [@media(min-width:1141px)_and_(max-height:860px)]:leading-[1.25]">
                     {group.label}
                   </b>
-                  <span className="text-[12px] leading-[1.4] text-ink-muted">
+                  <span className="text-[12px] leading-[1.4] text-ink-muted [@media(min-width:1141px)_and_(max-height:860px)]:hidden">
                     {group.domains.length}{" "}
                     {group.domains.length === 1 ? "domain" : "domains"} ·{" "}
                     {fmt(count)} courses
@@ -114,7 +119,7 @@ export default function CategoryExplorer({ categories = [], featuredDomain }) {
                   size={16}
                   aria-hidden="true"
                   className={cn(
-                    "flex-none text-ink transition-transform duration-300",
+                    "flex-none text-ink transition-transform duration-300 [@media(min-width:1141px)_and_(max-height:860px)]:size-3 [@media(min-width:1141px)_and_(max-height:860px)]:text-ink-muted",
                     isOpen && "rotate-180",
                   )}
                 />
@@ -170,7 +175,7 @@ export default function CategoryExplorer({ categories = [], featuredDomain }) {
   );
 }
 
-function GroupIcon({ group, dark = false }) {
+function GroupIcon({ group, dark = false, compact = false }) {
   const Icon = RAIL_CATEGORY_ICONS[group];
   if (!Icon) return null;
   return (
@@ -179,6 +184,7 @@ function GroupIcon({ group, dark = false }) {
       className={cn(
         "grid size-9 flex-none place-items-center rounded-[10px]",
         dark ? "bg-lime/14 text-lime" : "bg-paper-warm text-navy",
+        compact && "[@media(min-width:1141px)_and_(max-height:860px)]:size-6 [@media(min-width:1141px)_and_(max-height:860px)]:rounded-md [&>svg]:[@media(min-width:1141px)_and_(max-height:860px)]:size-4",
       )}
     >
       <Icon size={20} strokeWidth={1.6} />

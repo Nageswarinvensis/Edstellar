@@ -321,9 +321,11 @@ export default async function BlogPostPage({ params }) {
             </Box>
           </Box>
 
-          {/* RIGHT - training rail (explore, catalog, quote, coaching) */}
-          <Box className="hidden h-full lg:block">
-            <BlogRail categories={railCategories} />
+          {/* RIGHT - training rail (favorites, explore, catalog, quote,
+              coaching). Below lg the grid is one column, so the rail follows
+              the article and author card as a plain stack (see RailStack). */}
+          <Box className="mt-6 h-full lg:mt-0">
+            <BlogRail categories={railCategories} articleTitle={blog.title} />
           </Box>
         </Box>
       </Section>

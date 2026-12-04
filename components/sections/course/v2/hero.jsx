@@ -12,8 +12,10 @@ import { cn } from "@/lib/utils";
  * CTAs, beside the transparent hero illustration (`<object>`
  * keeps the SVG's own animation).
  */
-export default function V2Hero({ hero, breadcrumbs }) {
-  if (!hero) return null;
+export default function V2Hero({ hero, breadcrumbs, askAi = null }) {
+  // No heading means the CMS sent no `course_hero`: only the default
+  // buttons are left, so render nothing rather than a hero of bare buttons.
+  if (!hero?.heading) return null;
   const { heading, subhead, description, intro_text, formats = [], actions = [], illustration_url, illustration_alt } = hero;
   // The CMS's `illustration_alt` when it sends one; otherwise the course
   // heading (markup stripped), so the image is never unnamed.
@@ -70,6 +72,8 @@ export default function V2Hero({ hero, breadcrumbs }) {
               ))}
             </Box>
           )}
+          {/* "Ask AI about this course" (`CourseAskAi`), under the buttons. */}
+          {askAi}
         </Box>
 
         {illustration_url && (

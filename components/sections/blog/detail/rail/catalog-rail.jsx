@@ -16,7 +16,7 @@ export default function CatalogRail({ thankYou }) {
     <Box
       as="section"
       aria-labelledby="rail-catalog-h"
-      className="relative overflow-hidden rounded-2xl bg-navy p-4.5 text-paper"
+      className="relative overflow-hidden rounded-2xl bg-navy p-4 text-paper [@media(min-width:1141px)_and_(max-height:680px)]:p-3.5"
     >
       <RailEyebrow className="text-paper/60">Free download</RailEyebrow>
       <Text
@@ -27,16 +27,18 @@ export default function CatalogRail({ thankYou }) {
         The Edstellar{" "}
         <em className="font-serif text-[1.12em] font-bold">training catalog</em>.
       </Text>
-      <Text as="p" className="mt-1.5 text-[12px] leading-[1.5] text-paper/72">
+      {/* Dropped on short screens so the whole form fits in the sticky rail. */}
+      <Text as="p" className="mt-1.5 text-[12px] leading-[1.5] text-paper/72 [@media(min-width:1141px)_and_(max-height:680px)]:hidden">
         2,000+ instructor-led programs across 76 domains, in one PDF.
       </Text>
 
-      <Box className="mt-3 rounded-[14px] bg-white p-3.5 text-ink">
+      <Box className="mt-3 rounded-[14px] bg-white p-3 text-ink [@media(min-width:1141px)_and_(max-height:680px)]:mt-2.5 [@media(min-width:1141px)_and_(max-height:680px)]:p-2.5">
         <DownloadForm
           brochureKey="catalog"
           idPrefix="rail-catalog"
           formLabel="Catalog download"
           submitLabel="Get the catalog"
+          compact
           thankYou={thankYou}
         />
       </Box>

@@ -5,6 +5,7 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import FooterBand from "@/components/layout/footer-band";
 import FooterIndex from "@/components/layout/footer-index";
+import FooterAskAi from "@/components/layout/footer-ask-ai";
 import {
   SITE,
   FOOTER_LEGAL_LINKS,
@@ -154,7 +155,7 @@ export default function SiteFooter() {
 
       <Box className="border-t border-paper/12 bg-navy text-paper">
         <Box className="mx-auto max-w-[1360px] px-10 pt-20 pb-10 max-sm:px-4 max-sm:pt-10 max-sm:pb-6">
-          <FooterIndex brand={<Brand />} contact={<Contact />} />
+          <FooterIndex brand={<Brand />} contact={<Contact />} askAi={<FooterAskAi />} />
         </Box>
       </Box>
 

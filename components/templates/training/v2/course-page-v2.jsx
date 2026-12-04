@@ -1,5 +1,6 @@
 import Box from "@/components/ui/Box";
 import V2Hero from "@/components/sections/course/v2/hero";
+import CourseAskAi from "@/components/sections/course/course-ask-ai";
 import CourseInfo from "@/components/sections/course/course-info";
 import BrochureGate from "@/components/common/brochure-gate";
 import V2Gap from "@/components/sections/course/v2/gap";
@@ -61,7 +62,11 @@ export default function CoursePageV2({ course: data, cmsCourse }) {
       brochureKey={cmsCourse?.brochure ? `course:${cmsCourse.slug}` : null}
       title={cmsCourse?.domain_name ? `${cmsCourse.domain_name} training brochure` : "Training brochure"}
     >
-      <V2Hero hero={course.course_hero} breadcrumbs={cmsCourse?.breadcrumbs?.items} />
+      <V2Hero
+        hero={course.course_hero}
+        breadcrumbs={cmsCourse?.breadcrumbs?.items}
+        askAi={<CourseAskAi topic={topic} slug={cmsCourse?.slug} />}
+      />
       {/* The live course's proof bar (CMS `proof`), as on the old layout. */}
       <CourseInfo proof={cmsCourse?.proof} capabilityModel={cmsCourse?.CapabilityModel} trainersImage={trainersImage} />
       <V2Gap data={course.course_gap} />

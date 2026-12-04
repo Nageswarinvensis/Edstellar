@@ -33,8 +33,8 @@ export default function BlogDetailAuthorCard({
 
   return (
     <Reveal className="rounded-2xl border border-ink/10 bg-white p-4">
-      <Box className="flex items-center gap-4">
-        <Box className="flex size-14 flex-none items-center justify-center overflow-hidden rounded-full bg-navy text-lime">
+      <Box className="flex items-center gap-4 max-sm:gap-3">
+        <Box className="flex size-14 flex-none max-sm:size-12 items-center justify-center overflow-hidden rounded-full bg-navy text-lime">
           {avatar ? (
             <img decoding="async" loading="lazy"
               src={avatar}
@@ -47,15 +47,32 @@ export default function BlogDetailAuthorCard({
           )}
         </Box>
 
-        <Box>
-          <Box className="flex flex-wrap items-center gap-4">
-            <Text
-              as="p"
-              className="font-display text-base font-semibold text-ink"
-            >
-              By {name}
-            </Text>
+        {/* Name and bio link stacked; the icon buttons sit together on the
+            right, so nothing wraps onto a line of its own. */}
+        <Box className="min-w-0 flex-1">
+          <Text as="span" className="block font-mono text-[10px] leading-[1.4] tracking-[0.14em] text-ink-muted uppercase">
+            Written by
+          </Text>
+          <Text as="p" className="mt-0.5 font-display text-base leading-[1.3] font-semibold text-ink">
+            {name}
+          </Text>
 
+          {slug && (
+            <Link
+              href={`/blog/author/${slug}`}
+              target="_blank"
+              rel="noopener"
+              title={`Click here to view ${name}'s full bio and articles`}
+              className="mt-1 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium whitespace-nowrap text-olive underline-offset-2 transition-colors hover:underline"
+            >
+              View Full Bio &amp; Articles
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          )}
+        </Box>
+
+        {socialLinks.length || authorUrl ? (
+          <Box className="flex flex-none items-center gap-2 self-start max-sm:gap-1.5">
             {socialLinks.map(({ key, label, href }) => (
               <Link
                 key={key}
@@ -64,28 +81,15 @@ export default function BlogDetailAuthorCard({
                 rel="nofollow noopener noreferrer"
                 title={`Click here to view ${label}`}
                 aria-label={label}
-                className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10"
+                className="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-full border border-ink/10 text-ink max-sm:size-8 transition-colors hover:border-ink/20 hover:bg-ink/5"
               >
                 <SocialIcon platform={key} className="size-[15px]" />
               </Link>
             ))}
 
-            {authorUrl && <BlogDetailCopyLinkButton url={authorUrl} />}
+            {authorUrl && <BlogDetailCopyLinkButton url={authorUrl} className="max-sm:size-8" />}
           </Box>
-
-          {slug && (
-            <Link
-              href={`/blog/author/${slug}`}
-              target="_blank"
-              rel="noopener"
-              title={`Click here to view ${name}'s full bio and articles`}
-              className="mt-1 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-olive underline-offset-2 transition-colors hover:underline"
-            >
-              View Full Bio &amp; Articles
-              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          )}
-        </Box>
+        ) : null}
       </Box>
 
       {shortDescription && (

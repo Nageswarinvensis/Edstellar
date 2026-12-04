@@ -545,3 +545,18 @@ html{-webkit-text-size-adjust:100%}
 .ft .iso-sm svg{width:22px;height:22px;color:var(--lime);flex:none}
 .ft .iso-sm b{display:block;font-size:12px;font-weight:600;line-height:1.3}
 .ft .iso-sm span span:not(.sr-only){display:block;font-size:12px;line-height:1.3;color:rgba(250,250,247,.6)}
+
+/* Ask AI about Edstellar: card under the 5A rail (same as the Next footer's FooterAskAi) */
+.ft-c3 .rail-col{display:flex;flex-direction:column;gap:18px}
+.ft-c3 .askai{border:1px solid rgba(250,250,247,.12);border-radius:14px;padding:20px 24px;background:var(--navy-soft)}
+.ft-c3 .askai .fh{font-size:22px}
+.ft-c3 .askai-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ft-c3 .askai-new{font:700 10px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--navy);padding:2px 8px;border-radius:999px}
+.ft-c3 .askai>p.muted{margin:8px 0 0;font-size:14px;line-height:1.6}
+.ft-c3 .askai-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.ft-c3 .askai .ai{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(250,250,247,.28);color:var(--paper);text-decoration:none;font:500 14px var(--body);transition:background .15s,border-color .15s}
+.ft-c3 .askai .ai:hover{background:rgba(250,250,247,.08);border-color:rgba(250,250,247,.55)}
+.ft-c3 .askai .ai-star{width:15px;height:15px;flex:none;color:var(--lime)}
+.ft-c3 .askai .ai-out{width:13px;height:13px;flex:none;opacity:.6}
+.ft-c3 .askai-fine{margin:12px 0 0;font-size:12px;line-height:1.5;color:rgba(250,250,247,.6)}
+@media (max-width:700px){.ft-c3 .askai-row{grid-template-columns:repeat(2,minmax(0,1fr))}}

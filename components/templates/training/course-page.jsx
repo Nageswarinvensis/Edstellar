@@ -1,4 +1,5 @@
 import Hero from "@/components/common/hero";
+import CourseAskAi from "@/components/sections/course/course-ask-ai";
 import CourseBannerV2 from "@/components/sections/course/course-banner-v2";
 import CourseInfo from "@/components/sections/course/course-info";
 import ClientLogos from "@/components/common/client-logos";
@@ -66,7 +67,13 @@ export default function CoursePage({ course }) {
     >
       {course.hero_v2
         ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} />
-        : <Hero hero={course.hero} breadcrumbs={course.breadcrumbs?.items} headingSize="" />
+        : <Hero
+            hero={course.hero}
+            breadcrumbs={course.breadcrumbs?.items}
+            headingSize=""
+            className="py-15 lg:py-15"
+            askAi={<CourseAskAi topic={topic} slug={course.slug} />}
+          />
       }
       <CourseInfo
         proof={course.proof}

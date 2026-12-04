@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
+import { cn } from "@/lib/utils";
 import CtaButton from "@/components/common/cta-button";
 import { submitCatalogDownload } from "@/lib/actions/submit-catalog-download";
 import { BROCHURE_THANK_YOU } from "@/lib/constants";
@@ -21,7 +22,22 @@ import { BROCHURE_THANK_YOU } from "@/lib/constants";
  * Action resolves the key and gives the URL to Zoho, whose thank-you email is
  * the only place the visitor gets the link. On success the visitor lands on
  * `/thank-you/{thankYou}`.
+ *
+ * `compact` (the blog rail) hides the labels on screen — they stay for screen
+ * readers — and names each field in its placeholder instead, so the whole
+ * form fits in the sticky rail.
  */
+/** Each field's check: its message when the value is wrong, else "". Used on
+ * submit, and — once the visitor has tried to submit — on every keystroke, so
+ * a message clears as soon as a field is fixed and comes back if it is
+ * emptied again. */
+const VALIDATE = {
+  name: (value) => (value.trim().length < 2 ? "Enter your name." : ""),
+  email: (value) => (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(value) ? "Please enter email address." : ""),
+  company: (value) => (!value.trim() ? "Enter your company name." : ""),
+  phone: (value) => (value.length < 6 ? "Enter a valid phone number." : ""),
+};
+
 /** "Download the catalog" → "download the catalog", for "Click here to …" titles. */
 const lowerFirst = (text) => (text ? `${text.charAt(0).toLowerCase()}${text.slice(1)}` : "");
 
@@ -31,6 +47,7 @@ export default function DownloadForm({
   submitLabel,
   thankYou = BROCHURE_THANK_YOU,
   formLabel = "Brochure download",
+  compact = false,
 }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -41,19 +58,26 @@ export default function DownloadForm({
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Set on the first submit attempt; from then on fields are checked as typed.
+  const [attempted, setAttempted] = useState(false);
+
+  /** Sets a field's value; after a submit attempt, re-checks it as typed. */
+  function change(field, setValue, value) {
+    setValue(value);
+    if (attempted) {
+      setFieldErrors((prev) => ({ ...prev, [field]: VALIDATE[field](value) || undefined }));
+    }
+  }
 
   async function submit(event) {
     event.preventDefault();
-    const errors = {
-      ...(name.trim().length < 2 ? { name: "Enter your name." } : {}),
-      ...(!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)
-        ? { email: "Please enter email address." }
-        : {}),
-      ...(!company.trim() ? { company: "Enter your company name." } : {}),
-      ...(phone.length < 6
-        ? { phone: "Enter a valid phone number." }
-        : {}),
-    };
+    const values = { name, email, company, phone };
+    const errors = Object.fromEntries(
+      Object.entries(VALIDATE)
+        .map(([field, check]) => [field, check(values[field])])
+        .filter(([, message]) => message),
+    );
+    setAttempted(true);
     setFieldErrors(errors);
     setError("");
     if (Object.keys(errors).length) return;
@@ -101,9 +125,10 @@ export default function DownloadForm({
         id={`${idPrefix}-name`}
         label="Name"
         autoComplete="name"
-        placeholder="Your full name"
+        placeholder={compact ? "Full name *" : "Your full name"}
+        compact={compact}
         value={name}
-        onChange={setName}
+        onChange={(value) => change("name", setName, value)}
         error={fieldErrors.name}
       />
       <Field
@@ -111,21 +136,23 @@ export default function DownloadForm({
         label="Work email"
         type="email"
         autoComplete="email"
-        placeholder="you@company.com"
+        placeholder={compact ? "Work email *" : "you@company.com"}
+        compact={compact}
         value={email}
-        onChange={setEmail}
+        onChange={(value) => change("email", setEmail, value)}
         error={fieldErrors.email}
-        className="mt-3"
+        className={compact ? "mt-4" : "mt-3"}
       />
       <Field
         id={`${idPrefix}-company`}
         label="Company name"
         autoComplete="organization"
-        placeholder="Your company"
+        placeholder={compact ? "Company name *" : "Your company"}
+        compact={compact}
         value={company}
-        onChange={setCompany}
+        onChange={(value) => change("company", setCompany, value)}
         error={fieldErrors.company}
-        className="mt-3"
+        className={compact ? "mt-4" : "mt-3"}
       />
       <Field
         id={`${idPrefix}-phone`}
@@ -133,7 +160,8 @@ export default function DownloadForm({
         type="tel"
         inputMode="numeric"
         autoComplete="tel"
-        placeholder="919876543210"
+        placeholder={compact ? "Phone number *" : "919876543210"}
+        compact={compact}
         value={phone}
         // Digits only: a non-digit key is blocked before it reaches the
         // field, and anything else pasted or autofilled is stripped.
@@ -141,9 +169,9 @@ export default function DownloadForm({
           if (event.ctrlKey || event.metaKey || event.altKey) return;
           if (event.key.length === 1 && !/\d/.test(event.key)) event.preventDefault();
         }}
-        onChange={(value) => setPhone(value.replace(/\D/g, ""))}
+        onChange={(value) => change("phone", setPhone, value.replace(/\D/g, ""))}
         error={fieldErrors.phone}
-        className="mt-3"
+        className={compact ? "mt-4" : "mt-3"}
       />
 
       <input
@@ -162,20 +190,22 @@ export default function DownloadForm({
         </Text>
       ) : null}
 
-      <CtaButton type="submit" arrow block disabled={submitting} title={`Click here to ${lowerFirst(submitLabel)}`} className="mt-3.5 py-3.5 text-[13px]">
+      <CtaButton type="submit" arrow block disabled={submitting} title={`Click here to ${lowerFirst(submitLabel)}`} className={compact ? "mt-4.5 py-2.5 text-[13px]" : "mt-3.5 py-3.5 text-[13px]"}>
         {submitting ? "Sending…" : submitLabel}
       </CtaButton>
     </form>
   );
 }
 
-/** One labelled, required text input, its error underneath. */
-function Field({ id, label, type = "text", onChange, error, className, ...props }) {
+/** One labelled, required text input, its error underneath. In `compact`
+ * the error is absolute, in the gap kept below each field (`mt-4` between
+ * fields), so a message never pushes the fields or the button down. */
+function Field({ id, label, type = "text", onChange, error, className, compact = false, ...props }) {
   return (
-    <Box className={className}>
+    <Box className={cn(compact && "relative", className)}>
       <label
         htmlFor={id}
-        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted"
+        className={compact ? "sr-only" : "mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted"}
       >
         {label} <span className="text-destructive">*</span>
       </label>
@@ -186,11 +216,19 @@ function Field({ id, label, type = "text", onChange, error, className, ...props 
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-[10px] border border-ink/22 bg-paper px-3.5 py-3 text-[14px] text-ink outline-none placeholder:text-ink/45 focus:border-navy aria-invalid:border-destructive"
+        className={cn("w-full rounded-[10px] border border-ink/22 bg-paper px-3.5 text-[14px] text-ink outline-none placeholder:text-ink/45 focus:border-navy aria-invalid:border-destructive", compact ? "py-2 text-[13px] placeholder:text-ink-muted [@media(min-width:1141px)_and_(max-height:680px)]:py-1.5" : "py-3")}
         {...props}
       />
       {error ? (
-        <Text as="p" id={`${id}-error`} className="mt-1.5 text-right text-[12px] leading-[1.45] text-destructive">
+        <Text
+          as="p"
+          id={`${id}-error`}
+          className={
+            compact
+              ? "pointer-events-none absolute top-full right-0 left-0 m-0 mt-0.5 truncate text-right text-[11px] leading-[1.3] text-destructive"
+              : "mt-1.5 text-right text-[12px] leading-[1.45] text-destructive"
+          }
+        >
           {error}
         </Text>
       ) : null}

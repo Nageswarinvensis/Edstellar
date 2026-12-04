@@ -1,34 +1,29 @@
 import Box from "@/components/ui/Box";
-import Reveal from "@/components/common/reveal";
+import FavoritesRail from "./favorites-rail";
+import RailStack from "./rail-stack";
 import CategoryExplorer from "./category-explorer";
 import CatalogRail from "./catalog-rail";
 import QuoteRail from "./quote-rail";
 import CoachingRail from "./coaching-rail";
 
 /**
- * The blog post's right rail. The column is split into equal segments down
- * the article; each card stays pinned (sticky) through its own segment, then
- * hands over to the next.
+ * The blog post's right rail. `FavoritesRail` stays pinned at the top for the
+ * whole article; under it, one training card at a time, swapped in place as
+ * the reader moves down the article (`RailStack`), so no card ever scrolls
+ * under the pinned one.
  *
- * Design: Blog page v2 `.blog-rail`, `.rseg`.
+ * Design: Blog page v2 `.blog-rail`; pinned card from
+ * `google-favorites-edstellar-example.html`, example 1.
  */
-export default function BlogRail({ categories, featuredDomain }) {
-  const segments = [
-    <CategoryExplorer key="explore" categories={categories} featuredDomain={featuredDomain} />,
-    <CatalogRail key="catalog" />,
-    <QuoteRail key="quote" />,
-    <CoachingRail key="coaching" />,
-  ];
-
+export default function BlogRail({ categories, featuredDomain, articleTitle }) {
   return (
-    <Box as="aside" aria-label="Explore Edstellar training" className="relative flex h-full min-w-0 flex-col">
-      {segments.map((card) => (
-        <Box key={card.key} className="min-h-0 flex-1 basis-0 pb-50 last:pb-0">
-          <Box className="sticky top-24">
-            <Reveal>{card}</Reveal>
-          </Box>
-        </Box>
-      ))}
+    <Box as="aside" aria-label="Explore Edstellar training" className="relative h-full min-w-0">
+      <RailStack pinned={<FavoritesRail articleTitle={articleTitle} />}>
+        <CategoryExplorer key="explore" categories={categories} featuredDomain={featuredDomain} />
+        <CatalogRail key="catalog" />
+        <QuoteRail key="quote" />
+        <CoachingRail key="coaching" />
+      </RailStack>
     </Box>
   );
 }

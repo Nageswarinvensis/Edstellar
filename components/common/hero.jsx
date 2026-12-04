@@ -1,4 +1,5 @@
 import Box from "@/components/ui/Box";
+import { cn } from "@/lib/utils";
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import Breadcrumbs from "@/components/common/breadcrumbs";
@@ -21,16 +22,18 @@ import RichHeading from "@/components/common/rich-heading";
  *
  * `headingSize` is the H1's below-desktop size; the course page passes `""`
  * for the site default (38px on mobile, above the 32px H2).
+ *
+ * `className` is merged onto the section (the course page sets its padding).
  */
 const MOBILE_H1 = "max-lg:text-[clamp(32px,5vw,50px)]";
 
-function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1 }) {
+function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1, askAi = null, className = "" }) {
   if (!hero) return null;
 
   return (
     <Section
       id="top"
-      className="relative overflow-hidden py-10"
+      className={cn("relative overflow-hidden py-10", className)}
     >
       <Box className="grid grid-cols-1 items-center gap-6.5 lg:gap-8.5">
         <HeroMedia
@@ -85,6 +88,10 @@ function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1 }) {
           <Reveal>
             <Breadcrumbs items={breadcrumbs} />
           </Reveal>
+
+          {/* Optional row under the breadcrumbs — the course page's "Ask AI
+              about this course" (`CourseAskAi`); the domain page passes none. */}
+          {askAi && <Reveal>{askAi}</Reveal>}
         </Box>
       </Box>
     </Section>

@@ -1,4 +1,18 @@
 {
+  "course_hero": {
+    "actions": [
+      {
+        "label": "View Training Outline",
+        "href": "#outline",
+        "title": "Click here to view the training outline"
+      },
+      {
+        "label": "Enquire Now",
+        "href": "#apply",
+        "title": "Click here to enquire now"
+      }
+    ]
+  },
   "course_outcomes": {
     "banner": {
       "image": "/course-v2/learning-impact.webp",
