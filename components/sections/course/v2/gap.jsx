@@ -108,7 +108,7 @@ export default function V2Gap({ data }) {
 
       {cta?.label && (
         <Reveal className="mt-[34px] rounded-r-[10px] border-l-[6px] border-olive bg-paper-warm px-6 pt-[26px] pb-7 text-center">
-          <Text as="h3" className="mx-auto mb-1.5 max-w-[760px] text-[18.5px] leading-[1.3]">{cta.heading}</Text>
+          <Text as="h3" className="mx-auto mb-1.5 max-w-[760px] text-[18px] leading-[1.3]">{cta.heading}</Text>
           {cta.text && <Text className="mx-auto mb-4 max-w-[680px] text-[15px]">{cta.text}</Text>}
           <V2ScrollLink
             href={cta.href || "#quote"}

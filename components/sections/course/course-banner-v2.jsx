@@ -115,7 +115,7 @@ export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, b
         <Reveal delay={1}>
           <Text
             as="h1"
-            className="mb-3 max-lg:text-[clamp(32px,5vw,50px)] max-lg:leading-[1.05]"
+            className="mb-3"
           >
             {heading}
           </Text>

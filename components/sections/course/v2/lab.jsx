@@ -245,7 +245,7 @@ export default function V2Lab({ data }) {
                     {lab_kicker}
                   </p>
                 )}
-                <Text as="h3" className="mt-2.5 mb-3.5 text-[clamp(22px,2.3vw,30px)] leading-[1.2]">{s.heading || s.title}</Text>
+                <Text as="h3" className="mt-2.5 mb-3.5 text-[clamp(20px,2vw,24px)] leading-[1.25]">{s.heading || s.title}</Text>
 
                 <Box role="tablist" aria-label="Lab activity" className="mb-5 flex gap-3 border-b border-ink/12 min-[421px]:gap-[clamp(14px,3vw,30px)]">
                   {tabList.map((t, n) => (

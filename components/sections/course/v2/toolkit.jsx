@@ -245,7 +245,7 @@ function ToolsPanel({ panel }) {
       )}
     >
       <Box className="relative max-w-[760px]">
-        <Text as="h3" className="mb-2 text-[clamp(22px,2.4vw,28px)] leading-[1.2] tracking-[-0.02em]">{panel.heading}</Text>
+        <Text as="h3" className="mb-2 text-[clamp(20px,2vw,24px)] leading-[1.25] tracking-[-0.02em]">{panel.heading}</Text>
         <Text className="text-[15.5px] leading-[1.55]">{panel.text}</Text>
       </Box>
 
@@ -464,7 +464,7 @@ export default function V2Toolkit({ data }) {
                   <span className={cn("text-[11px]", MONO)}>{kicker}</span>
                   <span className="rounded-full bg-lime-soft px-3 py-[3px] font-mono text-[12px] tracking-[0.06em] text-navy">Module {fx.module_number}</span>
                 </p>
-                <Text as="h3" className="mt-3 mb-1 text-[clamp(22px,2.3vw,30px)] leading-[1.2]">{fx.heading || fx.title}</Text>
+                <Text as="h3" className="mt-3 mb-1 text-[clamp(20px,2vw,24px)] leading-[1.25]">{fx.heading || fx.title}</Text>
                 <Text className="mb-4 text-[15px]">{fx.subtitle}</Text>
 
                 <Box role="tablist" aria-label="Framework preview" className="mb-3.5 flex gap-1.5 border-b border-ink/12 min-[561px]:gap-[clamp(10px,2.6vw,30px)]">

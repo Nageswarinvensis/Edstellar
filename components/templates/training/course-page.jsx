@@ -66,7 +66,7 @@ export default function CoursePage({ course }) {
     >
       {course.hero_v2
         ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} />
-        : <Hero hero={course.hero} breadcrumbs={course.breadcrumbs?.items} />
+        : <Hero hero={course.hero} breadcrumbs={course.breadcrumbs?.items} headingSize="" />
       }
       <CourseInfo
         proof={course.proof}

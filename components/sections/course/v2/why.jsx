@@ -38,10 +38,12 @@ function StatValue({ value }) {
  * restyled for this card); then the Edstellar products as four stage
  * columns — `products`, the shared local `course_products`.
  */
-export default function V2Why({ data, credentials = {}, products }) {
+export default function V2Why({ data, credentials = {}, globe, products }) {
   if (!data) return null;
-  const { heading, lead, points = [], globe } = data;
-  // Stats and ISO badges are local (`course_credentials`), not CMS. The logos
+  const { heading, lead, points = [] } = data;
+  // Stats, ISO badges and the globe (caption + regions) are local
+  // (`course_credentials`, `course_globe` in defaults.json), not CMS — the
+  // same on every course. The CMS's `course_why.globe` is ignored. The logos
   // are the shared client-logo list, so one edit there reaches every page.
   const { stats = [], accreditations = [] } = credentials;
   const { heading: logos_label, logos } = getClientLogoStrip();

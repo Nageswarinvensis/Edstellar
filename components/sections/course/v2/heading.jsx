@@ -36,13 +36,15 @@ function toParts(heading) {
 export default function V2Heading({ parts, as = "h2", className, emClassName }) {
   if (!parts) return null;
   return (
-    <Text as={as} className={cn(as === "h2" && "text-[clamp(28px,3.2vw,38px)] leading-[1.12] tracking-[-0.03em]", className)}>
+    // The site's H2 (Text default) and a weight-400 accent, as the normal
+    // course page.
+    <Text as={as} className={className}>
       {toParts(parts).map((part, i) => (
         // No <span> in the output: globals.css styles every `h1–h3 span` as
         // the serif italic accent, which would italicize the whole heading.
         <Fragment key={i}>
           {part.is_italic ? (
-            <em className={cn("font-serif font-medium tracking-[-0.01em] italic", emClassName)}>{part.text}</em>
+            <em className={cn("font-serif font-normal tracking-[-0.01em] italic", emClassName)}>{part.text}</em>
           ) : (
             part.text
           )}

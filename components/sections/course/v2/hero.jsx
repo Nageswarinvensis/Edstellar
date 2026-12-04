@@ -29,7 +29,9 @@ export default function V2Hero({ hero, breadcrumbs }) {
 
       <Box className="mt-5 grid grid-cols-1 items-center gap-[22px] lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] lg:items-start lg:gap-[clamp(20px,2.6vw,44px)]">
         <Box className="relative z-[1] max-w-[640px]">
-          <Text as="h1" className="mb-3.5 text-[clamp(40px,4.4vw,60px)] font-semibold leading-[1.03] tracking-[-0.045em]">
+          {/* The site's H1 (Text default), as the normal course page — 38px
+              on mobile, so it stays above the 32px H2. */}
+          <Text as="h1" className="mb-3.5">
             {heading}
           </Text>
           {subhead && (
@@ -71,7 +73,7 @@ export default function V2Hero({ hero, breadcrumbs }) {
         </Box>
 
         {illustration_url && (
-          <figure className="relative mx-auto w-full max-w-[760px] min-w-0 pt-11 lg:pt-0">
+          <figure className="relative mx-auto w-full max-w-[760px] min-w-0">
             <Box className="relative aspect-[560/485] w-full">
               {/* An <img>, not an <object>: <object> cannot carry alt or title.
                   The hero SVGs animate with CSS @keyframes only, which play

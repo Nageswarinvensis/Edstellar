@@ -57,7 +57,7 @@ export default function V2Overview({ data, children }) {
               className="relative overflow-hidden rounded-[18px] border border-ink/12 bg-white p-[22px] before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,var(--color-navy),var(--color-lime))]"
             >
               <span className="font-mono text-[11px] tracking-[0.12em] text-olive">{step.label}</span>
-              <Text as="h3" className="mt-2.5 mb-1.5 text-[18.5px] leading-[1.3] tracking-[-0.02em]">
+              <Text as="h3" className="mt-2.5 mb-1.5 text-[18px] leading-[1.3] tracking-[-0.02em]">
                 <i aria-hidden="true" className={cn("mr-1.5 inline-block size-2.5 rounded-[3px] align-middle", KEY[i % KEY.length])} />
                 {step.title}
               </Text>
