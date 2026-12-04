@@ -757,7 +757,7 @@
     "id": "quote",
     "label": "Get a quote",
     "heading": "Request a Training Quote",
-    "ask": "Get a quote in [X] business days. Tell us:",
+    "ask": "Get a quote within one business day. Tell us:",
     "ask_items": [
       "Topics or skills",
       "Number of employees",
