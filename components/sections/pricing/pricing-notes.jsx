@@ -18,7 +18,7 @@ export default function PricingNotes({ notes, exclusions }) {
     <Box id="points" className="mt-10 grid scroll-mt-28 gap-5 min-[901px]:grid-cols-[1.4fr_1fr]">
       {notes?.items?.length ? (
         <Reveal className="rounded-[18px] border border-ink/12 bg-white px-7 py-7.5">
-          <Text as="p" className="mb-1.5 font-mono text-[10px] leading-[1.5] tracking-[0.2em] text-olive uppercase">
+          <Text as="p" className="mb-1.5 font-mono text-[10px] leading-normal tracking-[0.2em] text-olive uppercase">
             {notes.label}
           </Text>
           {notes.items.map((note, index) => (
@@ -67,7 +67,7 @@ export default function PricingNotes({ notes, exclusions }) {
           delay={1}
           className="relative overflow-hidden rounded-[18px] border border-navy bg-navy px-7 py-7.5 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-['']"
         >
-          <Text as="p" className="mb-1.5 font-mono text-[10px] leading-[1.5] tracking-[0.2em] text-lime uppercase">
+          <Text as="p" className="mb-1.5 font-mono text-[10px] leading-normal tracking-[0.2em] text-lime uppercase">
             {exclusions.label}
           </Text>
           <Text as="h3" className="mb-3 text-[22px] leading-[1.2] text-paper">

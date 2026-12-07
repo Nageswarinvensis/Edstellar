@@ -23,8 +23,7 @@ export default function HowPricingWorks({ data }) {
   return (
     <Section
       id="how-pricing-works"
-      className={cn("bg-navy text-paper", SECTION_PADDING)}
-      innerClassName={SECTION_WIDTH}
+      className={cn("bg-navy text-paper")}
     >
       <SectionHead heading={data.heading} description={data.description} dark />
 
@@ -34,7 +33,7 @@ export default function HowPricingWorks({ data }) {
             as="li"
             key={step.title}
             delay={Math.min(index + 1, 4)}
-            className="rounded-[18px] border border-paper/12 bg-navy-soft px-7 py-7.5 transition-[transform,border-color] duration-250 hover:-translate-y-1 hover:border-lime/40"
+            className="rounded-[18px] border border-paper/12 bg-navy-soft p-5 lg:p-7 transition-[transform,border-color] duration-250 hover:-translate-y-1 hover:border-lime/40"
           >
             <Text
               as="span"

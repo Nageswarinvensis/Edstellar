@@ -190,7 +190,7 @@ function PlanCard({ plan, rows, programs, tab, ctaLabel, ctaHref, index, total, 
               as="span"
               key={flag.label}
               className={cn(
-                "rounded-full px-2 py-1 font-mono text-[9px] leading-[1.4] tracking-[0.1em] whitespace-nowrap uppercase",
+                "rounded-full px-2 py-1 font-mono text-[10px] leading-[1.4] tracking-widest whitespace-nowrap uppercase flex items-center",
                 dark
                   ? flag.ghost
                     ? "bg-lime/14 text-lime"
@@ -251,11 +251,11 @@ function PlanCard({ plan, rows, programs, tab, ctaLabel, ctaHref, index, total, 
               <Box
                 as="dt"
                 className={cn(
-                  "mb-1.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px] leading-[1.5] tracking-[0.14em] uppercase",
+                  "mb-1.5 flex flex-wrap items-center gap-1.5 font-mono text-[10px] leading-normal tracking-[0.14em] uppercase",
                   dark ? "text-paper/50" : "text-ink-muted",
                 )}
               >
-                <Text as="span" className="font-mono text-[10px] leading-[1.5] text-inherit">
+                <Text as="span" className="font-mono text-[10px] leading-normal text-inherit">
                   {row.label}
                   <Footnote mark={row.footnote} dark={dark} />
                 </Text>
@@ -263,7 +263,7 @@ function PlanCard({ plan, rows, programs, tab, ctaLabel, ctaHref, index, total, 
                 {row.note ? (
                   <Text
                     as="span"
-                    className="font-body text-[11.5px] leading-[1.5] tracking-normal text-inherit normal-case"
+                    className="font-body text-[12px] leading-normal tracking-normal text-inherit normal-case"
                   >
                     {row.note}
                   </Text>
@@ -344,7 +344,7 @@ export default function PricingPlans({ data, quoteId = "quote" }) {
           <Box
             role="tablist"
             aria-label="Training type"
-            className="mb-10 inline-flex flex-wrap gap-1 rounded-full border border-ink/12 bg-white p-1.25"
+            className="mb-10 flex flex-wrap items-center justify-center gap-1 rounded-full border border-ink/12 bg-white p-2 lg:p-1.25"
           >
             {tabs.map((item, index) => {
               const selected = item.key === tab;
@@ -361,7 +361,7 @@ export default function PricingPlans({ data, quoteId = "quote" }) {
                   onClick={() => setTab(item.key)}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
                   className={cn(
-                    "cursor-pointer rounded-full px-5.5 py-2.75 font-body text-[14px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy",
+                    "cursor-pointer rounded-full px-4 py-2.5 font-body text-[14px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy",
                     selected ? "bg-navy text-lime" : "text-ink-muted hover:text-ink",
                   )}
                 >
