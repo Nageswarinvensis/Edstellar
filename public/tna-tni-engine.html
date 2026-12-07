@@ -4934,8 +4934,6 @@ s.querySelectorAll('[role=tab]').forEach(function(t){var p=document.getElementBy
 
 <script>
 (function(){
-  /* CRM endpoint: set when the sales CRM is wired (same open item as the other pages) */
-  var FORM_ENDPOINT = '';
 
   /* ---- reveal on scroll ---- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5123,74 +5121,6 @@ var MT_INSPECT = {"dcm": ["Data Context Meter \u00b7 92 Ready", [["Band", "Ready
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); }, {rootMargin:'-45% 0px -50% 0px'});
     Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
   })();
-  /* ---- standard enquiry form ---- */
-  var COUNTRIES = [
-    ['Argentina','+54'],['Australia','+61'],['Bahrain','+973'],['Bangladesh','+880'],['Belgium','+32'],['Brazil','+55'],
-    ['Canada','+1'],['Chile','+56'],['China','+86'],['Denmark','+45'],['Egypt','+20'],['France','+33'],['Germany','+49'],
-    ['Hong Kong','+852'],['India','+91'],['Indonesia','+62'],['Ireland','+353'],['Israel','+972'],['Italy','+39'],['Japan','+81'],
-    ['Kenya','+254'],['Kuwait','+965'],['Malaysia','+60'],['Mexico','+52'],['Netherlands','+31'],['New Zealand','+64'],
-    ['Nigeria','+234'],['Norway','+47'],['Oman','+968'],['Philippines','+63'],['Poland','+48'],['Qatar','+974'],
-    ['Saudi Arabia','+966'],['Singapore','+65'],['South Africa','+27'],['South Korea','+82'],['Spain','+34'],['Sri Lanka','+94'],
-    ['Sweden','+46'],['Switzerland','+41'],['Thailand','+66'],['Turkey','+90'],['United Arab Emirates','+971'],
-    ['United Kingdom','+44'],['United States','+1'],['Vietnam','+84']
-  ];
-  var sel = document.getElementById('f-country');
-  COUNTRIES.forEach(function(c){ var o = document.createElement('option'); o.value = c[0]; o.textContent = c[0]; o.setAttribute('data-dial', c[1]); sel.appendChild(o); });
-  var dial = document.getElementById('dial'), dialField = document.getElementById('f-dial');
-  sel.addEventListener('change', function(){
-    var o = sel.options[sel.selectedIndex], d = o ? (o.getAttribute('data-dial') || '+') : '+';
-    dial.textContent = d; dialField.value = d === '+' ? '' : d;
-  });
-
-  var form = document.getElementById('enquiry');
-  var summary = document.getElementById('err-summary');
-  var fields = [
-    {el:'f-name', err:'e-name', label:'Full name', test:function(v){ return v.trim().length >= 2 ? '' : 'Enter your full name.'; }},
-    {el:'f-email', err:'e-email', label:'Work email', test:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a work email in the format name@company.com.'; }},
-    {el:'f-company', err:'e-company', label:'Company name', test:function(v){ return v.trim() ? '' : 'Enter your company name.'; }},
-    {el:'f-title', err:'e-title', label:'Job title', test:function(v){ return v.trim() ? '' : 'Enter your job title.'; }},
-    {el:'f-phone', err:'e-phone', label:'Phone', wrap:'phone-wrap', test:function(v){ return !v.trim() || /^[0-9\s\-()]{6,}$/.test(v.trim()) ? '' : 'Enter a phone number using digits only, or leave it blank.'; }},
-    {el:'f-consent', err:'e-consent', label:'Privacy consent', check:true, test:function(v, el){ return el.checked ? '' : 'Agree to the privacy policy so we can respond to your request.'; }}
-  ];
-  function validate(f){
-    var el = document.getElementById(f.el), er = document.getElementById(f.err);
-    var msg = f.test(el.value, el);
-    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if(f.wrap) document.getElementById(f.wrap).classList.toggle('invalid', !!msg);
-    er.textContent = msg; er.hidden = !msg;
-    return msg;
-  }
-  fields.forEach(function(f){
-    var el = document.getElementById(f.el);
-    el.addEventListener(f.check ? 'change' : 'blur', function(){ if(f.check || el.value || el.getAttribute('aria-invalid') === 'true') validate(f); });
-  });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(document.getElementById('f-website').value) return; /* honeypot */
-    var bad = fields.filter(function(f){ return validate(f); });
-    if(bad.length){
-      summary.innerHTML = 'Please fix ' + bad.length + (bad.length === 1 ? ' field' : ' fields') + ': ' + bad.map(function(f){ return f.label; }).join(', ') + '.';
-      summary.hidden = false;
-      document.getElementById(bad[0].el).focus();
-      return;
-    }
-    summary.hidden = true;
-    document.getElementById('f-url').value = location.href;
-    document.getElementById('f-ts').value = new Date().toISOString();
-    var btn = document.getElementById('submit-btn');
-    btn.disabled = true; btn.textContent = 'Sending…';
-    function done(){
-      document.getElementById('form-body').hidden = true;
-      var t = document.getElementById('thanks'); t.hidden = false; t.focus();
-    }
-    if(FORM_ENDPOINT){
-      fetch(FORM_ENDPOINT, {method:'POST', body:new FormData(form)}).then(done).catch(function(){
-        btn.disabled = false; btn.textContent = 'Request a demo';
-        summary.textContent = 'Your request could not be sent. Please try again, or email us directly.';
-        summary.hidden = false; summary.focus();
-      });
-    } else { done(); }
-  });
 })();
 </script>
 <script>
