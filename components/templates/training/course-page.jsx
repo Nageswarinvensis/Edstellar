@@ -10,7 +10,7 @@ import CourseMapSection from "@/components/sections/course/course-map-section";
 import StickyFooter from "@/components/common/sticky-footer";
 import BrochureGate from "@/components/common/brochure-gate";
 
-import PageToc from "@/components/sections/course/page-toc";
+import { PageToc } from "@/components/sections/course/lazy-sections";
 import Curriculum from "@/components/sections/course/curriculum";
 import Skills from "@/components/sections/course/skills";
 import Audience from "@/components/sections/course/audience";

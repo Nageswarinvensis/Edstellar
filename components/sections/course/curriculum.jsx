@@ -22,7 +22,7 @@ import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import TrainersImage from "@/components/common/trainers-image";
 import SecCta from "@/components/common/sec-cta";
-import CurriculumModules from "@/components/sections/course/curriculum-modules";
+import { CurriculumModules } from "@/components/sections/course/lazy-sections";
 import { cn } from "@/lib/utils";
 
 // One semantic color per learning phase, used consistently across the step

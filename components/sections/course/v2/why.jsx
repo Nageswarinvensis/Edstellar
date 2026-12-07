@@ -8,7 +8,7 @@ import V2Products from "@/components/sections/course/v2/products";
 import V2SectionHead from "@/components/sections/course/v2/section-head";
 import { cn } from "@/lib/utils";
 import { getClientLogoStrip } from "@/lib/content/client-logos";
-import WhyGlobe from "@/components/sections/course/v2/why-globe";
+import { WhyGlobe } from "@/components/sections/course/v2/lazy-sections";
 
 /** Trusted static SVG markup from the design file. */
 function Markup({ html, viewBox, className }) {

@@ -3,7 +3,7 @@ import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import SecCta from "@/components/common/sec-cta";
-import DeliveryModeTabs from "@/components/sections/course/delivery-mode-tabs";
+import { DeliveryModeTabs } from "@/components/sections/course/lazy-sections";
 import { cn } from "@/lib/utils";
 
 export default function DeliveryModes({

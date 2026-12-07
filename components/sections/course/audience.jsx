@@ -7,7 +7,7 @@ import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import SecCta from "@/components/common/sec-cta";
 import SkillProgression from "@/components/sections/course/skill-progression";
-import DepartmentTabs from "@/components/sections/course/department-tabs";
+import { DepartmentTabs } from "@/components/sections/course/lazy-sections";
 
 /**
  * The role list — one white card, up to three plain bulleted columns

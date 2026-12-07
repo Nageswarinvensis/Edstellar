@@ -4,7 +4,7 @@ import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import Breadcrumbs from "@/components/common/breadcrumbs";
 import EtlHeroIllo from "./etl-hero-illo";
-import CourseBannerV2Actions from "./course-banner-v2-actions";
+import { CourseBannerV2Actions } from "./lazy-sections";
 
 /**
  * Static placeholder data.

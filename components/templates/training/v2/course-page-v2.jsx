@@ -4,16 +4,18 @@ import CourseAskAi from "@/components/sections/course/course-ask-ai";
 import CourseInfo from "@/components/sections/course/course-info";
 import BrochureGate from "@/components/common/brochure-gate";
 import V2Gap from "@/components/sections/course/v2/gap";
-import V2Lab from "@/components/sections/course/v2/lab";
 import V2Overview from "@/components/sections/course/v2/overview";
 import CustomizedTraining from "@/components/sections/course/customized-training";
-import V2Outcomes from "@/components/sections/course/v2/outcomes";
 import V2Outline from "@/components/sections/course/v2/outline";
-import V2Toolkit from "@/components/sections/course/v2/toolkit";
-import V2Fit from "@/components/sections/course/v2/fit";
-import V2Audience from "@/components/sections/course/v2/audience";
 import V2RealWorld from "@/components/sections/course/v2/realworld";
-import V2Delivery from "@/components/sections/course/v2/delivery";
+import {
+  V2Audience,
+  V2Delivery,
+  V2Fit,
+  V2Lab,
+  V2Outcomes,
+  V2Toolkit,
+} from "@/components/sections/course/v2/lazy-sections";
 import V2Instructor from "@/components/sections/course/v2/instructor";
 import V2Why from "@/components/sections/course/v2/why";
 import V2Faq from "@/components/sections/course/v2/faq";
