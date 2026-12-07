@@ -143,6 +143,8 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
         message: values.requirements.trim(),
         company_website: values.company_website ?? "",
         page: window.location.pathname,
+        // For the Cliq alert only; Zoho's entry does not record it.
+        thankYou,
       });
     } catch {
       result = null;

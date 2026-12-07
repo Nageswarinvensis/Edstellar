@@ -292,6 +292,8 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
         message: String(data.get("requirements") || "").trim(),
         company_website: String(data.get("website") || ""),
         page: window.location.pathname,
+        // For the Cliq alert only; Zoho's entry does not record it.
+        thankYou,
       });
     } catch {
       result = null;

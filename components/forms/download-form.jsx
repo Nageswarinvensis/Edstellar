@@ -95,6 +95,8 @@ export default function DownloadForm({
         brochureKey,
         company_website: event.currentTarget.elements.company_website?.value ?? "",
         page: window.location.pathname,
+        // For the Cliq alert only; Zoho's entry does not record it.
+        thankYou,
       });
     } catch {
       result = null;
