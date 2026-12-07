@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
-import { getBlogAuthor, getBlogMain, getBlogPost } from "@/lib/content/blog";
+import { getBlogAuthor, getBlogCategory, getBlogMain, getBlogPost } from "@/lib/content/blog";
 import { getBlogRailCategories } from "@/lib/content/blog-rail";
 import { buildMetadata, stripSiteSuffix } from "@/lib/seo/metadata";
 import { SITE } from "@/lib/constants";
@@ -13,7 +13,7 @@ import BlogDetailAccordionInteractivity from "@/components/sections/blog/detail/
 import BlogDetailWhatsNewInteractivity from "@/components/sections/blog/detail/blog-detail-whats-new-interactivity";
 import BlogDetailHighlightReveal from "@/components/sections/blog/detail/blog-detail-highlight-reveal";
 import BlogDetailGamesModal from "@/components/sections/blog/detail/blog-detail-games-modal";
-import BlogDetailEnquiryPopup from "@/components/sections/blog/detail/blog-detail-enquiry-popup";
+import BlogDetailEnquiryPopup from "@/components/sections/blog/detail/blog-detail-enquiry-popup-lazy";
 import BlogDetailHero from "@/components/sections/blog/detail/blog-detail-hero";
 import BlogDetailAuthorCard from "@/components/sections/blog/detail/blog-detail-author-card";
 import BlogDetailContinueReading from "@/components/sections/blog/detail/blog-detail-continue-reading";
@@ -152,6 +152,16 @@ export default async function BlogPostPage({ params }) {
   const authorTags =
     author?.author_tags ??
     (author?.slug ? (await getBlogAuthor(author.slug)).author?.meta?.author_tags : null);
+
+  // Training enquiry drawer: only for categories the CMS flags with
+  // `meta.popup_form: "yes"`. The post endpoint's `category` doesn't carry
+  // `meta` yet, so it is read from the category endpoint (cached, shared with
+  // the category page) until the CMS adds it there.
+  const popupForm =
+    category?.meta?.popup_form ??
+    (category?.slug ? (await getBlogCategory(category.slug)).category?.meta?.popup_form : null);
+  const showsEnquiryPopup =
+    popupForm === "yes" && /id=["'](form-btn|get-quote)["']/.test(blog.body ?? "");
 
   // "More Blog Insights": the newest posts from the listing, minus this one.
   const latest = await getBlogMain(1);
@@ -362,8 +372,9 @@ export default async function BlogPostPage({ params }) {
         </Box>
       )}
 
-      {/* Only posts whose body has the popup CTA ship the form's JS. */}
-      {/id=["'](form-btn|get-quote)["']/.test(blog.body ?? "") && <BlogDetailEnquiryPopup />}
+      {/* Only posts in a `popup_form: "yes"` category whose body has the
+          popup CTA render the drawer — and download its JS. */}
+      {showsEnquiryPopup && <BlogDetailEnquiryPopup />}
     </>
   );
 }
