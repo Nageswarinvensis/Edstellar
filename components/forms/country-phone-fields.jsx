@@ -4,12 +4,16 @@ import { useId, useState } from "react";
 import { Controller } from "react-hook-form";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+import "./phone-flags.css";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { FormField, formInputClasses } from "@/components/common/form-field";
 import { cn } from "@/lib/utils";
 import { COUNTRIES, PHONE_LOCALIZATION, PREFERRED_COUNTRIES } from "@/lib/countries";
+
+const COUNTRY_CODES = COUNTRIES.map((country) => country.iso2);
+const PRESERVE_ORDER = ["onlyCountries", "preferredCountries"];
 
 /** react-phone-input-2's value is the full number as digits, dial code
  * first ("919876543210") — at least 6 digits must follow the dial code. */
@@ -201,6 +205,12 @@ export default function CountryPhoneFields({
                 <PhoneInput
                   country={selectedIso}
                   preferredCountries={PREFERRED_COUNTRIES}
+                  // Same order as the Country dropdown: the preferred five in
+                  // the order given (the library would sort them A–Z), then
+                  // our A–Z list (the library sorts by its own names, so
+                  // renamed and accented ones land out of place).
+                  onlyCountries={COUNTRY_CODES}
+                  preserveOrder={PRESERVE_ORDER}
                   // Keep the chosen country fixed. Without these, the input
                   // re-guesses the country from the national digits as they are
                   // typed (observed flipping US → Russia → India on a plain
