@@ -46,7 +46,7 @@ export default function RetreatFormats({ data }) {
           </Box>
         </Reveal>
 
-        <Reveal delay={1} className="grid pt-6 pr-6">
+        <Reveal delay={1} className="grid pt-5 pr-5 md:pt-6 md:pr-6">
           {data.items.map((item) => {
             const isFront = front === item.key;
             const dark = item.key === "private";
@@ -57,7 +57,7 @@ export default function RetreatFormats({ data }) {
                 id={`format-${item.key}`}
                 inert={!isFront}
                 className={cn(
-                  "col-start-1 row-start-1 rounded-[18px] p-8 transition-[transform,opacity] duration-400 motion-reduce:transition-none",
+                  "col-start-1 row-start-1 rounded-[18px] p-5 md:p-8 transition-[transform,opacity] duration-400 motion-reduce:transition-none",
                   dark ? "bg-navy text-paper" : "border border-ink/12 bg-white text-ink",
                   isFront
                     ? "z-10 shadow-[0_24px_60px_-24px_rgba(10,22,40,0.45)]"

@@ -23,7 +23,7 @@ const pad = (n) => String(n).padStart(2, "0");
 /** Heading + intro at the top of a section. */
 function Head({ id, data, dark = false, center = false }) {
   return (
-    <Reveal className={cn("mb-11 max-w-240", center && "mx-auto text-center")}>
+    <Reveal className={cn("mb-8 md:mb-11 max-w-240", center && "mx-auto text-center")}>
       <RichHeading as="h2" id={`${id}-h`} heading={data.heading} className={cn("max-w-[26ch]", center && "mx-auto", dark && "text-paper")} emphasisClassName={dark ? "text-lime" : "text-ink"} />
       {data.description ? (
         <Text as="p" className={cn("mt-4 max-w-[62ch] text-[17px] leading-[1.7]", center && "mx-auto", dark && "text-paper/75")}>
@@ -104,12 +104,12 @@ export function CxTeam({ data }) {
       <Head id="team" data={data} />
       <Reveal className="overflow-hidden rounded-[16px] border border-ink/12 bg-white">
         <Box aria-hidden="true" className="hidden grid-cols-[280px_repeat(4,1fr)] border-b border-ink/12 bg-paper-warm lg:grid">
-          <Text as="span" className="px-6 py-4.5 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+          <Text as="span" className="p-5 md:p-6 font-mono text-[12px] tracking-[0.14em] text-ink-muted uppercase">
             {data.who_label}
           </Text>
           {data.steps.map((step, index) => (
-            <Text as="span" key={step} className="border-l border-ink/12 px-6 py-4.5 font-display text-[16px] font-semibold text-ink">
-              <Text as="span" className="mr-2 font-mono text-[11px] text-ink-muted">
+            <Text as="span" key={step} className="border-l border-ink/12 p-5 md:p-6 font-display text-[16px] font-semibold text-ink">
+              <Text as="span" className="mr-2 font-mono text-[12px] text-ink-muted">
                 {pad(index + 1)}
               </Text>
               {step}
@@ -121,9 +121,9 @@ export function CxTeam({ data }) {
             <Box
               as="li"
               key={role.name}
-              className="grid grid-cols-1 items-center gap-3 border-b border-ink/12 px-6 py-5 last:border-b-0 lg:grid-cols-[280px_repeat(4,1fr)] lg:gap-0 lg:px-0 lg:py-0"
+              className="grid grid-cols-1 items-center gap-3 border-b border-ink/12 p-5 md:p-6 last:border-b-0 lg:grid-cols-[280px_repeat(4,1fr)] lg:gap-0 lg:px-0 lg:py-0"
             >
-              <Box className="lg:px-6 lg:py-5">
+              <Box className="p-5 lg:p-6">
                 <Text as="span" className="block font-display text-[16.5px] font-semibold text-ink">
                   {role.name}
                 </Text>
@@ -158,7 +158,7 @@ export function CxTeam({ data }) {
 export function CxCta({ data }) {
   return (
     <Section aria-labelledby="cx-cta-h" className="bg-paper pt-0 lg:pt-0">
-      <Reveal className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-[linear-gradient(120deg,var(--color-navy),var(--color-navy-soft))] px-8 py-12 lg:px-14">
+      <Reveal className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-[linear-gradient(120deg,var(--color-navy),var(--color-navy-soft))] p-5 md:p-9 lg:px-12">
         <Box className="max-w-[46ch]">
           <RichHeading as="h2" id="cx-cta-h" heading={data.heading} className="text-paper" emphasisClassName="text-lime" />
           <Text as="p" className="mt-4 text-[16px] text-paper/75">
@@ -187,7 +187,7 @@ export function CxDelivery({ data }) {
           {title}
         </Text>
       </Box>
-      <Text as="p" className="mb-6 text-[15.5px] leading-[1.7]">
+      <Text as="p" className="mb-6 text-[16px] leading-[1.7]">
         {text}
       </Text>
     </>
@@ -197,7 +197,7 @@ export function CxDelivery({ data }) {
     <Section id="delivery" aria-labelledby="delivery-h" className="scroll-mt-32 bg-paper-warm">
       <Head id="delivery" data={data} />
       <Box className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Reveal className="rounded-[18px] border border-ink/12 bg-white p-8">
+        <Reveal className="rounded-[18px] border border-ink/12 bg-white p-5 md:p-8">
           <CardHead icon={trainer.icon} title={trainer.title} text={trainer.text} />
           <Box className="flex flex-wrap items-center gap-2">
             <Text as="span" className="mr-2 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
@@ -226,9 +226,9 @@ export function CxDelivery({ data }) {
             </Box>
             <Box as="ul" className="m-0 list-none p-0">
               {trainer.profile.rows.map((row) => (
-                <li key={row} className="flex items-center justify-between border-t border-ink/12 px-6 py-3.5 text-[14.5px] text-ink">
+                <li key={row} className="flex items-center justify-between border-t border-ink/12 px-6 py-3.5 text-[14px] text-ink">
                   {row}
-                  <Text as="span" className="flex items-center gap-1.5 text-[14.5px] font-semibold text-ink">
+                  <Text as="span" className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
                     <Check size={15} aria-hidden="true" />
                     {trainer.profile.matched}
                   </Text>
@@ -241,12 +241,12 @@ export function CxDelivery({ data }) {
               </Text>
             </Box>
           </Box>
-          <Text as="p" className="mt-3 text-[13px] text-ink-muted">
+          <Text as="p" className="mt-3 text-[12px] text-ink-muted">
             {trainer.note}
           </Text>
         </Reveal>
 
-        <Reveal delay={1} className="rounded-[18px] border border-ink/12 bg-white p-8">
+        <Reveal delay={1} className="rounded-[18px] border border-ink/12 bg-white p-5 md:p-8">
           <CardHead icon={around.icon} title={around.title} text={around.text} />
           <Box as="ul" className="m-0 list-none border-t border-ink/12 p-0">
             {around.items.map((item) => (
@@ -255,7 +255,7 @@ export function CxDelivery({ data }) {
                   <Check size={15} aria-hidden="true" />
                 </Box>
                 <Box>
-                  <Text as="span" className="block font-display text-[16.5px] font-semibold text-ink">
+                  <Text as="span" className="block font-display text-[16px] font-semibold text-ink">
                     {item.title}
                   </Text>
                   <Text as="span" className="mt-0.5 block text-[14px] text-ink-muted">
@@ -265,7 +265,7 @@ export function CxDelivery({ data }) {
               </li>
             ))}
           </Box>
-          <Text as="p" className="mt-6 inline-flex items-center gap-3 rounded-full bg-navy px-5 py-3 text-[14.5px] text-paper">
+          <Text as="p" className="mt-6 inline-flex items-center gap-3 rounded-full bg-navy px-5 py-3 text-[14px] text-paper">
             <Box as="span" aria-hidden="true" className="size-2 rounded-full bg-lime" />
             {around.badge}
           </Text>
@@ -313,7 +313,7 @@ export function CxRelated({ data }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "group flex flex-col rounded-[16px] border p-6 transition-colors",
+              "group flex flex-col rounded-[16px] border p-5 md:p-7 transition-colors",
               item.featured ? "border-navy bg-navy text-paper" : "border-ink/12 bg-white text-ink hover:border-navy",
             )}
           >
@@ -325,13 +325,13 @@ export function CxRelated({ data }) {
                 {item.tag}
               </Text>
             </Box>
-            <Text as="span" className={cn("mb-2 font-display text-[19px] leading-snug font-semibold", item.featured ? "text-paper" : "text-ink")}>
+            <Text as="span" className={cn("mb-2 font-display text-[18px] leading-snug font-semibold", item.featured ? "text-paper" : "text-ink")}>
               {item.title}
             </Text>
-            <Text as="span" className={cn("mb-6 text-[14.5px] leading-[1.55]", item.featured ? "text-paper/70" : "text-ink-muted")}>
+            <Text as="span" className={cn("mb-6 text-[14px] leading-[1.55]", item.featured ? "text-paper/70" : "text-ink-muted")}>
               {item.text}
             </Text>
-            <Text as="span" className={cn("mt-auto flex items-center justify-between gap-3 font-display text-[14.5px] font-semibold", item.featured ? "text-paper" : "text-ink")}>
+            <Text as="span" className={cn("mt-auto flex items-center justify-between gap-3 font-display text-[14px] font-semibold", item.featured ? "text-paper" : "text-ink")}>
               {item.link}
               <Box as="span" className={cn("grid size-8 flex-none place-items-center rounded-full border transition-colors", item.featured ? "border-lime/50 text-lime" : "border-ink/25 group-hover:bg-navy group-hover:text-lime")}>
                 <ArrowRight size={15} aria-hidden="true" />

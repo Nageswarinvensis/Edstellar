@@ -10,7 +10,6 @@ import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import { CtaButton } from "@/components/common/cta-button";
 import { cn } from "@/lib/utils";
-import { SECTION_WIDTH } from "@/components/common/section-head";
 
 /**
  * "Globally trusted by clientele" — a grid of client logo tiles. The first
@@ -62,7 +61,7 @@ export default function PricingClients({ data }) {
               as="li"
               key={logo.src}
               className={cn(
-                "h-21.5 items-center justify-center rounded-[14px] border border-ink/12 bg-white px-4.5 py-3.5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink/22",
+                "h-21.5 items-center justify-center rounded-[14px] border border-ink/12 bg-white px-3.5 py-2 md:px-4.5 md:py-3.5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink/22",
                 index < visible || open ? "flex" : "hidden",
               )}
             >

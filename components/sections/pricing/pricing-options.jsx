@@ -17,7 +17,7 @@ export default function PricingOptions({ data }) {
   if (!items.length) return null;
 
   return (
-    <Section id="which-option" className={SECTION_PADDING} innerClassName={SECTION_WIDTH}>
+    <Section id="which-option">
       <SectionHead heading={data.heading} />
 
       <Box className="grid gap-4.5 min-[561px]:grid-cols-2 min-[1001px]:grid-cols-4">
@@ -26,20 +26,20 @@ export default function PricingOptions({ data }) {
             <a
               href={data.cta_href}
               title={`Click Here to Enquire About ${item.title}`}
-              className="group relative flex w-full flex-col overflow-hidden rounded-[18px] border border-ink/12 bg-white px-6 py-7 transition-[transform,box-shadow,border-color] duration-250 after:absolute after:inset-x-0 after:bottom-0 after:h-0.75 after:origin-left after:scale-x-0 after:bg-lime after:transition-transform after:duration-300 after:content-[''] hover:-translate-y-1.5 hover:border-ink/22 hover:shadow-[0_24px_50px_-30px_rgba(10,22,40,0.4)] hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="group relative flex w-full flex-col overflow-hidden rounded-[18px] border border-ink/12 bg-white p-5 md:p-7 transition-[transform,box-shadow,border-color] duration-250 after:absolute after:inset-x-0 after:bottom-0 after:h-0.75 after:origin-left after:scale-x-0 after:bg-lime after:transition-transform after:duration-300 after:content-[''] hover:-translate-y-1.5 hover:border-ink/22 hover:shadow-[0_24px_50px_-30px_rgba(10,22,40,0.4)] hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
-              <Text as="span" className="mb-3 block font-mono text-[10px] leading-[1.5] tracking-[0.16em] text-olive uppercase">
+              <Text as="span" className="mb-3 block font-mono text-[10px] leading-normal tracking-[0.16em] text-olive uppercase">
                 {item.who}
               </Text>
-              <Text as="h3" className="mb-2.5 text-[21px] leading-[1.2] tracking-[-0.025em]">
+              <Text as="h3" className="mb-2.5 text-[20px] leading-[1.2] tracking-tight">
                 {item.title}
               </Text>
-              <Text as="p" className="flex-1 text-[15px] leading-[1.7]">
+              <Text as="p" className="flex-1 text-[16px] leading-[1.7]">
                 {item.text}
               </Text>
               <Text
                 as="span"
-                className="mt-4.5 inline-flex items-center gap-2 font-mono text-[11px] leading-none tracking-[0.14em] text-navy uppercase"
+                className="mt-4.5 inline-flex items-center gap-2 font-mono text-[12px] leading-none tracking-[0.14em] text-navy uppercase"
               >
                 {data.cta_label}
                 <ArrowRight

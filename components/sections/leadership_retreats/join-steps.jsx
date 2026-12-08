@@ -23,7 +23,7 @@ export default function JoinSteps({ data }) {
         <RichHeading as="h2" id="jn-h" heading={data.heading} />
       </Reveal>
 
-      <Box as="ol" className="m-0 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3">
+      <Box as="ol" className="m-0 grid list-none grid-cols-1 gap-8 p-0 lg:grid-cols-3">
         {data.items.map((item, index) => (
           <Reveal as="li" key={item.title} delay={index + 1} className="relative">
             {index > 0 ? (
@@ -31,12 +31,12 @@ export default function JoinSteps({ data }) {
                 aria-hidden="true"
                 size={26}
                 strokeWidth={1.5}
-                className="absolute top-20 -left-7.5 hidden text-ink md:block"
+                className="absolute top-32 -left-7.5 hidden text-ink lg:block"
               />
             ) : null}
             <Box
               className={cn(
-                "relative h-full overflow-hidden rounded-[16px] p-7.5",
+                "relative h-full overflow-hidden rounded-[16px] p-5 md:p-8",
                 item.highlight ? "bg-navy text-paper" : "bg-white shadow-[0_1px_2px_rgba(10,22,40,0.07),0_4px_16px_rgba(10,22,40,0.07)]",
               )}
             >

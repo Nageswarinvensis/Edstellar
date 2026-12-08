@@ -184,7 +184,7 @@ function PlanCard({ plan, rows, programs, tab, ctaLabel, ctaHref, index, total, 
       )}
     >
       <Box className={cn("border-b px-6 pt-7 pb-6", dark ? "border-paper/12" : "border-ink/12")}>
-        <Box className="mb-3.5 flex min-h-6 flex-nowrap gap-1">
+        <Box className="mb-3.5 hidden md:flex min-h-6 flex-nowrap gap-1">
           {plan.flags?.map((flag) => (
             <Text
               as="span"

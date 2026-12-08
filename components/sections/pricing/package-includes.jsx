@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import Box from "@/components/ui/Box";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
-import SectionHead, { SECTION_WIDTH, SECTION_PADDING } from "@/components/common/section-head";
+import SectionHead from "@/components/common/section-head";
 
 /**
  * "What every package includes" — a ruled three-column checklist.
@@ -15,7 +15,7 @@ export default function PackageIncludes({ data }) {
   if (!items.length) return null;
 
   return (
-    <Section id="included" className={SECTION_PADDING} innerClassName={SECTION_WIDTH}>
+    <Section id="included">
       <SectionHead heading={data.heading} />
 
       <Reveal>

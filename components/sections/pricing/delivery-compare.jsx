@@ -2,7 +2,7 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
-import SectionHead, { SECTION_WIDTH, SECTION_PADDING } from "@/components/common/section-head";
+import SectionHead from "@/components/common/section-head";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,8 +19,7 @@ export default function DeliveryCompare({ data }) {
   return (
     <Section
       id="virtual-or-onsite"
-      className={cn("border-y border-ink/12 bg-paper-warm", SECTION_PADDING)}
-      innerClassName={SECTION_WIDTH}
+      className={cn("border-y border-ink/12 bg-paper-warm")}
     >
       <SectionHead heading={data.heading} />
 
@@ -32,7 +31,7 @@ export default function DeliveryCompare({ data }) {
               key={item.title}
               delay={index + 1}
               className={cn(
-                "relative overflow-hidden rounded-[22px] border px-7.5 py-8",
+                "relative overflow-hidden rounded-[22px] border p-5 md:p-8",
                 dark
                   ? "border-navy bg-navy text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-['']"
                   : "border-ink/12 bg-white",
@@ -41,13 +40,13 @@ export default function DeliveryCompare({ data }) {
               <Text
                 as="p"
                 className={cn(
-                  "mb-2 font-mono text-[10px] leading-[1.5] tracking-[0.2em] uppercase",
+                  "mb-2 font-mono text-[10px] leading-normal tracking-[0.2em] uppercase",
                   dark ? "text-lime" : "text-olive",
                 )}
               >
                 {item.label}
               </Text>
-              <Text as="h3" className={cn("mb-4.5 text-[22px] leading-[1.2] tracking-[-0.025em]", dark && "text-paper")}>
+              <Text as="h3" className={cn("mb-4.5 text-[22px] leading-[1.2] tracking-tight", dark && "text-paper")}>
                 {item.title}
               </Text>
               <Box as="dl">
@@ -62,7 +61,7 @@ export default function DeliveryCompare({ data }) {
                     <Box
                       as="dt"
                       className={cn(
-                        "pt-0.75 font-mono text-[10.5px] leading-[1.5] tracking-[0.14em] uppercase",
+                        "pt-0.75 font-mono text-[10.5px] leading-normal tracking-[0.14em] uppercase",
                         dark ? "text-paper/50" : "text-ink-muted",
                       )}
                     >

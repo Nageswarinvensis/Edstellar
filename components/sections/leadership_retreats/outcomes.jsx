@@ -21,13 +21,13 @@ export default function Outcomes({ data }) {
         </Text>
       </Reveal>
 
-      <Box className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <Box className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {data.items.map((item, index) => (
           <Reveal key={item.title} delay={index + 1}>
             <Box
               as="article"
               className={cn(
-                "h-full rounded-[16px] p-7.5",
+                "h-full rounded-[16px] p-5 md:p-7",
                 item.highlight
                   ? "bg-navy text-paper shadow-[0_8px_32px_rgba(10,22,40,0.12)]"
                   : "border border-ink/12 bg-white shadow-[0_1px_2px_rgba(10,22,40,0.07),0_4px_16px_rgba(10,22,40,0.07)]",

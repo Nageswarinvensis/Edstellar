@@ -43,8 +43,8 @@ function PackageCard({ card, index }) {
         featured
           ? "z-2 w-52 border-pricing-sky/55 pt-11 rotate-[0.9deg] motion-safe:animate-pricing-float"
           : "w-42 border-pricing-sky/40 pt-6",
-        index === 0 && "-mr-3 mt-6 [transform:perspective(900px)_rotateY(6deg)]",
-        index === 2 && "-ml-3 mt-10 [transform:perspective(900px)_rotateY(-7deg)]",
+        index === 0 && "-mr-3 mt-6 transform-[perspective(900px)_rotateY(6deg)]",
+        index === 2 && "-ml-3 mt-10 transform-[perspective(900px)_rotateY(-7deg)]",
       )}
     >
       {featured ? (
@@ -126,7 +126,7 @@ export default function PricingHero({ data }) {
     >
       <Box
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[12%] -bottom-[55%] hidden size-[46rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-pricing-azure)_22%,transparent)_55%,transparent_75%)] min-[1100px]:block"
+        className="pointer-events-none absolute right-[-12%] bottom-[-55%] hidden size-184 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-pricing-azure)_22%,transparent)_55%,transparent_75%)] min-[1100px]:block"
       />
 
       <Box className="relative z-1 mx-auto grid max-w-295 items-center gap-12 min-[1100px]:grid-cols-[1.05fr_0.95fr]">

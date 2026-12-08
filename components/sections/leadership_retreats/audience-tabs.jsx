@@ -59,12 +59,12 @@ export default function AudienceTabs({ data }) {
               tabIndex={active === index ? 0 : -1}
               onClick={() => setActive(index)}
               className={cn(
-                "grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-[14px] border bg-white px-6 py-5 text-left transition-[border-color,box-shadow]",
+                "grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-[14px] border bg-white md:p-6 p-5 text-left transition-[border-color,box-shadow]",
                 active === index ? "border-2 border-navy shadow-[0_8px_32px_rgba(10,22,40,0.12)]" : "border-ink/12 hover:border-ink/30",
               )}
             >
               <Box as="span" aria-hidden="true" className={cn("size-4 rounded-full border-2", SEAT_CLASSES[item.seat])} />
-              <Text as="span" className="font-display text-[19px] font-medium text-ink">
+              <Text as="span" className="font-display text-[18px] font-medium text-ink">
                 {item.title}
               </Text>
               <Text as="span" className="col-start-2 text-[14px] leading-normal">
@@ -82,18 +82,18 @@ export default function AudienceTabs({ data }) {
             aria-labelledby={`ua-t${index}`}
             tabIndex={0}
             hidden={active !== index}
-            className="rounded-[18px] bg-navy p-8 text-paper lg:p-10"
+            className="rounded-[18px] bg-navy p-5 text-paper md:p-6"
           >
-            <Box as="span" className="mb-7 grid size-14 place-items-center rounded-xl bg-paper/8 text-gold">
+            <Box as="span" className="mb-5 grid size-14 place-items-center rounded-xl bg-paper/8 text-gold">
               <RetreatIcon name={item.icon} size={22} />
             </Box>
             <Text as="h3" className="mb-3 text-paper">
               {item.title}
             </Text>
-            <Text as="p" className="mb-8 text-[16px] leading-[1.7] text-paper/75">
+            <Text as="p" className="mb-7 text-[16px] leading-[1.7] text-paper/75">
               {item.description}
             </Text>
-            <Text as="span" className="mb-1.5 block text-[13px] font-medium text-paper/60">
+            <Text as="span" className="mb-1.5 block text-[12px] font-medium text-paper/60">
               {data.leaves_with_label}
             </Text>
             <Text as="p" className="mb-7 font-serif text-[clamp(22px,2.4vw,30px)] leading-[1.3] text-gold italic">
@@ -101,7 +101,7 @@ export default function AudienceTabs({ data }) {
             </Text>
             <a
               href={data.cta.href}
-              className="inline-flex items-center gap-2 font-display text-[15px] font-semibold text-paper underline underline-offset-4 hover:text-gold"
+              className="inline-flex items-center gap-2 font-display text-[16px] font-semibold text-paper underline underline-offset-4 hover:text-gold"
             >
               {data.cta.label}
               <ArrowRight size={16} aria-hidden="true" />

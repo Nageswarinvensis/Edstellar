@@ -37,13 +37,13 @@ export default function Experience({ data }) {
         </Reveal>
 
         <Reveal delay={1}>
-          <Box as="aside" aria-labelledby="inc-h" className="rounded-[18px] bg-navy p-8 shadow-[0_8px_32px_rgba(10,22,40,0.12)]">
+          <Box as="aside" aria-labelledby="inc-h" className="rounded-[18px] bg-navy p-5 md:p-8 shadow-[0_8px_32px_rgba(10,22,40,0.12)]">
             <Text as="h3" id="inc-h" className="mb-5 text-paper">
               {data.included.title}
             </Text>
             <Box as="ul" className="m-0 mb-8 flex list-none flex-col gap-3.5 p-0">
               {data.included.items.map((item) => (
-                <Box as="li" key={item} className="flex items-center gap-3 text-[15.5px] text-paper/90">
+                <Box as="li" key={item} className="flex items-center gap-3 text-[16px] text-paper/90">
                   <RetreatIcon name="check" size={17} className="flex-none text-gold" />
                   {item}
                 </Box>

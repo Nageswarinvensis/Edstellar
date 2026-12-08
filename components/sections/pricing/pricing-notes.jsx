@@ -17,7 +17,7 @@ export default function PricingNotes({ notes, exclusions }) {
   return (
     <Box id="points" className="mt-10 grid scroll-mt-28 gap-5 min-[901px]:grid-cols-[1.4fr_1fr]">
       {notes?.items?.length ? (
-        <Reveal className="rounded-[18px] border border-ink/12 bg-white px-7 py-7.5">
+        <Reveal className="rounded-[18px] border border-ink/12 bg-white p-5 md:p-7">
           <Text as="p" className="mb-1.5 font-mono text-[10px] leading-normal tracking-[0.2em] text-olive uppercase">
             {notes.label}
           </Text>
@@ -34,7 +34,7 @@ export default function PricingNotes({ notes, exclusions }) {
               </Text>
               <Box>
                 {note.title ? (
-                  <Text as="h4" className="text-[15px] leading-[1.4]">
+                  <Text as="h4" className="text-[16px] leading-[1.4]">
                     {note.title}
                   </Text>
                 ) : null}
@@ -65,7 +65,7 @@ export default function PricingNotes({ notes, exclusions }) {
       {exclusions?.items?.length ? (
         <Reveal
           delay={1}
-          className="relative overflow-hidden rounded-[18px] border border-navy bg-navy px-7 py-7.5 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-['']"
+          className="relative overflow-hidden rounded-[18px] border border-navy bg-navy p-5 md:p-7 text-paper before:absolute before:inset-x-0 before:top-0 before:h-0.75 before:bg-lime before:content-['']"
         >
           <Text as="p" className="mb-1.5 font-mono text-[10px] leading-normal tracking-[0.2em] text-lime uppercase">
             {exclusions.label}

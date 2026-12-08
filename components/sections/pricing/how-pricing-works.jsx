@@ -2,7 +2,7 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
-import SectionHead, { SECTION_WIDTH, SECTION_PADDING } from "@/components/common/section-head";
+import SectionHead from "@/components/common/section-head";
 import { cn } from "@/lib/utils";
 
 const pad = (n) => String(n).padStart(2, "0");
