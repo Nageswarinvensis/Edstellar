@@ -40,10 +40,10 @@ export const CATALOG_PAGE = {
     primary_cta: { label: "Browse the domains", href: "#catalog", title: "Click here to browse the training domains" },
     secondary_cta: { label: "Request a quote", href: "#contact", title: "Click here to request a training quote" },
     image: {
-      src: "https://media.edstellar.com/website/Catelog-1.webp",
+      src: "/images/corporate-training/corporate-training-catalog.webp",
       alt: "Edstellar corporate training catalog of instructor-led programs",
-      width: 640,
-      height: 560,
+      width: 505,
+      height: 442,
     },
   },
 
