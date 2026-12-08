@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HoverPrefetchLink from "@/components/common/hover-prefetch-link";
 import Image from "next/image";
 
 import Box from "@/components/ui/Box";
@@ -80,9 +81,9 @@ function IsoSeal() {
 function Brand() {
   return (
     <Box>
-      <Link href="/" aria-label="Edstellar home" title="Edstellar" className="inline-flex items-center">
+      <HoverPrefetchLink href="/" aria-label="Edstellar home" title="Edstellar" className="inline-flex items-center">
         <Image src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={143} height={50} className="block h-[50px] w-auto brightness-0 invert" />
-      </Link>
+      </HoverPrefetchLink>
       <Text as="p" className="mt-4 max-w-[44ch] text-[14px] leading-[1.7] text-paper/60">
         Edstellar is a learning and development solutions company for growing businesses worldwide: consulting, assessments, corporate training, coaching and managed learning, delivered in 100+ countries and 10+ languages.
       </Text>
@@ -166,7 +167,7 @@ export default function SiteFooter() {
           </Text>
           <Box as="nav" aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {FOOTER_LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} title={link.title} target="_blank" rel="noopener" className="text-[14px] text-paper/60 transition-colors duration-200 hover:text-paper">
+              <Link prefetch={false} key={link.href} href={link.href} title={link.title} target="_blank" rel="noopener" className="text-[14px] text-paper/60 transition-colors duration-200 hover:text-paper">
                 {link.label}
               </Link>
             ))}

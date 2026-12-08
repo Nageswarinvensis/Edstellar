@@ -6,7 +6,6 @@ import Link from "next/link";
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { MEGA_NAV, MEGA_STAGES } from "@/lib/nav-data";
-import { navPrefetch } from "@/lib/links";
 
 const ROOT_ID = "mega-menu-root";
 
@@ -104,7 +103,7 @@ function PanelLink({ link, divider, active, onNavigate, onPreview }) {
         </a>
       ) : (
         <Link
-          prefetch={navPrefetch(link.href)}
+          prefetch={false}
           href={link.href}
           target="_blank"
           rel="noopener"
@@ -150,7 +149,7 @@ function PanelGroup({ group, first, activeKey, onNavigate, onPreview }) {
       </Box>
       {group.more && (
         <Link
-          prefetch={navPrefetch(group.more.href)}
+          prefetch={false}
           href={group.more.href}
           target="_blank"
           rel="noopener"
@@ -183,7 +182,7 @@ function Preview({ pv, ctaHref, ctaTitle }) {
       {ctaHref && (
         <Box className="mt-0.5 border-t border-ink/12 pt-3.5">
           <Link
-            prefetch={navPrefetch(ctaHref)}
+            prefetch={false}
             href={ctaHref}
             target="_blank"
             rel="noopener"
@@ -357,6 +356,7 @@ export default function MegaMenu({ onOpenBrief }) {
           {/* A plain link, not a tab: hovering it closes any open panel. */}
           <li className="flex">
             <Link
+              prefetch={false}
               href="/contact-us"
               target="_blank"
               rel="noopener"
@@ -417,7 +417,7 @@ export default function MegaMenu({ onOpenBrief }) {
                 {item.foot && (
                   <Box className="mt-6 border-t border-ink/12 pt-4">
                     <Link
-                      prefetch={navPrefetch(item.foot.href)}
+                      prefetch={false}
                       href={item.foot.href}
                       target="_blank"
                       rel="noopener"

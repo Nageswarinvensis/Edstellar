@@ -23,14 +23,54 @@ const BASE = "https://www.edstellar.com";
 export default function SiteLayout({ children }) {
   return (
     <>
-      {/* Organization — defined once for the whole site so every page's
-          publisher / provider reference resolves to a real node. */}
+      {/* Organization — defined once for the whole site (the full entity,
+          not just a name) so every page's publisher / provider reference
+          resolves to it. Pages must not repeat it. */}
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": `${BASE}/#organization`,
         "name": "Edstellar",
-        "url": BASE
+        "url": BASE,
+        "description": "Edstellar is a learning and development solutions company for growing businesses worldwide. It provides training needs analysis, talent assessments, L&D and OD consulting, corporate training, leadership development, coaching, managed learning services and its own learning platforms, delivered in 100+ countries and 10+ languages.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.edstellar.com/course/edstellar.svg"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/edstellarofficial/",
+          "https://www.youtube.com/@edstellarofficial",
+          "https://x.com/edstellarglobal",
+          "https://www.facebook.com/edstellarofficial/",
+          "https://www.instagram.com/edstellarofficial/"
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "training enquiries",
+            "email": "contact@edstellar.com",
+            "url": "https://www.edstellar.com/contact-us"
+          }
+        ],
+        "knowsAbout": [
+          "Corporate training",
+          "Learning and development consulting",
+          "Organizational development consulting",
+          "Talent assessments",
+          "Leadership coaching",
+          "Team coaching",
+          "Managed L&D services",
+          "Learning management systems",
+          "Capability analytics"
+        ],
+        "areaServed": [
+          "North America",
+          "Europe",
+          "Asia-Pacific",
+          "Middle East",
+          "Africa",
+          "Latin America and the Caribbean"
+        ]
       }} />
 
       {/* WebSite — defined once; pages reference it via #website @id. */}

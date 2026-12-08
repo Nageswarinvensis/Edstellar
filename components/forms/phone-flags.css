@@ -1,0 +1,274 @@
+/*
+ * Sharp phone-input flags. react-phone-input-2 ships one 16x11 PNG sprite with
+ * no 2x version, and at that size detailed flags (UK, Australia) blur on any
+ * screen. These rules swap in the intl-tel-input v25.11.2 2x flag sprite
+ * (MIT; the same flag set the platform pages show, 32x24 per flag) from
+ * public/flags/, drawn at 20x15: scaled down on standard screens, only 1.25x
+ * up on high-density ones, so both stay crisp. Each country maps to its
+ * position in the sprite (intl-tel-input's 16px offsets x 1.25).
+ *
+ * Generated from intl-tel-input/build/css/intlTelInput.css for every country
+ * in lib/countries.js; regenerate if either changes.
+ */
+.react-tel-input .flag {
+  width: 20px;
+  height: 15px;
+  border-radius: 2px;
+  box-shadow: 0 0 1px 0 rgb(0 0 0 / 0.45);
+  background-image: url("/flags/flags@2x.webp");
+  background-repeat: no-repeat;
+  background-size: 4880px 15px;
+}
+
+/* Re-centre the selected flag for its new height. */
+.react-tel-input .selected-flag .flag {
+  margin-top: -7px;
+}
+
+/* The library places the dropdown arrow 20px into the flag — right against a
+   20px flag. Keep the original 4px gap. */
+.react-tel-input .selected-flag .arrow {
+  left: 24px;
+}
+
+/* Line the list flags up with the country names. */
+.react-tel-input .country-list .flag {
+  margin-top: 0;
+  vertical-align: middle;
+}
+
+.react-tel-input .flag.af { background-position: -60px 0; }
+.react-tel-input .flag.al { background-position: -120px 0; }
+.react-tel-input .flag.dz { background-position: -1200px 0; }
+.react-tel-input .flag.as { background-position: -200px 0; }
+.react-tel-input .flag.ad { background-position: -20px 0; }
+.react-tel-input .flag.ao { background-position: -160px 0; }
+.react-tel-input .flag.ai { background-position: -100px 0; }
+.react-tel-input .flag.ag { background-position: -80px 0; }
+.react-tel-input .flag.ar { background-position: -180px 0; }
+.react-tel-input .flag.am { background-position: -140px 0; }
+.react-tel-input .flag.aw { background-position: -260px 0; }
+.react-tel-input .flag.au { background-position: -240px 0; }
+.react-tel-input .flag.at { background-position: -220px 0; }
+.react-tel-input .flag.az { background-position: -300px 0; }
+.react-tel-input .flag.bs { background-position: -620px 0; }
+.react-tel-input .flag.bh { background-position: -440px 0; }
+.react-tel-input .flag.bd { background-position: -360px 0; }
+.react-tel-input .flag.bb { background-position: -340px 0; }
+.react-tel-input .flag.by { background-position: -680px 0; }
+.react-tel-input .flag.be { background-position: -380px 0; }
+.react-tel-input .flag.bz { background-position: -700px 0; }
+.react-tel-input .flag.bj { background-position: -480px 0; }
+.react-tel-input .flag.bm { background-position: -520px 0; }
+.react-tel-input .flag.bt { background-position: -640px 0; }
+.react-tel-input .flag.bo { background-position: -560px 0; }
+.react-tel-input .flag.ba { background-position: -320px 0; }
+.react-tel-input .flag.bw { background-position: -660px 0; }
+.react-tel-input .flag.br { background-position: -600px 0; }
+.react-tel-input .flag.io { background-position: -2040px 0; }
+.react-tel-input .flag.vg { background-position: -4640px 0; }
+.react-tel-input .flag.bn { background-position: -540px 0; }
+.react-tel-input .flag.bg { background-position: -420px 0; }
+.react-tel-input .flag.bf { background-position: -400px 0; }
+.react-tel-input .flag.bi { background-position: -460px 0; }
+.react-tel-input .flag.kh { background-position: -2260px 0; }
+.react-tel-input .flag.cm { background-position: -900px 0; }
+.react-tel-input .flag.ca { background-position: -720px 0; }
+.react-tel-input .flag.cv { background-position: -1000px 0; }
+.react-tel-input .flag.bq { background-position: -580px 0; }
+.react-tel-input .flag.ky { background-position: -2400px 0; }
+.react-tel-input .flag.cf { background-position: -780px 0; }
+.react-tel-input .flag.td { background-position: -4200px 0; }
+.react-tel-input .flag.cl { background-position: -880px 0; }
+.react-tel-input .flag.cn { background-position: -920px 0; }
+.react-tel-input .flag.co { background-position: -940px 0; }
+.react-tel-input .flag.km { background-position: -2300px 0; }
+.react-tel-input .flag.cg { background-position: -800px 0; }
+.react-tel-input .flag.ck { background-position: -860px 0; }
+.react-tel-input .flag.cr { background-position: -960px 0; }
+.react-tel-input .flag.ci { background-position: -840px 0; }
+.react-tel-input .flag.hr { background-position: -1880px 0; }
+.react-tel-input .flag.cu { background-position: -980px 0; }
+.react-tel-input .flag.cw { background-position: -1020px 0; }
+.react-tel-input .flag.cy { background-position: -1060px 0; }
+.react-tel-input .flag.cz { background-position: -1080px 0; }
+.react-tel-input .flag.dk { background-position: -1140px 0; }
+.react-tel-input .flag.dj { background-position: -1120px 0; }
+.react-tel-input .flag.dm { background-position: -1160px 0; }
+.react-tel-input .flag.do { background-position: -1180px 0; }
+.react-tel-input .flag.cd { background-position: -760px 0; }
+.react-tel-input .flag.ec { background-position: -1220px 0; }
+.react-tel-input .flag.eg { background-position: -1260px 0; }
+.react-tel-input .flag.sv { background-position: -4100px 0; }
+.react-tel-input .flag.gq { background-position: -1720px 0; }
+.react-tel-input .flag.er { background-position: -1300px 0; }
+.react-tel-input .flag.ee { background-position: -1240px 0; }
+.react-tel-input .flag.sz { background-position: -4160px 0; }
+.react-tel-input .flag.et { background-position: -1340px 0; }
+.react-tel-input .flag.fk { background-position: -1400px 0; }
+.react-tel-input .flag.fo { background-position: -1440px 0; }
+.react-tel-input .flag.fj { background-position: -1380px 0; }
+.react-tel-input .flag.fi { background-position: -1360px 0; }
+.react-tel-input .flag.fr { background-position: -1460px 0; }
+.react-tel-input .flag.gf { background-position: -1560px 0; }
+.react-tel-input .flag.pf { background-position: -3420px 0; }
+.react-tel-input .flag.ga { background-position: -1480px 0; }
+.react-tel-input .flag.gm { background-position: -1660px 0; }
+.react-tel-input .flag.ge { background-position: -1540px 0; }
+.react-tel-input .flag.de { background-position: -1100px 0; }
+.react-tel-input .flag.gh { background-position: -1600px 0; }
+.react-tel-input .flag.gi { background-position: -1620px 0; }
+.react-tel-input .flag.gr { background-position: -1740px 0; }
+.react-tel-input .flag.gl { background-position: -1640px 0; }
+.react-tel-input .flag.gd { background-position: -1520px 0; }
+.react-tel-input .flag.gp { background-position: -1700px 0; }
+.react-tel-input .flag.gu { background-position: -1780px 0; }
+.react-tel-input .flag.gt { background-position: -1760px 0; }
+.react-tel-input .flag.gn { background-position: -1680px 0; }
+.react-tel-input .flag.gw { background-position: -1800px 0; }
+.react-tel-input .flag.gy { background-position: -1820px 0; }
+.react-tel-input .flag.ht { background-position: -1900px 0; }
+.react-tel-input .flag.hn { background-position: -1860px 0; }
+.react-tel-input .flag.hk { background-position: -1840px 0; }
+.react-tel-input .flag.hu { background-position: -1920px 0; }
+.react-tel-input .flag.is { background-position: -2100px 0; }
+.react-tel-input .flag.in { background-position: -2020px 0; }
+.react-tel-input .flag.id { background-position: -1940px 0; }
+.react-tel-input .flag.ir { background-position: -2080px 0; }
+.react-tel-input .flag.iq { background-position: -2060px 0; }
+.react-tel-input .flag.ie { background-position: -1960px 0; }
+.react-tel-input .flag.il { background-position: -1980px 0; }
+.react-tel-input .flag.it { background-position: -2120px 0; }
+.react-tel-input .flag.jm { background-position: -2160px 0; }
+.react-tel-input .flag.jp { background-position: -2200px 0; }
+.react-tel-input .flag.je { background-position: -2140px 0; }
+.react-tel-input .flag.jo { background-position: -2180px 0; }
+.react-tel-input .flag.kz { background-position: -2420px 0; }
+.react-tel-input .flag.ke { background-position: -2220px 0; }
+.react-tel-input .flag.ki { background-position: -2280px 0; }
+.react-tel-input .flag.xk { background-position: -4760px 0; }
+.react-tel-input .flag.kw { background-position: -2380px 0; }
+.react-tel-input .flag.kg { background-position: -2240px 0; }
+.react-tel-input .flag.la { background-position: -2440px 0; }
+.react-tel-input .flag.lv { background-position: -2620px 0; }
+.react-tel-input .flag.lb { background-position: -2460px 0; }
+.react-tel-input .flag.ls { background-position: -2560px 0; }
+.react-tel-input .flag.lr { background-position: -2540px 0; }
+.react-tel-input .flag.ly { background-position: -2640px 0; }
+.react-tel-input .flag.li { background-position: -2500px 0; }
+.react-tel-input .flag.lt { background-position: -2580px 0; }
+.react-tel-input .flag.lu { background-position: -2600px 0; }
+.react-tel-input .flag.mo { background-position: -2880px 0; }
+.react-tel-input .flag.mg { background-position: -2760px 0; }
+.react-tel-input .flag.mw { background-position: -3040px 0; }
+.react-tel-input .flag.my { background-position: -3080px 0; }
+.react-tel-input .flag.mv { background-position: -3020px 0; }
+.react-tel-input .flag.ml { background-position: -2820px 0; }
+.react-tel-input .flag.mt { background-position: -2980px 0; }
+.react-tel-input .flag.mh { background-position: -2780px 0; }
+.react-tel-input .flag.mq { background-position: -2920px 0; }
+.react-tel-input .flag.mr { background-position: -2940px 0; }
+.react-tel-input .flag.mu { background-position: -3000px 0; }
+.react-tel-input .flag.mx { background-position: -3060px 0; }
+.react-tel-input .flag.fm { background-position: -1420px 0; }
+.react-tel-input .flag.md { background-position: -2700px 0; }
+.react-tel-input .flag.mc { background-position: -2680px 0; }
+.react-tel-input .flag.mn { background-position: -2860px 0; }
+.react-tel-input .flag.me { background-position: -2720px 0; }
+.react-tel-input .flag.ms { background-position: -2960px 0; }
+.react-tel-input .flag.ma { background-position: -2660px 0; }
+.react-tel-input .flag.mz { background-position: -3100px 0; }
+.react-tel-input .flag.mm { background-position: -2840px 0; }
+.react-tel-input .flag.na { background-position: -3120px 0; }
+.react-tel-input .flag.nr { background-position: -3300px 0; }
+.react-tel-input .flag.np { background-position: -3280px 0; }
+.react-tel-input .flag.nl { background-position: -3240px 0; }
+.react-tel-input .flag.nc { background-position: -3140px 0; }
+.react-tel-input .flag.nz { background-position: -3340px 0; }
+.react-tel-input .flag.ni { background-position: -3220px 0; }
+.react-tel-input .flag.ne { background-position: -3160px 0; }
+.react-tel-input .flag.ng { background-position: -3200px 0; }
+.react-tel-input .flag.nu { background-position: -3320px 0; }
+.react-tel-input .flag.nf { background-position: -3180px 0; }
+.react-tel-input .flag.kp { background-position: -2340px 0; }
+.react-tel-input .flag.mk { background-position: -2800px 0; }
+.react-tel-input .flag.mp { background-position: -2900px 0; }
+.react-tel-input .flag.no { background-position: -3260px 0; }
+.react-tel-input .flag.om { background-position: -3360px 0; }
+.react-tel-input .flag.pk { background-position: -3480px 0; }
+.react-tel-input .flag.pw { background-position: -3600px 0; }
+.react-tel-input .flag.ps { background-position: -3560px 0; }
+.react-tel-input .flag.pa { background-position: -3380px 0; }
+.react-tel-input .flag.pg { background-position: -3440px 0; }
+.react-tel-input .flag.py { background-position: -3620px 0; }
+.react-tel-input .flag.pe { background-position: -3400px 0; }
+.react-tel-input .flag.ph { background-position: -3460px 0; }
+.react-tel-input .flag.pl { background-position: -3500px 0; }
+.react-tel-input .flag.pt { background-position: -3580px 0; }
+.react-tel-input .flag.pr { background-position: -3540px 0; }
+.react-tel-input .flag.qa { background-position: -3640px 0; }
+.react-tel-input .flag.re { background-position: -3660px 0; }
+.react-tel-input .flag.ro { background-position: -3680px 0; }
+.react-tel-input .flag.ru { background-position: -3720px 0; }
+.react-tel-input .flag.rw { background-position: -3740px 0; }
+.react-tel-input .flag.bl { background-position: -500px 0; }
+.react-tel-input .flag.sh { background-position: -3880px 0; }
+.react-tel-input .flag.kn { background-position: -2320px 0; }
+.react-tel-input .flag.lc { background-position: -2480px 0; }
+.react-tel-input .flag.mf { background-position: -2740px 0; }
+.react-tel-input .flag.pm { background-position: -3520px 0; }
+.react-tel-input .flag.vc { background-position: -4600px 0; }
+.react-tel-input .flag.ws { background-position: -4740px 0; }
+.react-tel-input .flag.sm { background-position: -3980px 0; }
+.react-tel-input .flag.st { background-position: -4080px 0; }
+.react-tel-input .flag.sa { background-position: -3760px 0; }
+.react-tel-input .flag.sn { background-position: -4000px 0; }
+.react-tel-input .flag.rs { background-position: -3700px 0; }
+.react-tel-input .flag.sc { background-position: -3800px 0; }
+.react-tel-input .flag.sl { background-position: -3960px 0; }
+.react-tel-input .flag.sg { background-position: -3860px 0; }
+.react-tel-input .flag.sx { background-position: -4120px 0; }
+.react-tel-input .flag.sk { background-position: -3940px 0; }
+.react-tel-input .flag.si { background-position: -3900px 0; }
+.react-tel-input .flag.sb { background-position: -3780px 0; }
+.react-tel-input .flag.so { background-position: -4020px 0; }
+.react-tel-input .flag.za { background-position: -4820px 0; }
+.react-tel-input .flag.kr { background-position: -2360px 0; }
+.react-tel-input .flag.ss { background-position: -4060px 0; }
+.react-tel-input .flag.es { background-position: -1320px 0; }
+.react-tel-input .flag.lk { background-position: -2520px 0; }
+.react-tel-input .flag.sd { background-position: -3820px 0; }
+.react-tel-input .flag.sr { background-position: -4040px 0; }
+.react-tel-input .flag.se { background-position: -3840px 0; }
+.react-tel-input .flag.ch { background-position: -820px 0; }
+.react-tel-input .flag.sy { background-position: -4140px 0; }
+.react-tel-input .flag.tw { background-position: -4440px 0; }
+.react-tel-input .flag.tj { background-position: -4260px 0; }
+.react-tel-input .flag.tz { background-position: -4460px 0; }
+.react-tel-input .flag.th { background-position: -4240px 0; }
+.react-tel-input .flag.tl { background-position: -4300px 0; }
+.react-tel-input .flag.tg { background-position: -4220px 0; }
+.react-tel-input .flag.tk { background-position: -4280px 0; }
+.react-tel-input .flag.to { background-position: -4360px 0; }
+.react-tel-input .flag.tt { background-position: -4400px 0; }
+.react-tel-input .flag.tn { background-position: -4340px 0; }
+.react-tel-input .flag.tr { background-position: -4380px 0; }
+.react-tel-input .flag.tm { background-position: -4320px 0; }
+.react-tel-input .flag.tc { background-position: -4180px 0; }
+.react-tel-input .flag.tv { background-position: -4420px 0; }
+.react-tel-input .flag.vi { background-position: -4660px 0; }
+.react-tel-input .flag.ug { background-position: -4500px 0; }
+.react-tel-input .flag.ua { background-position: -4480px 0; }
+.react-tel-input .flag.ae { background-position: -40px 0; }
+.react-tel-input .flag.gb { background-position: -1500px 0; }
+.react-tel-input .flag.us { background-position: -4520px 0; }
+.react-tel-input .flag.uy { background-position: -4540px 0; }
+.react-tel-input .flag.uz { background-position: -4560px 0; }
+.react-tel-input .flag.vu { background-position: -4700px 0; }
+.react-tel-input .flag.va { background-position: -4580px 0; }
+.react-tel-input .flag.ve { background-position: -4620px 0; }
+.react-tel-input .flag.vn { background-position: -4680px 0; }
+.react-tel-input .flag.wf { background-position: -4720px 0; }
+.react-tel-input .flag.ye { background-position: -4780px 0; }
+.react-tel-input .flag.zm { background-position: -4840px 0; }
+.react-tel-input .flag.zw { background-position: -4860px 0; }

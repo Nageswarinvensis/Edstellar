@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import HoverPrefetchLink from "@/components/common/hover-prefetch-link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
@@ -92,14 +92,14 @@ export default function SiteHeader() {
         `}
       >
         <Box className="mx-auto flex h-17 max-w-[1360px] items-center gap-5 px-5 max-[1279px]:gap-4 lg:px-10">
-          <Link
+          <HoverPrefetchLink
             href="/"
             aria-label="Edstellar home"
             title="Edstellar"
             className="mr-3 flex shrink-0 items-center duration-200 min-[1280px]:mr-6"
           >
             <Image src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={139} height={49} priority />
-          </Link>
+          </HoverPrefetchLink>
 
           <MegaMenu onOpenBrief={brief.show} />
 
