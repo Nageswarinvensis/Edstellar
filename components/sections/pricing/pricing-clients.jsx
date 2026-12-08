@@ -39,8 +39,7 @@ export default function PricingClients({ data }) {
   return (
     <Section
       aria-label="Our clients"
-      className="border-y border-ink/12 bg-paper-warm py-18"
-      innerClassName={SECTION_WIDTH}
+      className="border-y border-ink/12 bg-paper-warm"
     >
       <Reveal>
         <RichHeading

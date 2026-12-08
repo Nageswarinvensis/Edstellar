@@ -14,7 +14,7 @@ export default function PricingTable({ data, quoteId }) {
   if (!data?.items?.length) return null;
 
   return (
-    <Section id="table" className={cn("scroll-mt-20 bg-paper", SECTION_PADDING)} innerClassName={SECTION_WIDTH}>
+    <Section id="table" className={cn("scroll-mt-20 bg-paper")}>
       <SectionHead heading={data.heading} />
       <PricingPlans data={data} quoteId={quoteId} />
       <PricingNotes notes={data.notes} exclusions={data.exclusions} />
