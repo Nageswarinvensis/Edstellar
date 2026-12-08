@@ -24,59 +24,6 @@ export default function HomeRoute() {
     <>
       <JsonLd data={{
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://www.edstellar.com/#organization",
-        "name": "Edstellar",
-        "url": "https://www.edstellar.com",
-        "description": "Edstellar is a learning and development solutions company for growing businesses worldwide. It provides training needs analysis, talent assessments, L&D and OD consulting, corporate training, leadership development, coaching, managed learning services and its own learning platforms, delivered in 100+ countries and 10+ languages.",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.edstellar.com/course/edstellar.svg"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/edstellarofficial/",
-          "https://www.youtube.com/@edstellarofficial",
-          "https://x.com/edstellarglobal",
-          "https://www.facebook.com/edstellarofficial/",
-          "https://www.instagram.com/edstellarofficial/"
-        ],
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "training enquiries",
-            "email": "contact@edstellar.com",
-            "url": "https://www.edstellar.com/contact-us"
-          }
-        ],
-        "knowsAbout": [
-          "Corporate training",
-          "Learning and development consulting",
-          "Organizational development consulting",
-          "Talent assessments",
-          "Leadership coaching",
-          "Team coaching",
-          "Managed L&D services",
-          "Learning management systems",
-          "Capability analytics"
-        ],
-        "areaServed": [
-          "North America",
-          "Europe",
-          "Asia-Pacific",
-          "Middle East",
-          "Africa",
-          "Latin America and the Caribbean"
-        ]
-      }} />
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://www.edstellar.com/#website",
-        "name": "Edstellar",
-        "url": "https://www.edstellar.com"
-      }} />
-      <JsonLd data={{
-        "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": `${BASE}#webpage`,
         "url": BASE,
