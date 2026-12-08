@@ -50,14 +50,11 @@ const count = (section) =>
 
 const format = (n) => n.toLocaleString("en-US");
 
-/** Number, heading, intro and page count — the top of every section. */
-function SectionHeader({ section, index }) {
+/** Heading, intro and page count — the top of every section. */
+function SectionHeader({ section }) {
   return (
     <Reveal className="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
       <Box className="max-w-[60ch]">
-        <Text as="span" className="mb-3 block font-mono text-[11px] tracking-[0.16em] text-olive uppercase">
-          {String(index + 1).padStart(2, "0")} / {section.heading}
-        </Text>
         <Text as="h2" id={`${section.id}-h`} className="mb-2.5">
           {section.heading}
         </Text>
@@ -288,7 +285,7 @@ export default function SitemapPage({ page, breadcrumbs }) {
           aria-labelledby={`${section.id}-h`}
           className={cn("scroll-mt-32", index % 2 ? "bg-paper-warm" : "bg-paper")}
         >
-          <SectionHeader section={section} index={index} />
+          <SectionHeader section={section} />
           <SectionBody section={section} />
         </Section>
       ))}
