@@ -7,7 +7,7 @@ import { Clock, List } from "lucide-react";
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/utils";
-import ModulePractice, { hasModulePractice } from "@/components/sections/course/module-practice";
+import ModulePractice, { hasModulePractice } from "@/components/sections/course/v3/module-practice";
 import {
   Accordion,
   AccordionItem,

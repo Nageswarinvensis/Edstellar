@@ -17,14 +17,14 @@ import Audience from "@/components/sections/course/audience";
 import DeliveryModes from "@/components/common/delivery-modes";
 
 import CourseWhyTrain from "@/components/sections/course/course-why-train";
-import CourseGap from "@/components/sections/course/course-gap";
-import CourseInstructors from "@/components/sections/course/course-instructors";
-import CourseDelivery from "@/components/sections/course/course-delivery";
-import CourseRealWorld from "@/components/sections/course/course-real-world";
-import CourseAudience from "@/components/sections/course/course-audience";
-import CourseFit from "@/components/sections/course/course-fit";
-import CourseScenarios from "@/components/sections/course/course-scenarios";
-import CourseFrameworks from "@/components/sections/course/course-frameworks";
+import CourseGap from "@/components/sections/course/v3/course-gap";
+import CourseInstructors from "@/components/sections/course/v3/course-instructors";
+import CourseDelivery from "@/components/sections/course/v3/course-delivery";
+import CourseRealWorld from "@/components/sections/course/v3/course-real-world";
+import CourseAudience from "@/components/sections/course/v3/course-audience";
+import CourseFit from "@/components/sections/course/v3/course-fit";
+import CourseScenarios from "@/components/sections/course/v3/course-scenarios";
+import CourseFrameworks from "@/components/sections/course/v3/course-frameworks";
 import WhyEdstellar from "@/components/sections/course/why-edstellar";
 import AlsoFromEdstellar from "@/components/sections/course/also-from-edstellar";
 

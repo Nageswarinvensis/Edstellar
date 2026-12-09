@@ -1,7 +1,7 @@
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import RichHeading from "@/components/common/rich-heading";
-import CourseFitExplorer from "@/components/sections/course/course-fit-explorer";
+import CourseFitExplorer from "@/components/sections/course/v3/course-fit-explorer";
 
 /**
  * "Where This Program Fits Your Team" — role-based learning (v1 layout):

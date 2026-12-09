@@ -2,9 +2,9 @@ import Text from "@/components/ui/Text";
 import Box from "@/components/ui/Box";
 import Section from "@/components/ui/Section";
 import RichHeading from "@/components/common/rich-heading";
-import CourseFrameworksExplorer from "@/components/sections/course/course-frameworks-explorer";
-import CourseFrameworkInfographic from "@/components/sections/course/course-framework-infographic";
-import styles from "@/components/sections/course/course-frameworks.module.css";
+import CourseFrameworksExplorer from "@/components/sections/course/v3/course-frameworks-explorer";
+import CourseFrameworkInfographic from "@/components/sections/course/v3/course-framework-infographic";
+import styles from "@/components/sections/course/v3/course-frameworks.module.css";
 import { frameworkSlugs } from "@/lib/framework-slugs";
 
 /**

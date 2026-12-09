@@ -4,8 +4,8 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import RichHeading from "@/components/common/rich-heading";
-import CourseCtaCard from "@/components/sections/course/course-cta-card";
-import CourseDeliveryStepper from "@/components/sections/course/course-delivery-stepper";
+import CourseCtaCard from "@/components/sections/course/v3/course-cta-card";
+import CourseDeliveryStepper from "@/components/sections/course/v3/course-delivery-stepper";
 
 import styles from "./course-delivery.module.css";
 

@@ -10,7 +10,7 @@ import CourseStepViewer, {
   MONO_KEY,
   StepHead,
   Worksheet,
-} from "@/components/sections/course/course-step-viewer";
+} from "@/components/sections/course/v3/course-step-viewer";
 import { cn } from "@/lib/utils";
 
 const two = (n) => String(n).padStart(2, "0");

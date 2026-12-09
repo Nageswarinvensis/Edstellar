@@ -215,13 +215,31 @@ export default function CourseDeliveryStepper({ data }) {
       <Box className="rounded-[18px] border-[1.5px] border-ink/12 bg-white px-6 py-5.5 max-sm:px-4.5">
         <Box className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-dashed border-ink/12 pb-3">
           <Text as="p" className="font-display text-sm leading-[1.7] font-semibold text-navy">
-            <span key={`f${flashKey("fmt")}`} className={cn(styles.tagFmt, flashClass("fmt"))}>
-              {fmtItem?.tag}
-            </span>{" "}
+            {/* Every format and scale tag is in the HTML (crawlers read them
+                all); only the selected one shows, re-keyed so it flashes. */}
+            {formats.map((f) =>
+              f.key === fmtItem?.key ? (
+                <span key={`f-${f.key}-${flashKey("fmt")}`} className={cn(styles.tagFmt, flashClass("fmt"))}>
+                  {f.tag}
+                </span>
+              ) : (
+                <span key={`f-${f.key}`} hidden>
+                  {f.tag}
+                </span>
+              ),
+            )}{" "}
             {data.context}{" "}
-            <span key={`s${flashKey("scale")}`} className={cn(styles.tagScale, flashClass("scale"))}>
-              {scaleItem?.tag}
-            </span>
+            {scales.map((sc) =>
+              sc.key === scaleItem?.key ? (
+                <span key={`s-${sc.key}-${flashKey("scale")}`} className={cn(styles.tagScale, flashClass("scale"))}>
+                  {sc.tag}
+                </span>
+              ) : (
+                <span key={`s-${sc.key}`} hidden>
+                  {sc.tag}
+                </span>
+              ),
+            )}
           </Text>
           <Text as="p" className={cn(MONO_KEY, "flex gap-3.5 tracking-[0.08em] text-ink-muted")}>
             <span className={styles.dotFmt}>{data.format_legend}</span>

@@ -1,7 +1,7 @@
 import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import RichHeading from "@/components/common/rich-heading";
-import CourseScenariosExplorer from "@/components/sections/course/course-scenarios-explorer";
+import CourseScenariosExplorer from "@/components/sections/course/v3/course-scenarios-explorer";
 
 /**
  * "Sample Workplace Scenarios and How This Training Prepares Your Team" —

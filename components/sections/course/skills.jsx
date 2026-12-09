@@ -5,7 +5,7 @@ import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
-import CourseCtaCard from "@/components/sections/course/course-cta-card";
+import CourseCtaCard from "@/components/sections/course/v3/course-cta-card";
 import { cn } from "@/lib/utils";
 
 /**
