@@ -309,9 +309,8 @@ export function CxRelated({ data }) {
       </Text>
       <Box className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {data.items.map((item) => (
-          <Link
+          <Box
             key={item.href}
-            href={item.href}
             className={cn(
               "group flex flex-col rounded-[16px] border p-5 md:p-7 transition-colors",
               item.featured ? "border-navy bg-navy text-paper" : "border-ink/12 bg-white text-ink hover:border-navy",
@@ -325,19 +324,27 @@ export function CxRelated({ data }) {
                 {item.tag}
               </Text>
             </Box>
-            <Text as="span" className={cn("mb-2 font-display text-[18px] leading-snug font-semibold", item.featured ? "text-paper" : "text-ink")}>
+            <Link
+              href={item.href}
+              title={`Click here to view ${item.title}`}
+              className={cn("mb-2 font-display text-[18px] leading-snug font-semibold", item.featured ? "text-paper" : "text-ink")}
+            >
               {item.title}
-            </Text>
+            </Link>
             <Text as="span" className={cn("mb-6 text-[14px] leading-[1.55]", item.featured ? "text-paper/70" : "text-ink-muted")}>
               {item.text}
             </Text>
-            <Text as="span" className={cn("mt-auto flex items-center justify-between gap-3 font-display text-[14px] font-semibold", item.featured ? "text-paper" : "text-ink")}>
+            <Link
+              href={item.href}
+              title={`Click here to ${item.link}`}
+              className={cn("mt-auto flex items-center justify-between gap-3 font-display text-[14px] font-semibold", item.featured ? "text-paper" : "text-ink")}
+            >
               {item.link}
               <Box as="span" className={cn("grid size-8 flex-none place-items-center rounded-full border transition-colors", item.featured ? "border-lime/50 text-lime" : "border-ink/25 group-hover:bg-navy group-hover:text-lime")}>
                 <ArrowRight size={15} aria-hidden="true" />
               </Box>
-            </Text>
-          </Link>
+            </Link>
+          </Box>
         ))}
       </Box>
     </Section>
