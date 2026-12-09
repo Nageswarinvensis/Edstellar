@@ -8,10 +8,9 @@ import CourseFitExplorer from "@/components/sections/course/course-fit-explorer"
  * heading and lead, then the cohort cards and their full-screen "Learning
  * fit" viewer (a client leaf).
  *
- * Data is `course.course_fit`, snake_case as the CMS will send it; `heading`
- * marks its italic phrase with `<span>`, as CMS headings do. Until the CMS
- * models it, it comes from the course's entry in `COURSE_FALLBACKS`
- * (`content/courses/`), so it renders only on courses that have one.
+ * Data is the CMS `course_v3_fit` component (`course.course_v3_fit`), read
+ * verbatim; `heading` marks its italic phrase with `<span>`. A course
+ * without that component (or with no cohorts) renders nothing here.
  */
 export default function CourseFit({ data }) {
   if (!data?.heading || !data.cohorts?.length) return null;

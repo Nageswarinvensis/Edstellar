@@ -8,10 +8,9 @@ import CourseScenariosExplorer from "@/components/sections/course/course-scenari
  * the scenario library (v1 layout): heading and lead, then the scenario
  * cards and their full-screen viewer (a client leaf).
  *
- * Data is `course.course_scenarios`, snake_case as the CMS will send it;
- * `heading` marks its italic phrase with `<span>`, as CMS headings do. Until
- * the CMS models it, it comes from the course's entry in `COURSE_FALLBACKS`
- * (`content/courses/`), so it renders only on courses that have one.
+ * Data is the CMS `course_v3_scenario` component (`course.course_v3_scenario`),
+ * read verbatim; `heading` marks its italic phrase with `<span>`. A course
+ * without that component (or with no items) renders nothing here.
  *
  * `modules` is the course's curriculum, so a scenario's "Explore Module"
  * link appears only for a module that is actually on the page.

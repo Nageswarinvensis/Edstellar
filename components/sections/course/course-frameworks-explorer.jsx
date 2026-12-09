@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Download, Maximize2, Minus, Plus, Pointer, Share2, X } from "lucide-react";
 
 import Box from "@/components/ui/Box";
+import Text from "@/components/ui/Text";
+import { fetchFrameworkHtml } from "@/lib/actions/course-framework";
 import { cn } from "@/lib/utils";
 
 const two = (n) => String(n).padStart(2, "0");
+
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 const NUM = "inline-grid h-5.5 min-w-7 flex-none place-items-center rounded-full px-1.5 font-mono text-[10.5px] font-semibold";
 const TOOL =
@@ -19,20 +22,29 @@ const SIDE =
  * framework viewer (a native `<dialog>`), as in the course design.
  *
  * `thumbs` and `figures` are rendered by the server wrapper and passed in as
- * elements, so the heavy infographic markup ships as HTML rather than JS.
- * Every figure is in the page — inactive ones carry `hidden` — so crawlers
- * read them all (memory: tabs render every panel).
+ * elements; every panel is in the page — inactive ones carry `hidden` — so
+ * crawlers read them all (memory: tabs render every panel). For a CMS
+ * infographic (`items[].has_html`) the panel holds only its text; the full
+ * design (~25 KB of drawings and CSS) is loaded with the `fetchFrameworkHtml`
+ * Server Action when its card is hovered/focused (a head start) or opened,
+ * kept for the visit, and then replaces the text.
  *
  * Viewer: prev/next, zoom (50–200%), full screen, share (copies the link),
- * Download disabled until the framework is approved, Esc/backdrop to close.
- * `#framework-{id}` deep-links a framework; closing returns to `#toolkit`.
+ * Download (a 2x PNG of the infographic, `downloadImage`), Esc/backdrop to close.
+ * `#framework-{slug}` (e.g. `#framework-application-onboarding-loop`, the
+ * title slug from `lib/framework-slugs.js`) deep-links a framework; closing
+ * returns to `#toolkit`. Items are keyed by that slug — no CMS id is used.
  */
-export default function CourseFrameworksExplorer({ data, thumbs = [], figures = [] }) {
+export default function CourseFrameworksExplorer({ data, coursePath, thumbs = [], figures = [] }) {
   const { items = [] } = data;
   const [cur, setCur] = useState(0);
+  // Full designs by id: markup, or "error". An id absent here is not loaded.
+  const [designs, setDesigns] = useState({});
+  const pending = useRef(new Set());
   const [zoom, setZoom] = useState(1);
   const [max, setMax] = useState(false);
   const [shareLabel, setShareLabel] = useState(null);
+  const [downloadLabel, setDownloadLabel] = useState(null);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const bodyRef = useRef(null);
@@ -41,11 +53,29 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
 
   const base = () => window.location.pathname + window.location.search;
 
+  /** Loads item `i`'s full design once; repeat calls while it loads are no-ops. */
+  function load(i) {
+    const it = items[i];
+    if (!it?.has_html || pending.current.has(it.slug)) return;
+    const state = designs[it.slug];
+    if (state !== undefined && state !== "error") return; // already loaded
+    pending.current.add(it.slug);
+    if (state === "error") {
+      // Retrying: drop the error so the loading state shows again.
+      setDesigns(({ [it.slug]: _failed, ...rest }) => rest);
+    }
+    fetchFrameworkHtml(coursePath, it.slug)
+      .then((markup) => setDesigns((d) => ({ ...d, [it.slug]: markup || "error" })))
+      .catch(() => setDesigns((d) => ({ ...d, [it.slug]: "error" })))
+      .finally(() => pending.current.delete(it.slug));
+  }
+
   function show(i) {
     const next = (i + items.length) % items.length;
     setCur(next);
+    load(next);
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
-    window.history.replaceState(null, "", `${base()}#framework-${items[next].id}`);
+    window.history.replaceState(null, "", `${base()}#framework-${items[next].slug}`);
   }
 
   function open(i, opener) {
@@ -61,6 +91,51 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
 
   function changeZoom(delta) {
     setZoom((z) => Math.min(2, Math.max(0.5, Math.round((z + delta) * 10) / 10)));
+  }
+
+  /** The width every download is laid out at, so all images match (desktop layout). */
+  const EXPORT_WIDTH = 1200;
+
+  /**
+   * Downloads the open framework's infographic as a PNG. The panel's content
+   * is copied into an off-screen box at `EXPORT_WIDTH` (whatever the screen
+   * and zoom), drawn at 2x with `html-to-image` — loaded only now, so it
+   * costs the page nothing — and saved as `{id}-{title}.png`.
+   */
+  async function downloadImage() {
+    const it = items[cur];
+    const panel = bodyRef.current?.querySelector("section:not([hidden])");
+    const content = panel?.firstElementChild;
+    if (!it || !content || downloadLabel) return;
+
+    setDownloadLabel("Preparing…");
+    const frame = document.createElement("div");
+    frame.className = "pointer-events-none fixed top-0 left-[-10000px] w-[1200px] bg-white";
+    frame.setAttribute("aria-hidden", "true");
+    frame.appendChild(content.cloneNode(true));
+    content.parentElement.parentElement.appendChild(frame); // inside the viewer, so scoped styles apply
+    try {
+      const [{ toPng }] = await Promise.all([import("html-to-image"), document.fonts?.ready]);
+      const url = await toPng(frame, {
+        pixelRatio: 2,
+        width: EXPORT_WIDTH,
+        height: frame.offsetHeight,
+        backgroundColor: "#ffffff",
+        // The copy is drawn from the frame's own styles; without this its
+        // off-screen position would place the drawing outside the image.
+        style: { position: "static", left: "0", top: "0", transform: "none" },
+      });
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${it.slug}.png`;
+      a.click();
+      setDownloadLabel(null);
+    } catch {
+      setDownloadLabel("Download failed");
+      setTimeout(() => setDownloadLabel(null), 1800);
+    } finally {
+      frame.remove();
+    }
   }
 
   function share() {
@@ -88,11 +163,11 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
     return () => dlg.removeEventListener("close", onClose);
   }, [cur]);
 
-  // Deep link: `#framework-es-iam-002` opens that framework on load.
+  // Deep link: `#framework-federation-change-gate` opens that framework on load.
   useEffect(() => {
     const m = window.location.hash.match(/^#framework-(.+)$/);
     if (!m) return;
-    const i = items.findIndex((it) => it.id === m[1]);
+    const i = items.findIndex((it) => it.slug === decodeURIComponent(m[1]));
     if (i >= 0) open(i);
     // Runs once on mount by design.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -110,6 +185,10 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
 
   if (!items.length) return null;
   const item = items[cur];
+  // A CMS infographic can be downloaded once its design has loaded; a drawn
+  // (`diagram`) one is always there; an item with neither has nothing to save.
+  const loadedDesign = designs[item.slug];
+  const canDownload = item.has_html ? Boolean(loadedDesign && loadedDesign !== "error") : Boolean(figures[cur]);
 
   return (
     <>
@@ -117,11 +196,13 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
         {items.map((it, i) => {
           const on = i === cur;
           return (
-            <li key={it.id}>
+            <li key={it.slug}>
               <a
                 ref={(el) => (cardRefs.current[i] = el)}
-                href={`#framework-${it.id}`}
+                href={`#framework-${it.slug}`}
                 aria-haspopup="dialog"
+                onPointerEnter={() => load(i)}
+                onFocus={() => load(i)}
                 onClick={(e) => {
                   e.preventDefault();
                   open(i, e.currentTarget);
@@ -170,6 +251,7 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
           type="button"
           aria-label={`Previous ${data.noun?.toLowerCase() ?? "framework"}`}
           onClick={() => show(cur - 1)}
+          hidden={items.length < 2}
           className={cn(SIDE, "max-[760px]:left-[calc(50%-50px)]", max && "absolute left-3 z-2")}
         >
           <ArrowRight size={18} strokeWidth={2.2} className="rotate-180" aria-hidden="true" />
@@ -212,9 +294,18 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
               >
                 <Maximize2 size={15} strokeWidth={2.2} aria-hidden="true" />
               </button>
-              <button type="button" disabled title="Download available once the framework is approved" className={cn(TOOL, "max-[760px]:w-9 max-[760px]:justify-center max-[760px]:px-0")}>
+              <button
+                type="button"
+                onClick={downloadImage}
+                disabled={!canDownload || Boolean(downloadLabel)}
+                title={canDownload ? "Download this framework as an image" : "Available once the framework has loaded"}
+                aria-label={downloadLabel ?? "Download as image"}
+                className={cn(TOOL, FOCUS, "max-[760px]:w-9 max-[760px]:justify-center max-[760px]:px-0")}
+              >
                 <Download size={15} strokeWidth={2.2} aria-hidden="true" />
-                <span className="max-[760px]:hidden">Download</span>
+                <span className="max-[760px]:hidden" aria-live="polite">
+                  {downloadLabel ?? "Download"}
+                </span>
               </button>
               <button type="button" onClick={share} className={cn(TOOL, FOCUS, "max-[760px]:w-9 max-[760px]:justify-center max-[760px]:px-0")} aria-label={shareLabel ?? "Share"}>
                 <Share2 size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -240,14 +331,18 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
           >
             {figures.map((fig, i) => (
               <section
-                key={items[i].id}
+                key={items[i].slug}
                 aria-label={items[i].title}
                 hidden={i !== cur}
                 className="mx-auto max-w-[1440px] [&_.nx-fwi]:bg-white"
                 // Zoom is a live value from the toolbar; no utility can carry it.
                 style={zoom === 1 ? undefined : { zoom }}
               >
-                {fig}
+                {items[i].has_html ? (
+                  <FrameworkDesign text={fig} markup={designs[items[i].slug]} onRetry={() => load(i)} />
+                ) : (
+                  fig
+                )}
               </section>
             ))}
           </Box>
@@ -257,6 +352,7 @@ export default function CourseFrameworksExplorer({ data, thumbs = [], figures = 
           type="button"
           aria-label={`Next ${data.noun?.toLowerCase() ?? "framework"}`}
           onClick={() => show(cur + 1)}
+          hidden={items.length < 2}
           className={cn(SIDE, "max-[760px]:right-[calc(50%-50px)]", max && "absolute right-3 z-2")}
         >
           <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
@@ -276,5 +372,39 @@ function ZoomButton({ label, onClick, children }) {
     >
       {children}
     </button>
+  );
+}
+
+/**
+ * A CMS infographic panel. Until its design has loaded, the panel keeps the
+ * framework's text (`text`, from the page HTML — what crawlers and screen
+ * readers get) visually hidden behind a loading state, or a retry if the
+ * load failed. Once loaded, the full design (CMS-authored markup, styles
+ * scoped under its own `.fwx`, the same words) replaces it.
+ */
+function FrameworkDesign({ text, markup, onRetry }) {
+  if (markup && markup !== "error") {
+    return <Box className="w-full min-w-0" dangerouslySetInnerHTML={{ __html: markup }} />;
+  }
+  return (
+    <>
+      <Box className="sr-only">{text}</Box>
+      {markup === "error" ? (
+        <Box className="grid min-h-60 place-items-center content-center gap-3 text-center">
+          <Text as="p" className="text-[15px] leading-[1.6] text-ink-muted">
+            This framework could not be loaded.
+          </Text>
+          <button type="button" onClick={onRetry} className={cn(TOOL, FOCUS)}>
+            Try again
+          </button>
+        </Box>
+      ) : (
+        <Box role="status" className="grid min-h-60 place-items-center">
+          <Text as="span" className="font-mono text-[11px] leading-normal tracking-[0.12em] text-ink-muted uppercase">
+            Loading framework…
+          </Text>
+        </Box>
+      )}
+    </>
   );
 }

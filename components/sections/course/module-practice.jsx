@@ -11,13 +11,30 @@ const TAG = "rounded-full px-2.75 py-1.25 font-body text-[11.5px] font-medium te
 /** "~2 h", "~1.5 h" — the design's legend format. */
 const hrs = (h) => `~${Number(h)} h`;
 
+/**
+ * The CMS sends hours as strings ("2") and leaves unset ones `null`; an empty
+ * value must not count as 0 hours, so it becomes NaN.
+ */
+const toHours = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
+
+/** `frameworks` comes as one string from the CMS; a list is accepted too. */
+const toList = (v) => (Array.isArray(v) ? v : typeof v === "string" && v.trim() ? [v.trim()] : []);
+
+/** Learn/practice hours, or null unless both are real numbers. */
+function hoursSplit(module) {
+  const learn = toHours(module?.learn_hours);
+  const practice = toHours(module?.practice_hours);
+  return Number.isFinite(learn) && Number.isFinite(practice) ? { learn, practice } : null;
+}
+
 /** True when a module carries any of the fields this block shows. */
 export function hasModulePractice(module) {
   return Boolean(
     module?.lab?.title ||
+      module?.lab?.details ||
       module?.tools?.length ||
-      module?.frameworks?.length ||
-      (Number.isFinite(module?.learn_hours) && Number.isFinite(module?.practice_hours)),
+      toList(module?.frameworks).length ||
+      hoursSplit(module),
   );
 }
 
@@ -28,18 +45,24 @@ export function hasModulePractice(module) {
  *
  * Every part renders only when its data is there, and the whole block only
  * when `hasModulePractice(module)` — a module without these fields keeps the
- * panel exactly as before. Fields, snake_case as the CMS will send them:
- *   lab: { title, description }, learn_hours, practice_hours,
- *   tools: [string], frameworks: [string]
+ * panel exactly as before. Fields of the CMS `curriculum` module, read
+ * verbatim: lab: { title, details, description }, learn_hours,
+ * practice_hours (strings), tools: [string], frameworks (string).
+ * `lab.details` is the lab's practice copy; the short `lab.description` (the
+ * old one-line lab note) is shown here only when there is no `details`.
  */
 export default function ModulePractice({ module }) {
   if (!hasModulePractice(module)) return null;
 
-  const { lab, tools = [], frameworks = [] } = module;
-  const hasSplit = Number.isFinite(module.learn_hours) && Number.isFinite(module.practice_hours);
-  const total = hasSplit ? module.learn_hours + module.practice_hours : 0;
-  const learnPct = total > 0 ? Math.round((module.learn_hours / total) * 100) : 50;
-  const hasLab = Boolean(lab?.title || lab?.description);
+  const { lab } = module;
+  const tools = module.tools ?? [];
+  const frameworks = toList(module.frameworks);
+  const split = hoursSplit(module);
+  const hasSplit = Boolean(split);
+  const total = hasSplit ? split.learn + split.practice : 0;
+  const learnPct = total > 0 ? Math.round((split.learn / total) * 100) : 50;
+  const labText = lab?.details || lab?.description;
+  const hasLab = Boolean(lab?.title || labText);
 
   return (
     <Box className="mt-5 grid gap-3.5 border-t border-ink/12 pt-4.5">
@@ -53,9 +76,9 @@ export default function ModulePractice({ module }) {
                   Lab · {lab.title}
                 </Text>
               )}
-              {lab.description && (
+              {labText && (
                 <Text as="p" className="text-[13.5px] leading-[1.6] text-ink">
-                  {lab.description}
+                  {labText}
                 </Text>
               )}
             </Box>

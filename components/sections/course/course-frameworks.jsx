@@ -5,6 +5,7 @@ import RichHeading from "@/components/common/rich-heading";
 import CourseFrameworksExplorer from "@/components/sections/course/course-frameworks-explorer";
 import CourseFrameworkInfographic from "@/components/sections/course/course-framework-infographic";
 import styles from "@/components/sections/course/course-frameworks.module.css";
+import { frameworkSlugs } from "@/lib/framework-slugs";
 
 /**
  * "Proven Frameworks from Edstellar Subject Experts Your Team Will Learn in
@@ -15,13 +16,26 @@ import styles from "@/components/sections/course/course-frameworks.module.css";
  * and handed to the explorer as elements. `styles.fw` wraps both, since the
  * infographic CSS is scoped under it (the dialog is still its descendant).
  *
- * Data is `course.course_frameworks`, snake_case as the CMS will send it;
- * `heading` marks its italic phrase with `<span>`, as CMS headings do. Until
- * the CMS models it, it comes from the course's entry in `COURSE_FALLBACKS`
- * (`content/courses/`), so it renders only on courses that have one.
+ * Data is the CMS `course_v3_frameworks` component, read verbatim: heading
+ * (italic phrase in `<span>`), lead, noun, card_cta, items[] with title,
+ * description, thumb (inline SVG) and `html`, the framework's whole
+ * infographic as self-contained markup (its own scoped `<style>`). The title
+ * is each item's key (`lib/framework-slugs.js`); `id` and `code` are not
+ * used. That markup is ~25 KB a framework, almost all drawings
+ * and CSS, so the page carries only its *text* — `frameworkText()` below,
+ * ~1 KB, in the viewer panel where crawlers read it — and the viewer loads
+ * the full design on demand (`lib/actions/course-framework.js`) when a card
+ * is hovered or opened. An item with structured `diagram` fields instead is
+ * drawn here by `CourseFrameworkInfographic`.
+ *
+ * Every item with a title gets a card; one without `html` (or `diagram`)
+ * yet opens a viewer with just its header until the CMS adds it. With no
+ * titled items the section renders nothing.
  */
-export default function CourseFrameworks({ data }) {
-  if (!data?.heading || !data.items?.length) return null;
+export default function CourseFrameworks({ data, coursePath }) {
+  const items = (data?.items ?? []).filter((it) => it.title);
+  if (!data?.heading || !items.length) return null;
+  const slugs = frameworkSlugs(items);
 
   return (
     <Section
@@ -36,16 +50,49 @@ export default function CourseFrameworks({ data }) {
       )}
       <Box className={styles.fw}>
         <CourseFrameworksExplorer
-          data={{ card_cta: data.card_cta, noun: data.noun, items: data.items.map(({ id, title, description }) => ({ id, title, description })) }}
-          thumbs={data.items.map((it) => (
+          coursePath={coursePath}
+          data={{
+            card_cta: data.card_cta,
+            noun: data.noun,
+            items: items.map(({ title, description, html }, i) => ({ slug: slugs[i], title, description, has_html: Boolean(html) })),
+          }}
+          thumbs={items.map((it, i) => (
             // Thumbnail art: inline SVG markup from the data; `.nx-fm > svg` styles it.
-            <span key={it.id} className="nx-fm" aria-hidden="true" dangerouslySetInnerHTML={{ __html: it.thumb ?? "" }} />
+            <span key={slugs[i]} className="nx-fm" aria-hidden="true" dangerouslySetInnerHTML={{ __html: it.thumb ?? "" }} />
           ))}
-          figures={data.items.map((it) => (
-            <CourseFrameworkInfographic key={it.id} item={it} />
-          ))}
+          figures={items.map((it, i) =>
+            it.html ? (
+              // The infographic's text only; the explorer swaps in the full design.
+              <Box key={slugs[i]} dangerouslySetInnerHTML={{ __html: frameworkText(it.html) }} />
+            ) : it.diagram ? (
+              <CourseFrameworkInfographic key={slugs[i]} item={it} />
+            ) : null,
+          )}
         />
       </Box>
     </Section>
   );
+}
+
+/** Tags kept in a framework's text: its headings, paragraphs and lists. */
+const TEXT_TAGS = new Set(["h3", "h4", "p", "ul", "ol", "li", "b", "strong", "small", "br"]);
+
+/**
+ * A framework's text from its CMS infographic markup: the same words, in
+ * the same headings, paragraphs and lists, without the drawings (`<svg>`),
+ * CSS (`<style>`) or layout wrappers, and with every attribute dropped
+ * (classes, inline styles, ids — the full design reuses those ids). This is
+ * what the page carries for crawlers; it is the content users see once the
+ * design loads, not separate copy.
+ */
+function frameworkText(html) {
+  return String(html)
+    .replace(/<(style|svg|script)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (_, close, tag) => {
+      const name = tag.toLowerCase();
+      return TEXT_TAGS.has(name) ? `<${close}${name}>` : " ";
+    })
+    .replace(/\s+/g, " ")
+    .trim();
 }

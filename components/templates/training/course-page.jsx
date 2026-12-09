@@ -115,18 +115,18 @@ export default function CoursePage({ course }) {
           (hasNewAudience || hasOldAudience) && "audience",
           !hasNewDelivery && course.deliveryModes?.tabs?.length && "delivery",
           (course.faqs ?? course.Faqs)?.items?.length && "faqs",
-          course.course_scenarios && "lab",
-          course.course_frameworks && "toolkit",
-          course.course_fit && "fit",
+          course.course_v3_scenario?.heading && course.course_v3_scenario.items?.length && "lab",
+          course.course_v3_frameworks?.heading && course.course_v3_frameworks.items?.some((it) => it.title) && "toolkit",
+          course.course_v3_fit?.heading && course.course_v3_fit.cohorts?.length && "fit",
           course.Course_v3_realWorld?.heading && course.Course_v3_realWorld.items?.length && "realworld",
           course.course_v3_practitioners?.heading && "instructor",
         ].filter(Boolean)}
       >
         <Curriculum curriculum={course.curriculum} trainersImage={trainersImage} topic={topic} />
-        <CourseScenarios data={course.course_scenarios} modules={course.curriculum?.modules} />
-        <CourseFrameworks data={course.course_frameworks} />
+        <CourseScenarios data={course.course_v3_scenario} modules={course.curriculum?.modules} />
+        <CourseFrameworks data={course.course_v3_frameworks} coursePath={course.slug} />
         <Skills skills={course.skills} progression={course.course_v3_skills_progression} />
-        <CourseFit data={course.course_fit} />
+        <CourseFit data={course.course_v3_fit} />
         {/* Each audience section shows only when its own CMS component is present.
             If both are, the old one keeps the #audience anchor. */}
         <Audience audience={course.audience} topic={topic} />
