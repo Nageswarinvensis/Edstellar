@@ -17,6 +17,14 @@ import Audience from "@/components/sections/course/audience";
 import DeliveryModes from "@/components/common/delivery-modes";
 
 import CourseWhyTrain from "@/components/sections/course/course-why-train";
+import CourseGap from "@/components/sections/course/course-gap";
+import CourseInstructors from "@/components/sections/course/course-instructors";
+import CourseDelivery from "@/components/sections/course/course-delivery";
+import CourseRealWorld from "@/components/sections/course/course-real-world";
+import CourseAudience from "@/components/sections/course/course-audience";
+import CourseFit from "@/components/sections/course/course-fit";
+import CourseScenarios from "@/components/sections/course/course-scenarios";
+import CourseFrameworks from "@/components/sections/course/course-frameworks";
 import WhyEdstellar from "@/components/sections/course/why-edstellar";
 import AlsoFromEdstellar from "@/components/sections/course/also-from-edstellar";
 
@@ -57,6 +65,16 @@ export default function CoursePage({ course }) {
     alt: `Expert ${topic} trainers`,
   };
 
+  // The new-design delivery section (same test as its own empty-data guard).
+  // When it renders, the old "Training Delivery Modes" section does not.
+  // The two audience sections are independent: the old one (CMS `audience`)
+  // shows only when it has departments or roles, the new one (CMS
+  // `course_v3_audience`) only when it has heading + lenses — same tests as
+  // their own empty-data guards.
+  const hasOldAudience = Boolean(course.audience?.departments?.length || course.audience?.roles?.length);
+  const hasNewAudience = Boolean(course.course_v3_audience?.heading && course.course_v3_audience.lenses?.length);
+  const hasNewDelivery = Boolean(course.course_v3_delivery_modes?.heading && course.course_v3_delivery_modes.stages?.length);
+
   // Every brochure button on the page (the domain's PDF) opens the
   // gated-download drawer.
   return (
@@ -83,20 +101,50 @@ export default function CoursePage({ course }) {
       {course.why_teams_train_now && <CourseWhyTrain data={course.why_teams_train_now} />}
       <ClientLogos heading="Trusted as a Leading Corporate Training Provider by" />
       <About about={course.about} />
+      <CourseGap data={course.course_v3_gap} />
 
       <PageToc
         toc={course.pageToc}
         modules={course.curriculum?.modules}
         hasTrainers={false}
+        // One TOC row per section that actually renders — each test mirrors
+        // that section's own empty-data guard.
+        sections={[
+          course.curriculum?.modules?.length && "curriculum",
+          course.skills?.items?.length && "skills",
+          (hasNewAudience || hasOldAudience) && "audience",
+          !hasNewDelivery && course.deliveryModes?.tabs?.length && "delivery",
+          (course.faqs ?? course.Faqs)?.items?.length && "faqs",
+          course.course_scenarios && "lab",
+          course.course_frameworks && "toolkit",
+          course.course_fit && "fit",
+          course.Course_v3_realWorld?.heading && course.Course_v3_realWorld.items?.length && "realworld",
+          course.course_v3_practitioners?.heading && "instructor",
+        ].filter(Boolean)}
       >
         <Curriculum curriculum={course.curriculum} trainersImage={trainersImage} topic={topic} />
-        <Skills skills={course.skills} />
+        <CourseScenarios data={course.course_scenarios} modules={course.curriculum?.modules} />
+        <CourseFrameworks data={course.course_frameworks} />
+        <Skills skills={course.skills} progression={course.course_v3_skills_progression} />
+        <CourseFit data={course.course_fit} />
+        {/* Each audience section shows only when its own CMS component is present.
+            If both are, the old one keeps the #audience anchor. */}
         <Audience audience={course.audience} topic={topic} />
-        <DeliveryModes
-          deliveryModes={course.deliveryModes}
-          topic={topic || undefined}
+        <CourseAudience
+          data={course.course_v3_audience}
+          modules={course.curriculum?.modules}
+          id={hasOldAudience ? "audience-teams" : "audience"}
         />
+        <CourseRealWorld data={course.Course_v3_realWorld} />
+        {/* The new delivery section (below, in "Why Edstellar") replaces this one. */}
+        {!hasNewDelivery && (
+          <DeliveryModes
+            deliveryModes={course.deliveryModes}
+            topic={topic || undefined}
+          />
+        )}
         {/* <Trainers trainers={course.trainers} /> */}
+        <CourseInstructors data={course.course_v3_practitioners} />
         <Faq faqs={course.faqs ?? course.Faqs} collapsible />
       </PageToc>
 
@@ -106,7 +154,17 @@ export default function CoursePage({ course }) {
       {customBlocks.map((b) => <HtmlBlock key={b.slug} html={b.html} />)}
 
       <WhyEdstellar data={course.learning_path ?? course.WhyEds} relatedCourses={course.related_courses} />
-      <CourseMapSection data={course.mapsectionData} />
+      {/* With delivery data, the delivery section replaces the map section's
+          dark approach panel (where the design puts it). Without a map
+          section, it stands on its own. */}
+      {course.mapsectionData ? (
+        <CourseMapSection
+          data={course.mapsectionData}
+          approachSlot={hasNewDelivery ? <CourseDelivery data={course.course_v3_delivery_modes} embedded /> : null}
+        />
+      ) : (
+        <CourseDelivery data={course.course_v3_delivery_modes} />
+      )}
       <AlsoFromEdstellar />
       <GroupQuote courseName={course.name} />
       <LeadForm data={course.leadForm} thankYou="course" branch="course" />

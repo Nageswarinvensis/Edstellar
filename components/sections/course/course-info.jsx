@@ -22,6 +22,9 @@ const TRAINERS_STATIC = {
 };
 
 function CourseInfo({ proof, capabilityModel, trainersImage }) {
+  // Neither CMS component (CapabilityModel, proof) → no section, not an empty box.
+  if (!capabilityModel?.card?.length && !proof) return null;
+
   const topic_tags = proof?.topic_tags ?? [];
   const trainers = proof?.trainers && {
     ...proof.trainers,

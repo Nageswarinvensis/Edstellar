@@ -1,0 +1,55 @@
+/* CourseDelivery: the two colour codes the design uses to show what changes
+   with the delivery format (lime) and with team scale (blue). Blue has no
+   theme token; it is local to this section. */
+
+.root {
+  --dl-fmt: color-mix(in srgb, var(--color-lime) 70%, var(--color-olive));
+  --dl-fmt-bg: color-mix(in srgb, var(--color-lime) 12%, white);
+  --dl-fmt-line: color-mix(in srgb, var(--color-lime) 40%, white);
+  --dl-fmt-flash: color-mix(in srgb, var(--color-lime) 40%, white);
+  --dl-sc: #4f7bd9;
+  --dl-sc-text: #3a5fae;
+  --dl-sc-bg: #edf2fc;
+  --dl-sc-line: #d3def5;
+  --dl-sc-flash: #d2e0fa;
+}
+
+/* Coloured dot before a format/scale label. */
+.dotFmt::before,
+.dotScale::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--dl-fmt);
+}
+.dotScale::before { background: var(--dl-sc); }
+
+.scaleText { color: var(--dl-sc-text); }
+
+/* Highlighted words in the panel's context line. */
+.tagFmt,
+.tagScale { padding: 1px 7px; border-radius: 6px; }
+.tagFmt { background: var(--dl-fmt-bg); box-shadow: inset 0 -2px 0 var(--dl-fmt); }
+.tagScale { background: var(--dl-sc-bg); box-shadow: inset 0 -2px 0 var(--dl-sc); }
+
+/* Variant cards. */
+.varFmt { background: var(--dl-fmt-bg); border-color: var(--dl-fmt-line); box-shadow: inset 3px 0 0 var(--dl-fmt); }
+.varScale { background: var(--dl-sc-bg); border-color: var(--dl-sc-line); box-shadow: inset 3px 0 0 var(--dl-sc); }
+
+/* Flash on the cards that just changed. */
+.flashFmt { animation: dl-flash-fmt 0.9s ease-out; }
+.flashScale { animation: dl-flash-sc 0.9s ease-out; }
+@keyframes dl-flash-fmt { from { background-color: var(--dl-fmt-flash); } }
+@keyframes dl-flash-sc { from { background-color: var(--dl-sc-flash); } }
+
+/* Stage panel fades in when shown. */
+.panelIn { animation: dl-in 0.25s ease; }
+@keyframes dl-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flashFmt, .flashScale, .panelIn { animation: none; }
+}

@@ -1,3 +1,8 @@
+import caSiteminderFit from "./local/ca-siteminder-fit";
+import caSiteminderScenarios from "./local/ca-siteminder-scenarios";
+import caSiteminderFrameworks from "./local/ca-siteminder-frameworks";
+import caSiteminderModulePractice from "./local/ca-siteminder-module-practice";
+
 /**
  * Courses to prerender and list in the sitemap.
  *
@@ -58,6 +63,14 @@ export const COURSES_BY_DOMAIN = {
  * 404ing — see `toLocalCourse`'s doc comment in `lib/content/courses.js`.
  */
 export const COURSE_FALLBACKS = {
+  // No `name`: the course is in the CMS, so this only adds its local sections
+  // and never makes the course render locally on its own.
+  "cybersecurity/ca-siteminder-course": {
+    course_fit: caSiteminderFit,
+    course_scenarios: caSiteminderScenarios,
+    course_frameworks: caSiteminderFrameworks,
+    course_module_practice: caSiteminderModulePractice,
+  },
   "artificial-intelligence/ml-model-monitoring-training": {
     name: "ML Model Monitoring",
   },

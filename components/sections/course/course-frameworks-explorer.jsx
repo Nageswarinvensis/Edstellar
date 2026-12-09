@@ -1,0 +1,280 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Download, Maximize2, Minus, Plus, Pointer, Share2, X } from "lucide-react";
+
+import Box from "@/components/ui/Box";
+import { cn } from "@/lib/utils";
+
+const two = (n) => String(n).padStart(2, "0");
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const NUM = "inline-grid h-5.5 min-w-7 flex-none place-items-center rounded-full px-1.5 font-mono text-[10.5px] font-semibold";
+const TOOL =
+  "inline-flex h-9 cursor-pointer items-center gap-1.75 rounded-full border border-ink/22 bg-white px-3.5 font-body text-[12.5px] font-semibold text-ink transition-colors duration-200 hover:not-disabled:border-navy disabled:cursor-not-allowed disabled:opacity-50";
+const SIDE =
+  "grid size-11.5 flex-none cursor-pointer place-items-center rounded-full border-0 bg-white text-navy shadow-[0_10px_24px_-10px_rgba(10,22,40,0.55)] transition-[background-color,transform] duration-200 hover:scale-105 hover:bg-lime focus-visible:scale-105 focus-visible:bg-lime focus-visible:outline-none max-[760px]:absolute max-[760px]:bottom-3.5 max-[760px]:z-2 max-[760px]:size-10.5";
+
+/**
+ * The interactive part of `CourseFrameworks`: the framework cards and the
+ * framework viewer (a native `<dialog>`), as in the course design.
+ *
+ * `thumbs` and `figures` are rendered by the server wrapper and passed in as
+ * elements, so the heavy infographic markup ships as HTML rather than JS.
+ * Every figure is in the page — inactive ones carry `hidden` — so crawlers
+ * read them all (memory: tabs render every panel).
+ *
+ * Viewer: prev/next, zoom (50–200%), full screen, share (copies the link),
+ * Download disabled until the framework is approved, Esc/backdrop to close.
+ * `#framework-{id}` deep-links a framework; closing returns to `#toolkit`.
+ */
+export default function CourseFrameworksExplorer({ data, thumbs = [], figures = [] }) {
+  const { items = [] } = data;
+  const [cur, setCur] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [max, setMax] = useState(false);
+  const [shareLabel, setShareLabel] = useState(null);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const bodyRef = useRef(null);
+  const cardRefs = useRef([]);
+  const openerRef = useRef(null);
+
+  const base = () => window.location.pathname + window.location.search;
+
+  function show(i) {
+    const next = (i + items.length) % items.length;
+    setCur(next);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    window.history.replaceState(null, "", `${base()}#framework-${items[next].id}`);
+  }
+
+  function open(i, opener) {
+    openerRef.current = opener ?? null;
+    show(i);
+    const dlg = dialogRef.current;
+    if (dlg && !dlg.open) dlg.showModal();
+    document.documentElement.style.overflow = "hidden";
+    closeRef.current?.focus();
+  }
+
+  const close = () => dialogRef.current?.close();
+
+  function changeZoom(delta) {
+    setZoom((z) => Math.min(2, Math.max(0.5, Math.round((z + delta) * 10) / 10)));
+  }
+
+  function share() {
+    const done = (text) => {
+      setShareLabel(text);
+      setTimeout(() => setShareLabel(null), 1800);
+    };
+    navigator.clipboard?.writeText(window.location.href).then(
+      () => done("Link copied"),
+      () => done("Copy failed"),
+    );
+  }
+
+  // Closing (button, Esc, backdrop): unlock the page, restore the hash and
+  // return focus to the card that opened the viewer.
+  useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    function onClose() {
+      document.documentElement.style.overflow = "";
+      window.history.replaceState(null, "", `${base()}#toolkit`);
+      (openerRef.current ?? cardRefs.current[cur])?.focus();
+    }
+    dlg.addEventListener("close", onClose);
+    return () => dlg.removeEventListener("close", onClose);
+  }, [cur]);
+
+  // Deep link: `#framework-es-iam-002` opens that framework on load.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#framework-(.+)$/);
+    if (!m) return;
+    const i = items.findIndex((it) => it.id === m[1]);
+    if (i >= 0) open(i);
+    // Runs once on mount by design.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function onDialogKey(event) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(cur + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(cur - 1);
+    }
+  }
+
+  if (!items.length) return null;
+  const item = items[cur];
+
+  return (
+    <>
+      <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-3.5 px-0 pt-1.5 @min-[520px]:grid-cols-2 @min-[820px]:grid-cols-3">
+        {items.map((it, i) => {
+          const on = i === cur;
+          return (
+            <li key={it.id}>
+              <a
+                ref={(el) => (cardRefs.current[i] = el)}
+                href={`#framework-${it.id}`}
+                aria-haspopup="dialog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  open(i, e.currentTarget);
+                }}
+                className={cn(
+                  "group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none",
+                  on ? "border-lime ring-3 ring-lime/35" : "border-ink/12",
+                )}
+              >
+                <span className={cn("flex items-center gap-2.5 px-3.5 py-3", on && "bg-navy")}>
+                  <span className={cn(NUM, on ? "bg-lime text-navy" : "bg-paper-warm text-ink")}>{two(i + 1)}</span>
+                  <b className={cn("font-display text-sm leading-[1.25] font-semibold tracking-[-0.01em]", on ? "text-white" : "text-ink")}>
+                    {it.title}
+                  </b>
+                </span>
+                {thumbs[i]}
+                <span className="flex items-center justify-between px-3.5 py-2.5 font-body text-[12.5px] text-ink">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Pointer size={14} strokeWidth={2} aria-hidden="true" />
+                    {data.card_cta}
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.75"
+                  />
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </Box>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="fw-viewer-name"
+        onKeyDown={onDialogKey}
+        onClick={(e) => e.target === dialogRef.current && close()}
+        className={cn(
+          "m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center gap-3.5 overflow-hidden border-0 bg-transparent backdrop:bg-navy/45 backdrop:backdrop-blur-md open:flex",
+          max ? "p-0" : "px-[clamp(10px,5vw,76px)] py-[clamp(10px,2.4vw,28px)] max-[760px]:p-0",
+        )}
+      >
+        <button
+          type="button"
+          aria-label={`Previous ${data.noun?.toLowerCase() ?? "framework"}`}
+          onClick={() => show(cur - 1)}
+          className={cn(SIDE, "max-[760px]:left-[calc(50%-50px)]", max && "absolute left-3 z-2")}
+        >
+          <ArrowRight size={18} strokeWidth={2.2} className="rotate-180" aria-hidden="true" />
+        </button>
+
+        <Box
+          className={cn(
+            "relative flex h-full w-[min(100%,1320px)] flex-col overflow-hidden bg-white shadow-[0_40px_90px_-30px_rgba(10,22,40,0.6)]",
+            max ? "w-full rounded-none" : "rounded-[20px] max-[760px]:rounded-none",
+          )}
+        >
+          <header className="flex flex-none flex-wrap items-start justify-between gap-x-5 gap-y-3 border-b border-ink/12 px-5 pt-4 pb-3.5">
+            <Box className="min-w-0 flex-[1_1_320px]">
+              <p className="m-0 flex items-center gap-2.5">
+                <span className={cn(NUM, "bg-lime text-navy")} aria-live="polite">
+                  {two(cur + 1)}
+                </span>
+                <b id="fw-viewer-name" className="font-display text-[clamp(17px,2vw,22px)] font-semibold tracking-[-0.02em] text-ink">
+                  {item.title}
+                </b>
+              </p>
+              <small className="mt-1.25 block font-body text-[13.5px] text-ink-muted max-[760px]:hidden">{item.description}</small>
+            </Box>
+            <Box className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex h-9 items-center rounded-full border border-ink/22 px-1 max-[760px]:hidden">
+                <ZoomButton label="Zoom out" onClick={() => changeZoom(-0.1)}>
+                  <Minus size={14} strokeWidth={2.4} aria-hidden="true" />
+                </ZoomButton>
+                <output className="min-w-11.5 text-center font-body text-[12.5px] font-semibold text-ink">{Math.round(zoom * 100)}%</output>
+                <ZoomButton label="Zoom in" onClick={() => changeZoom(0.1)}>
+                  <Plus size={14} strokeWidth={2.4} aria-hidden="true" />
+                </ZoomButton>
+              </span>
+              <button
+                type="button"
+                aria-label="Toggle full screen"
+                aria-pressed={max}
+                onClick={() => setMax((m) => !m)}
+                className={cn(TOOL, FOCUS, "w-9 justify-center px-0 aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-lime max-[760px]:hidden")}
+              >
+                <Maximize2 size={15} strokeWidth={2.2} aria-hidden="true" />
+              </button>
+              <button type="button" disabled title="Download available once the framework is approved" className={cn(TOOL, "max-[760px]:w-9 max-[760px]:justify-center max-[760px]:px-0")}>
+                <Download size={15} strokeWidth={2.2} aria-hidden="true" />
+                <span className="max-[760px]:hidden">Download</span>
+              </button>
+              <button type="button" onClick={share} className={cn(TOOL, FOCUS, "max-[760px]:w-9 max-[760px]:justify-center max-[760px]:px-0")} aria-label={shareLabel ?? "Share"}>
+                <Share2 size={15} strokeWidth={2.2} aria-hidden="true" />
+                <span className="max-[760px]:hidden" aria-live="polite">
+                  {shareLabel ?? "Share"}
+                </span>
+              </button>
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label="Close framework viewer"
+                onClick={close}
+                className={cn(TOOL, FOCUS, "w-9 justify-center border-transparent px-0 hover:bg-paper-warm")}
+              >
+                <X size={17} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+            </Box>
+          </header>
+
+          <Box
+            ref={bodyRef}
+            className="flex-1 overflow-auto overscroll-contain bg-paper p-[clamp(10px,2vw,24px)] max-[760px]:pb-18"
+          >
+            {figures.map((fig, i) => (
+              <section
+                key={items[i].id}
+                aria-label={items[i].title}
+                hidden={i !== cur}
+                className="mx-auto max-w-[1440px] [&_.nx-fwi]:bg-white"
+                // Zoom is a live value from the toolbar; no utility can carry it.
+                style={zoom === 1 ? undefined : { zoom }}
+              >
+                {fig}
+              </section>
+            ))}
+          </Box>
+        </Box>
+
+        <button
+          type="button"
+          aria-label={`Next ${data.noun?.toLowerCase() ?? "framework"}`}
+          onClick={() => show(cur + 1)}
+          className={cn(SIDE, "max-[760px]:right-[calc(50%-50px)]", max && "absolute right-3 z-2")}
+        >
+          <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
+        </button>
+      </dialog>
+    </>
+  );
+}
+
+function ZoomButton({ label, onClick, children }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={cn("grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-ink hover:bg-paper-warm", FOCUS)}
+    >
+      {children}
+    </button>
+  );
+}

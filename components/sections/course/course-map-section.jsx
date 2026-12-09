@@ -83,7 +83,7 @@ function ApproachStep({ number, step, Icon }) {
  * their own CMS-driven copy,
  * `components/sections/domain/domain-map-section.jsx`.
  */
-export default function CourseMapSection({ data, className }) {
+export default function CourseMapSection({ data, className, approachSlot = null }) {
   if (!data) return null;
 
   return (
@@ -231,7 +231,10 @@ export default function CourseMapSection({ data, className }) {
             APPROACH — six-stage process rail
             Only render when the CMS sends approach steps
         ========================================================== */}
-        {data.approach?.steps?.length > 0 && (
+        {/* `approachSlot` (e.g. the course's delivery section) takes the
+            panel's place when the template passes one. */}
+        {approachSlot}
+        {!approachSlot && data.approach?.steps?.length > 0 && (
           <Reveal delay={4}>
             <Box className="mt-9 rounded-[18px] bg-ink p-10 max-[600px]:p-6">
               {data.approach.heading && (

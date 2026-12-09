@@ -23,9 +23,27 @@ const TOC_ITEMS = [
     has_modules: true,
   },
   {
+    id: "lab",
+    label: "Scenario Lab",
+    title: "Click here to view the scenario lab",
+    has_modules: false,
+  },
+  {
+    id: "toolkit",
+    label: "Frameworks",
+    title: "Click here to view the framework library",
+    has_modules: false,
+  },
+  {
     id: "skills",
     label: "Learning Outcomes",
     title: "Click here to view the learning outcomes",
+    has_modules: false,
+  },
+  {
+    id: "fit",
+    label: "Learning Fit",
+    title: "Click here to view the learning fit",
     has_modules: false,
   },
   {
@@ -35,9 +53,21 @@ const TOC_ITEMS = [
     has_modules: false,
   },
   {
+    id: "realworld",
+    label: "Real World",
+    title: "Click here to view the real world",
+    has_modules: false,
+  },
+  {
     id: "delivery",
     label: "Delivery format",
     title: "Click here to view the delivery format",
+    has_modules: false,
+  },
+  {
+    id: "instructor",
+    label: "Instructors",
+    title: "Click here to view the instructors",
     has_modules: false,
   },
   {
@@ -63,7 +93,13 @@ const TOC_CTA = {
   note: "A specialist replies within one business day.",
 };
 
-export default function PageToc({ toc, modules, hasTrainers, children }) {
+/**
+ * A row shows only when the template passes its id in `sections` — i.e. the
+ * section actually renders (its CMS or local data is there). A section the
+ * CMS drops therefore loses its TOC link too, never leaving one that points
+ * at nothing. (`trainers` is still switched by `hasTrainers`.)
+ */
+export default function PageToc({ toc, modules, hasTrainers, sections = [], children }) {
   // The TOC item list is static; only the CTA is content-driven. A course's
   // `pageToc.cta` (COURSE_DEFAULTS, overridable by the CMS) replaces the
   // fallback field by field, so a partial `cta` still renders.
@@ -74,7 +110,8 @@ export default function PageToc({ toc, modules, hasTrainers, children }) {
    * no trainers available on the course.
    */
   const items = TOC_ITEMS.filter(
-    (item) => item.id !== "trainers" || hasTrainers,
+    (item) =>
+      (item.id === "trainers" ? hasTrainers : sections.includes(item.id)),
   );
 
   const [activeId, setActiveId] = useState(null);

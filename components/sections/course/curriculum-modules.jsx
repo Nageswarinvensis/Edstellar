@@ -7,6 +7,7 @@ import { Clock, List } from "lucide-react";
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/utils";
+import ModulePractice, { hasModulePractice } from "@/components/sections/course/module-practice";
 import {
   Accordion,
   AccordionItem,
@@ -284,7 +285,8 @@ export default function CurriculumModules({ modules, topic }) {
                   (16+24+12 / sm: 20+24+14), so the panel starts on the
                   title's first letter. Change those together. */}
               <AccordionContent className="border-t border-ink/8 bg-paper-warm/50 pt-5.5 pr-6 pb-5.5 pl-13 sm:pl-14.5">
-                {module.lab?.description ? (
+                {/* With practice details, the lab moves into ModulePractice below. */}
+                {module.lab?.description && !hasModulePractice(module) ? (
                   <Text
                     as="p"
                     className="mb-3.5 max-w-[44rem] text-[13.5px] leading-[1.6] text-ink-muted"
@@ -323,6 +325,8 @@ export default function CurriculumModules({ modules, topic }) {
                     </Box>
                   ))}
                 </Box>
+
+                <ModulePractice module={module} />
               </AccordionContent>
             </AccordionItem>
           );
