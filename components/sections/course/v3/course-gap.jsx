@@ -21,8 +21,9 @@ const ICONS = {
  * a lead, a rail of sourced stat cards and a CTA card with a lime rule.
  *
  * Data is the CMS `course_v3_gap` component (`course.course_v3_gap`), read
- * verbatim: { heading, lead, stats: [{ icon, value, description, source }],
- * cta: { heading, description, label, href } }. A course without that
+ * verbatim: { heading, lead, stats: [{ icon, label, value, description, source }],
+ * cta: { heading, description, label, href } }. `stats[].label` is the
+ * optional pill above the number. A course without that
  * component renders nothing here.
  */
 export default function CourseGap({ data }) {
@@ -68,9 +69,18 @@ export default function CourseGap({ data }) {
                     <Icon size={18} strokeWidth={2} aria-hidden="true" />
                   </Text>
                 )}
+                {/* The problem this stat supports ("Sign-in and sessions"). */}
+                {stat.label && (
+                  <Text
+                    as="span"
+                    className="mt-0.5 justify-self-start rounded-full bg-lime-soft px-2 py-0.75 font-mono text-[9.5px] leading-normal font-semibold tracking-[0.12em] text-olive uppercase"
+                  >
+                    {stat.label}
+                  </Text>
+                )}
                 <Text
                   as="p"
-                  className="mt-1.5 font-display text-[40px] leading-none font-medium tracking-[-0.04em] text-ink"
+                  className="mt-1.5 font-display text-[length:clamp(24px,2.4vw,34px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
                 >
                   {stat.value}
                 </Text>

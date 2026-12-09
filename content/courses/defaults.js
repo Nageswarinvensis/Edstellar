@@ -86,10 +86,12 @@ export const COURSE_DEFAULTS = {
   },
 
   curriculum: {
+    // `{course}` in the description becomes the course name ("CA SiteMinder"),
+    // or is dropped when there is none (Curriculum).
     section_cta: {
       title: "Customize This Program Tailored to Your Team?",
       description:
-        "Tell us your training needs: what your team already works with, the level they’re at, and the topics you want them to focus on. We’ll adjust the modules, duration and hands-on labs, and send you a customized outline for your group.",
+        "Tell us your training needs: what your team already works with, the level they’re at, and the topics you want them to focus on. We’ll adjust the modules, duration and hands-on labs, and send you a customized {course} training agenda for your group.",
       cta: {
         label: "Get a Tailored Outline",
         href: APPLY_ANCHOR,

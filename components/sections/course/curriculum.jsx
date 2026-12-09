@@ -470,7 +470,10 @@ export default function Curriculum({ curriculum, trainersImage, topic }) {
         </Box>
       </Reveal>
 
-      <SecCta {...section_cta} />
+      <SecCta
+        {...section_cta}
+        description={section_cta?.description?.replace(/\{course\}\s?/g, topic ? `${topic} ` : "")}
+      />
     </Section>
   );
 }

@@ -21,8 +21,10 @@ const SECTION_DATA = {
     "Answer three quick questions about team size, scope, and how often you need the program run, then send the request from the last step. Everything you choose travels with it, so you only fill this in once.",
 };
 
+// "CA SiteMinder Training" / "… Corporate Training" → "CA SiteMinder", so
+// the copy can add its own "training" without doubling it.
 function stripTrainingSuffix(name) {
-  return name.replace(/ Training$/, "");
+  return name.replace(/\s+(Corporate\s+)?Training$/i, "");
 }
 
 /**
@@ -39,6 +41,8 @@ export default function GroupQuote({
   courseName,
   thankYou = "course-multistep-form",
 }) {
+  const course = courseName ? stripTrainingSuffix(courseName) : null;
+
   return (
     <Section
       aria-label="Group training quote wizard"
@@ -74,18 +78,19 @@ export default function GroupQuote({
             as="h3"
             className="mb-2.5 max-w-[26ch] font-display text-[clamp(19px,2vw,24px)] font-medium leading-tight tracking-tight text-ink"
           >
-            {courseName
-              ? `${stripTrainingSuffix(courseName)} Training Packages & Pricing`
-              : "Training Packages & Pricing"}
+            {course ? `${course} Training Price & Packages` : "Training Price & Packages"}
           </Text>
           <Text
             as="p"
             className="mb-7 max-w-[78ch] text-[13.5px] leading-[1.7] text-ink-muted"
           >
-            Where L&amp;D holds an annual budget, license packages price the
-            whole year at once instead of raising a purchase order per workshop.
-            Hours and licenses are pooled across teams, programs and locations,
-            so unused capacity is not stranded in one department.
+            {/* The course name goes in when there is one ("set the CA
+                SiteMinder training cost for the whole year"). */}
+            Where L&amp;D holds an annual budget, license packages{" "}
+            {course ? `set the ${course} training cost for` : "price"} the whole
+            year at once instead of raising a purchase order per workshop. Hours
+            and licenses are pooled across teams, programs and locations, so
+            unused capacity is not stranded in one department.
           </Text>
 
           <Box className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -147,7 +152,7 @@ export default function GroupQuote({
               ...SECTION_CTA.cta,
               // "Agentic AI Corporate Training" → "… see Agentic AI training pricing and packages".
               title: courseName
-                ? `Click here to see ${courseName.replace(/\s+(Corporate\s+)?Training$/i, "")} training pricing and packages`
+                ? `Click here to see ${course} training pricing and packages`
                 : "Click here to see training pricing and packages",
             }}
           />

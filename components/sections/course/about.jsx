@@ -3,6 +3,7 @@ import { BarChart3, BookOpen, Check, Globe, Truck, Users } from "lucide-react";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
+import CourseCustomize from "@/components/sections/course/v3/course-customize";
 import Section from "@/components/ui/Section";
 import ReadMore from "@/components/common/read-more";
 import Reveal from "@/components/common/reveal";
@@ -263,6 +264,7 @@ export default function CourseAbout({ about, showCustomizedTraining = true }) {
               ) : null}
 
               <AboutBody body={about.body} expanded_body={about.expanded_body} />
+              <CourseCustomize data={about.customize} />
             </Box>
           </Reveal>
         </Box>

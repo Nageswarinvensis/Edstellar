@@ -52,7 +52,6 @@ export default function CourseDeliveryStepper({ data }) {
   const scaleRefs = useRef([]);
 
   const fmtItem = formats.find((f) => f.key === fmt) ?? formats[0];
-  const scaleItem = scales.find((s) => s.key === scale) ?? scales[0];
 
   function chooseFmt(key) {
     setFmt(key);
@@ -214,33 +213,21 @@ export default function CourseDeliveryStepper({ data }) {
       {/* Panel */}
       <Box className="rounded-[18px] border-[1.5px] border-ink/12 bg-white px-6 py-5.5 max-sm:px-4.5">
         <Box className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-dashed border-ink/12 pb-3">
-          <Text as="p" className="font-display text-sm leading-[1.7] font-semibold text-navy">
-            {/* Every format and scale tag is in the HTML (crawlers read them
-                all); only the selected one shows, re-keyed so it flashes. */}
-            {formats.map((f) =>
-              f.key === fmtItem?.key ? (
-                <span key={`f-${f.key}-${flashKey("fmt")}`} className={cn(styles.tagFmt, flashClass("fmt"))}>
-                  {f.tag}
-                </span>
-              ) : (
-                <span key={`f-${f.key}`} hidden>
-                  {f.tag}
-                </span>
-              ),
-            )}{" "}
-            {data.context}{" "}
-            {scales.map((sc) =>
-              sc.key === scaleItem?.key ? (
-                <span key={`s-${sc.key}-${flashKey("scale")}`} className={cn(styles.tagScale, flashClass("scale"))}>
-                  {sc.tag}
-                </span>
-              ) : (
-                <span key={`s-${sc.key}`} hidden>
-                  {sc.tag}
-                </span>
-              ),
-            )}
-          </Text>
+          {/* One plain heading per format, as in the design ("Onsite CA SiteMinder
+              Corporate Training for Your Team"); all are in the HTML, only the
+              selected format's shows. The team-scale buttons don't change it. */}
+          <Box>
+            {formats.map((f) => (
+              <Text
+                as="h4"
+                key={f.key}
+                hidden={f.key !== fmtItem?.key}
+                className="text-sm leading-[1.7] font-semibold tracking-normal text-navy"
+              >
+                {[f.tag, data.context, scales[0]?.tag].filter(Boolean).join(" ")}
+              </Text>
+            ))}
+          </Box>
           <Text as="p" className={cn(MONO_KEY, "flex gap-3.5 tracking-[0.08em] text-ink-muted")}>
             <span className={styles.dotFmt}>{data.format_legend}</span>
             <span className={styles.dotScale}>{data.scale_legend}</span>

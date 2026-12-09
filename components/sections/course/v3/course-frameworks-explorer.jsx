@@ -38,7 +38,8 @@ const SIDE =
 export default function CourseFrameworksExplorer({ data, coursePath, thumbs = [], figures = [] }) {
   const { items = [] } = data;
   const [cur, setCur] = useState(0);
-  // Full designs by id: markup, or "error". An id absent here is not loaded.
+  // Full designs by slug: markup, "loading" or "error". A slug absent here
+  // has not been requested yet.
   const [designs, setDesigns] = useState({});
   const pending = useRef(new Set());
   const [zoom, setZoom] = useState(1);
@@ -58,12 +59,9 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
     const it = items[i];
     if (!it?.has_html || pending.current.has(it.slug)) return;
     const state = designs[it.slug];
-    if (state !== undefined && state !== "error") return; // already loaded
+    if (state !== undefined && state !== "error") return; // loaded or loading
     pending.current.add(it.slug);
-    if (state === "error") {
-      // Retrying: drop the error so the loading state shows again.
-      setDesigns(({ [it.slug]: _failed, ...rest }) => rest);
-    }
+    setDesigns((d) => ({ ...d, [it.slug]: "loading" }));
     fetchFrameworkHtml(coursePath, it.slug)
       .then((markup) => setDesigns((d) => ({ ...d, [it.slug]: markup || "error" })))
       .catch(() => setDesigns((d) => ({ ...d, [it.slug]: "error" })))
@@ -188,7 +186,9 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
   // A CMS infographic can be downloaded once its design has loaded; a drawn
   // (`diagram`) one is always there; an item with neither has nothing to save.
   const loadedDesign = designs[item.slug];
-  const canDownload = item.has_html ? Boolean(loadedDesign && loadedDesign !== "error") : Boolean(figures[cur]);
+  const canDownload = item.has_html
+    ? Boolean(loadedDesign && loadedDesign !== "error" && loadedDesign !== "loading")
+    : Boolean(figures[cur]);
 
   return (
     <>
@@ -378,12 +378,13 @@ function ZoomButton({ label, onClick, children }) {
 /**
  * A CMS infographic panel. Until its design has loaded, the panel keeps the
  * framework's text (`text`, from the page HTML — what crawlers and screen
- * readers get) visually hidden behind a loading state, or a retry if the
- * load failed. Once loaded, the full design (CMS-authored markup, styles
- * scoped under its own `.fwx`, the same words) replaces it.
+ * readers get) visually hidden, with a loading state once the design has
+ * been requested (never in the server HTML, so crawlers don't read it) or a
+ * retry if the load failed. Once loaded, the full design (CMS-authored
+ * markup, styles scoped under its own `.fwx`, the same words) replaces it.
  */
 function FrameworkDesign({ text, markup, onRetry }) {
-  if (markup && markup !== "error") {
+  if (markup && markup !== "error" && markup !== "loading") {
     return <Box className="w-full min-w-0" dangerouslySetInnerHTML={{ __html: markup }} />;
   }
   return (
@@ -398,13 +399,13 @@ function FrameworkDesign({ text, markup, onRetry }) {
             Try again
           </button>
         </Box>
-      ) : (
+      ) : markup === "loading" ? (
         <Box role="status" className="grid min-h-60 place-items-center">
           <Text as="span" className="font-mono text-[11px] leading-normal tracking-[0.12em] text-ink-muted uppercase">
             Loading framework…
           </Text>
         </Box>
-      )}
+      ) : null}
     </>
   );
 }
