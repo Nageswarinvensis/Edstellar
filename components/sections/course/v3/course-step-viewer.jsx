@@ -154,7 +154,7 @@ export default function CourseStepViewer({
       >
         <header className="flex flex-none items-center justify-between gap-3 bg-navy px-[clamp(14px,3vw,32px)] py-2.5 text-white">
           <span className="flex min-w-0 items-center gap-3.5">
-            <img src="/course/edstellar.svg" alt="Edstellar" width={86} height={30} className="h-7.5 w-auto brightness-0 invert max-sm:h-6.5" />
+            <img src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={86} height={30} className="h-7.5 w-auto brightness-0 invert max-sm:h-6.5" />
             <span className="border-l border-white/22 pl-3.5 font-mono text-[11px] tracking-[0.12em] whitespace-nowrap text-lime uppercase max-sm:hidden">
               {label}
             </span>

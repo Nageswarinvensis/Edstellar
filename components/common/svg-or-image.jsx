@@ -12,13 +12,14 @@ const isInlineMarkup = (value) => /^\s*</.test(value);
  * image URL is shown as an `<img>`. The caller styles the wrapper through
  * `className` — size whichever child renders with its `[&_svg]:…` and the
  * matching `[&_img]:…` selectors, since an `<img>` is not an `<svg>`. Decorative
- * by default (`alt=""`); pass `alt` when the illustration carries meaning.
+ * by default (`alt=""`); pass `alt` when the illustration carries meaning, and
+ * `title` for a hover tooltip on the image (URL images only).
  *
  * Plain `<img>` (not next/image) so any CMS image host loads without the
  * `next.config` `remotePatterns` allowlist, matching how the rest of the CMS
  * imagery renders.
  */
-export default function SvgOrImage({ value, className, alt = "" }) {
+export default function SvgOrImage({ value, className, alt = "", title }) {
   if (!value) return null;
 
   if (isInlineMarkup(value)) {
@@ -27,7 +28,7 @@ export default function SvgOrImage({ value, className, alt = "" }) {
 
   return (
     <Box className={className}>
-      <img src={value.trim()} alt={alt} decoding="async" loading="lazy" />
+      <img src={value.trim()} alt={alt} title={title || undefined} decoding="async" loading="lazy" />
     </Box>
   );
 }

@@ -22,7 +22,7 @@ export default function CourseFrameworkInfographic({ item }) {
     <figure className={`nx-fwi is-gen${d.type === "loop" ? " is-loop" : ""}`} id={item.id} aria-label={`${item.title} infographic`}>
       <div className="nx-fwi-canvas">
         <header className="nx-fwi-top">
-          <img className="nx-fwi-logo" src="/course/frameworks/edstellar-logo.svg" alt="Edstellar" width={318} height={111} />
+          <img className="nx-fwi-logo" src="/course/frameworks/edstellar-logo.svg" alt="Edstellar" title="Edstellar" width={318} height={111} />
           <div className="nx-fwi-badge">
             <span className="nx-fwi-badge-id">
               <b>Edstellar Framework</b> <b>{item.code}</b> <i>|</i> {item.version}

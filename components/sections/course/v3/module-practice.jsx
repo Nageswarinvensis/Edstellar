@@ -17,8 +17,14 @@ const hrs = (h) => `~${Number(h)} h`;
  */
 const toHours = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
 
-/** `frameworks` comes as one string from the CMS; a list is accepted too. */
-const toList = (v) => (Array.isArray(v) ? v : typeof v === "string" && v.trim() ? [v.trim()] : []);
+/**
+ * `frameworks` comes from the CMS as one string, one framework per line
+ * ("OWASP …\nNIST …"); each line becomes its own tag. A list is accepted too.
+ */
+const toList = (v) =>
+  (Array.isArray(v) ? v : typeof v === "string" ? v.split(/\r?\n/) : [])
+    .map((x) => String(x).trim())
+    .filter(Boolean);
 
 /** Learn/practice hours, or null unless both are real numbers. */
 function hoursSplit(module) {
@@ -47,7 +53,7 @@ export function hasModulePractice(module) {
  * when `hasModulePractice(module)` — a module without these fields keeps the
  * panel exactly as before. Fields of the CMS `curriculum` module, read
  * verbatim: lab: { title, details, description }, learn_hours,
- * practice_hours (strings), tools: [string], frameworks (string).
+ * practice_hours (strings), tools: [string], frameworks (string, one per line).
  * `lab.details` is the lab's practice copy; the short `lab.description` (the
  * old one-line lab note) is shown here only when there is no `details`.
  */

@@ -74,7 +74,8 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
                   {s.image && (
                     <img
                       src={s.image}
-                      alt=""
+                      alt={s.image_alt || s.title}
+                      title={s.image_alt || s.title}
                       width={480}
                       height={250}
                       loading="lazy"
@@ -114,7 +115,14 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
               <Text as="span" className={cn(MONO_KEY, "text-ink-muted")}>{s.situation.heading}</Text>
               <Box className="mt-2.5 flex items-start gap-3.5">
                 {data.speaker_image && (
-                  <img src={data.speaker_image} alt="" width={56} height={56} className="size-14 flex-none" />
+                  <img
+                    src={data.speaker_image}
+                    alt={data.speaker_image_alt || s.situation.speaker || ""}
+                    title={data.speaker_image_alt || s.situation.speaker || undefined}
+                    width={56}
+                    height={56}
+                    className="size-14 flex-none"
+                  />
                 )}
                 <blockquote className="m-0">
                   <Text as="p" className="mb-1.5 font-serif text-[20px] leading-[1.4] text-ink italic max-sm:text-lg max-sm:leading-[1.4]">

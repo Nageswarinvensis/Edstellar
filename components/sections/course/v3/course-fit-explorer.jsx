@@ -70,7 +70,8 @@ export default function CourseFitExplorer({ data }) {
                     {c.image && (
                       <img
                         src={c.image}
-                        alt={c.image_alt ?? ""}
+                        alt={c.image_alt || c.title}
+                        title={c.image_alt || c.title}
                         width={480}
                         height={270}
                         loading="lazy"
@@ -116,7 +117,16 @@ export default function CourseFitExplorer({ data }) {
           </Text>
           {c.image && (
             <Box className="mt-4 mb-3 grid place-items-center rounded-2xl bg-lime-soft/35 pt-2.5 pb-1">
-              <img src={c.image} alt="" width={480} height={270} loading="lazy" decoding="async" className="block h-auto w-[min(44%,200px)]" />
+              <img
+                src={c.image}
+                alt={c.image_alt || c.title}
+                title={c.image_alt || c.title}
+                width={480}
+                height={270}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-[min(44%,200px)]"
+              />
             </Box>
           )}
           {c.responsibility && (
