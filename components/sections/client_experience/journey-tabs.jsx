@@ -35,7 +35,7 @@ function Inline({ text }) {
 /** One "You share / Your CSM / You receive" box. */
 function Column({ icon: Icon, label, items, dark }) {
   return (
-    <Box className={cn("rounded-[14px] px-6 py-5", dark ? "bg-navy text-paper" : "border border-ink/12 bg-white")}>
+    <Box className={cn("rounded-[14px] lg:p-6 p-5", dark ? "bg-navy text-paper" : "border border-ink/12 bg-white")}>
       <Text as="p" className={cn("mb-3 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] uppercase", dark ? "text-paper/70" : "text-ink-muted")}>
         <Icon size={15} aria-hidden="true" className={dark ? "text-lime" : "text-ink"} />
         {label}
