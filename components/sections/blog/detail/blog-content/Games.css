@@ -2550,3 +2550,69 @@
   font-weight: 600;
   margin-bottom: 0px !important;
 }
+
+/* ── NARROW CARD (container query) ──
+   The 768px media query above switches the card to its stacked layout by
+   viewport width, but the article column is narrowest on tablets in landscape:
+   at 1024px the blog's three-column layout (contents + article + sidebar)
+   leaves the article ~410px, and the hero kept its text beside a 260px photo,
+   squeezing the description to a few words per line. These rules key off the
+   card's own width instead, so a narrow card stacks at any viewport. */
+.activity-card {
+  container: activity / inline-size;
+}
+
+@container activity (max-width: 600px) {
+  .ac-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-visual {
+    width: 100%;
+  }
+
+  .ac-title {
+    font-size: 22px;
+  }
+
+  .ac-topbar {
+    justify-content: flex-start;
+  }
+
+  .overview-grid,
+  .outcomes-list,
+  .variations-list,
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container activity (max-width: 480px) {
+  .ac-visual {
+    height: 140px;
+  }
+}
+
+/* ── FULL-WIDTH CARD ──
+   Earlier rules cap the card at 650px and the tab row at 650/680/400px for
+   every viewport up to 1280px. That fits the three-column layout, but from
+   ~800–1023px the blog is a single wide column and the capped card left
+   empty space on both sides. The article column already limits the width,
+   so the card and its tab row simply fill it (the card's own 920px cap
+   still applies on wide screens). */
+@media screen and (max-width: 1280px) {
+  .activity-card {
+    max-width: 100%;
+  }
+}
+.tabs-wrap {
+  max-width: 100%;
+}

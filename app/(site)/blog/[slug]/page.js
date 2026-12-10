@@ -57,6 +57,15 @@ function readBlogContentCss(filename) {
 }
 
 /**
+ * The CMS sends these meta flags as booleans for most posts, but as the
+ * string "false" for some edited ones — and a non-empty string is truthy, so
+ * `"false"` would switch the flag on. Only a real yes counts.
+ */
+function isOn(flag) {
+  return flag === true || (typeof flag === "string" && ["true", "yes", "1"].includes(flag.trim().toLowerCase()));
+}
+
+/**
  * Faq.css / whats-new.css are only relevant to the subset of posts whose CMS
  * meta flags `shows_faqs` / `shows_whats_new` — a global `import` would ship
  * them (Faq.css's `body { ... }` design-token block included) to every blog
@@ -144,6 +153,11 @@ export default async function BlogPostPage({ params }) {
   }
 
   const { blog, author, category } = post;
+  // FAQ styles load when the flag is on OR the body actually contains an FAQ
+  // block: some posts carry the accordion with the flag off (or saved as the
+  // string "false"), and without Faq.css it renders as plain, all-open text.
+  const showsFaqs = isOn(blog.meta?.shows_faqs) || post.styleBlocks.includes("faq");
+  const showsWhatsNew = isOn(blog.meta?.shows_whats_new);
   const railCategories = await getBlogRailCategories();
 
   // The author's tags (CMS `author_tags`, comma-separated). The post API's
@@ -267,7 +281,7 @@ export default async function BlogPostPage({ params }) {
         authorVerifiedExpert={author?.verified_expert}
         publishedAt={blog.published_at}
         readMinutes={post.readMinutes}
-        showsWhatsNew={blog.meta?.shows_whats_new}
+        showsWhatsNew={showsWhatsNew}
         layoutVariant={blog.meta?.layout_variant}
         shareUrl={`${SITE.url}/blog/${blog.slug}`}
       />
@@ -285,11 +299,11 @@ export default async function BlogPostPage({ params }) {
 
           {/* MIDDLE - Existing Blog Content */}
           <Box className={`min-w-0 post-${blog.slug}`}>
-            {blog.meta?.shows_faqs && (
+            {showsFaqs && (
               <style dangerouslySetInnerHTML={{ __html: FAQ_CSS }} />
             )}
 
-            {blog.meta?.shows_whats_new && (
+            {showsWhatsNew && (
               <style dangerouslySetInnerHTML={{ __html: WHATS_NEW_CSS }} />
             )}
 
@@ -360,7 +374,7 @@ export default async function BlogPostPage({ params }) {
         <BlogDetailAccordionInteractivity />
       )}
 
-      {blog.meta?.shows_whats_new && (
+      {showsWhatsNew && (
         <BlogDetailWhatsNewInteractivity />
       )}
 

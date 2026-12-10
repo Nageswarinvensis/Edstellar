@@ -663,16 +663,21 @@
 
 /* --------------------------------------------------------------------------
    I · Stats / numbers card — .ph-card / .ph-grid / .ph-stat / .ph-num
+       (.nz-* on New Zealand + Iceland and .nl-* on Malaysia are the same card)
    -------------------------------------------------------------------------- */
 
-.ph-card {
+.ph-card,
+.nz-card,
+.nl-card {
   background: var(--navy);
   border-radius: 22px;
   padding: 28px 26px;
   margin: 28px 0;
 }
 
-.ph-p {
+.ph-p,
+.nz-p,
+.nl-p {
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 500;
@@ -685,13 +690,17 @@
   gap: 8px;
 }
 
-.ph-grid {
+.ph-grid,
+.nz-grid,
+.nl-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
-.ph-stat {
+.ph-stat,
+.nz-stat,
+.nl-stat {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -704,17 +713,25 @@
     transform 0.25s,
     box-shadow 0.25s;
 }
-.ph-stat:hover {
+.ph-stat:hover,
+.nz-stat:hover,
+.nl-stat:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 36px -20px rgba(10, 22, 40, 0.15);
 }
 
 .ph-stat p:nth-of-type(2),
-.ph-stat p:nth-of-type(3) {
+.ph-stat p:nth-of-type(3),
+.nz-stat p:nth-of-type(2),
+.nz-stat p:nth-of-type(3),
+.nl-stat p:nth-of-type(2),
+.nl-stat p:nth-of-type(3) {
   margin-bottom: 0 !important;
 }
 
-.ph-num {
+.ph-num,
+.nz-num,
+.nl-num {
   font-family: var(--display);
   font-size: 34px;
   font-weight: 700;
@@ -724,20 +741,100 @@
 }
 
 @media (max-width: 768px) {
-  .ph-grid {
+  .ph-grid,
+  .nz-grid,
+  .nl-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 640px) {
-  .ph-card {
+  .ph-card,
+  .nz-card,
+  .nl-card {
     padding: 22px 20px;
   }
-  .ph-grid {
+  .ph-grid,
+  .nz-grid,
+  .nl-grid {
     grid-template-columns: 1fr;
   }
-  .ph-num {
+  .ph-num,
+  .nz-num,
+  .nl-num {
     font-size: 28px;
   }
+}
+
+/* The .nz-/.nl- cards run smaller than Mexico's .ph- card: compact stat
+   boxes, olive numbers (the site's emphasis colour on light), a lime top
+   edge, and body-size copy. */
+.nz-card,
+.nl-card {
+  padding: 22px 20px;
+  margin: 20px 0 24px;
+}
+.nz-grid,
+.nl-grid {
+  gap: 12px;
+}
+.nz-stat,
+.nl-stat {
+  padding: 16px 14px;
+  border-top: 3px solid var(--lime);
+  border-radius: 14px;
+}
+.nz-num,
+.nl-num {
+  font-size: 24px;
+  color: var(--lime-ink);
+  margin: 0 0 6px;
+}
+.nz-stat p,
+.nl-stat p {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.nz-stat p.nz-num,
+.nl-stat p.nl-num {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.nz-stat p.nz-source,
+.nl-stat p.nl-source {
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* Pieces only the .nz-/.nl- copies carry: a per-stat source line, and on
+   Iceland a heading, an intro line and an icon tile above each number. */
+.nz-source,
+.nl-source {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 10px !important;
+}
+.nz-card > h2,
+.nl-card > h2 {
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+.nz-card > p:not(.nz-p),
+.nl-card > p:not(.nl-p) {
+  color: var(--paper-on-dark);
+  font-size: 13.5px;
+  margin: 0 0 14px;
+}
+.nz-stat .icon-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 8px;
 }
 
 /* --------------------------------------------------------------------------

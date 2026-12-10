@@ -83,7 +83,7 @@ function ApproachStep({ number, step, Icon }) {
  * their own CMS-driven copy,
  * `components/sections/domain/domain-map-section.jsx`.
  */
-export default function CourseMapSection({ data, className, approachSlot = null }) {
+export default function CourseMapSection({ data, className, approachSlot = null, productsSlot = null }) {
   if (!data) return null;
 
   return (
@@ -233,6 +233,9 @@ export default function CourseMapSection({ data, className, approachSlot = null 
         ========================================================== */}
         {/* `approachSlot` (e.g. the course's delivery section) takes the
             panel's place when the template passes one. */}
+        {/* `productsSlot` (the Edstellar products block) sits just above the
+            delivery / approach panel. */}
+        {productsSlot}
         {approachSlot}
         {!approachSlot && data.approach?.steps?.length > 0 && (
           <Reveal delay={4}>

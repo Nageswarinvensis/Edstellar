@@ -12,6 +12,9 @@ import RichHeading from "@/components/common/rich-heading";
  * slug), read verbatim: { heading, lead, items: [{ kicker, title,
  * description, source }] }; `heading` marks its italic phrase with `<span>`.
  * A course without that component renders nothing here.
+ *
+ * Each card spans four rows of the grid (`grid-rows-subgrid`), so kicker,
+ * title, description and source line up across a row of cards.
  */
 export default function CourseRealWorld({ data }) {
   if (!data?.heading || !data.items?.length) return null;
@@ -31,28 +34,28 @@ export default function CourseRealWorld({ data }) {
           <Box
             as="article"
             key={item.title}
-            className="grid content-start gap-2 rounded-2xl border border-ink/12 bg-white p-5"
+            className="row-span-4 grid grid-rows-subgrid gap-2 rounded-2xl border border-ink/12 bg-white p-5"
           >
             {item.kicker && (
               <Text
                 as="span"
-                className="font-mono text-[10.5px] leading-normal font-semibold tracking-[0.12em] text-olive uppercase"
+                className="row-start-1 font-mono text-[10.5px] leading-normal font-semibold tracking-[0.12em] text-olive uppercase"
               >
                 {item.kicker}
               </Text>
             )}
-            <Text as="h3" className="text-[19px] leading-[1.25] font-semibold tracking-[-0.02em]">
+            <Text as="h3" className="row-start-2 text-[19px] leading-[1.25] font-semibold tracking-[-0.02em]">
               {item.title}
             </Text>
             {item.description && (
-              <Text as="p" className="text-[15px] leading-[1.65] text-ink-muted">
+              <Text as="p" className="row-start-3 text-[15px] leading-[1.65] text-ink-muted">
                 {item.description}
               </Text>
             )}
             {item.source && (
               <Text
                 as="span"
-                className="mt-1.5 font-mono text-[10px] leading-normal tracking-[0.08em] text-ink-muted uppercase"
+                className="row-start-4 mt-1.5 font-mono text-[10px] leading-normal tracking-[0.08em] text-ink-muted uppercase"
               >
                 Source: {item.source}
               </Text>
