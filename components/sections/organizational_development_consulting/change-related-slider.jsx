@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -23,20 +23,6 @@ import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 
-/**
- * "Other organizational development services" — a horizontal slider of related
- * services with prev/next controls, matching the design's `.relx` carousel
- * (rather than the static grid the shared `RelatedServices` renders). Each card
- * is a link with an icon, title, description and an "Explore" affordance; the
- * track scroll-snaps and the arrows nudge it by roughly one card.
- *
- * Change-management-specific, so it lives in this page's own section folder
- * (TASTE.md §6.1).
- *
- * Design: `change-management-consulting (18).html` → `#related`, `.relx`,
- * `.relx-nav`, `.relx-btn`, `.relx-track`, `.rel`, `.rel-ic`, `.go`.
- */
-
 const ICONS = {
   network: Network,
   heart: Heart,
@@ -49,23 +35,73 @@ const ICONS = {
   change: RefreshCw,
 };
 
+function resolveDataObject(data) {
+  if (!data || typeof data !== "object") return {};
+  if (Array.isArray(data)) return { items: data };
+  if (data.related && typeof data.related === "object") {
+    return { ...data.related, ...data };
+  }
+  return data;
+}
+
+function resolveItems(source) {
+  const candidates = [
+    source?.items,
+    source?.services,
+    source?.related_services,
+    source?.relatedServices,
+    source?.cards,
+  ];
+
+  for (const list of candidates) {
+    if (Array.isArray(list) && list.length > 0) {
+      return list;
+    }
+  }
+  return [];
+}
+
+function resolveHubLink(source) {
+  const raw = source?.hub_link ?? source?.hubLink ?? source?.cta_link ?? source?.ctaLink;
+  if (!raw) return null;
+  const linkObj = Array.isArray(raw) ? raw[0] : raw;
+  if (!linkObj || typeof linkObj !== "object") return null;
+
+  const href = linkObj.href || linkObj.url || linkObj.slug || "";
+  const label = linkObj.label || linkObj.text || linkObj.title || "";
+  if (!href || !label) return null;
+
+  return { href, label };
+}
+
+function resolveIcon(iconKey) {
+  if (!iconKey || typeof iconKey !== "string") return Sparkles;
+  const normalized = iconKey.toLowerCase().trim();
+  return ICONS[normalized] || Sparkles;
+}
+
 export default function ChangeRelatedSlider({ id, data }) {
   const trackRef = useRef(null);
+  const generatedId = useId().replace(/:/g, "");
 
-  if (!data?.items?.length) return null;
+  const resolved = resolveDataObject(data);
+  const items = resolveItems(resolved);
 
-  const sectionId = id || data.sectionId || "related";
+  if (!items.length) return null;
 
-  // The site-pages CMS sends the intro as `Description` and the footer link as
-  // a one-entry `hub_link` list; local content sends `subheading` and a
-  // `hub_link` object.
-  const subheading = data.subheading || data.Description;
-  const hubLink = Array.isArray(data.hub_link) ? data.hub_link[0] : data.hub_link;
+  const sectionId =
+    id || resolved?.sectionId || resolved?.section_id || `related-${generatedId}`;
+  const subheading =
+    resolved?.subheading ||
+    resolved?.Description ||
+    resolved?.description ||
+    resolved?.subtitle ||
+    "";
+  const hubLink = resolveHubLink(resolved);
 
   function scrollByCards(direction) {
     const track = trackRef.current;
     if (!track) return;
-    // One card plus its gap — close enough to page the row by a card.
     const first = track.querySelector("[data-rel-card]");
     const step = first ? first.offsetWidth + 20 : track.clientWidth * 0.8;
     track.scrollBy({ left: direction * step, behavior: "smooth" });
@@ -76,10 +112,12 @@ export default function ChangeRelatedSlider({ id, data }) {
       id={sectionId}
       className="border-t border-ink/12 bg-paper-warm"
     >
-      <Box className="mb-11 max-w-[62ch]">
-        <Reveal>
-          <RichHeading heading={data.heading} emphasisClassName="font-normal" />
-        </Reveal>
+      <Box className="mb-4 max-w-[62ch]">
+        {resolved?.heading ? (
+          <Reveal>
+            <RichHeading heading={resolved.heading} emphasisClassName="font-normal" />
+          </Reveal>
+        ) : null}
         {subheading ? (
           <Reveal delay={1}>
             <Text
@@ -107,21 +145,28 @@ export default function ChangeRelatedSlider({ id, data }) {
           {/* Track */}
           <Box
             ref={trackRef}
-            className="flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto scroll-smooth px-0.5 pt-0.5 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto scroll-smooth px-0.5 pt-0.5 pb-1 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
           >
-            {data.items.map((item) => {
-              const Icon = ICONS[item.icon] || Sparkles;
+            {items.map((item, idx) => {
+              if (!item || typeof item !== "object") return null;
+
+              const Icon = resolveIcon(item.icon);
+              const title = item.title || item.name || item.heading || "";
+              const description = item.description || item.summary || item.text || "";
+              const footerLabel = item.link || item.linkLabel || item.cta || "";
+              const href = item.href || item.url || item.slug || "#";
+              const linkTitle = title
+                ? `Click Here to View ${title} Services`
+                : "Click Here to View Services";
 
               return (
-                <Link
-                  key={item.title}
+                <Box
+                  key={item.id || item.slug || `${title || "service"}-${idx}`}
                   data-rel-card
-                  href={item.href || "#"}
-                 
                   className="
-                    group/rel flex shrink-0 basis-[clamp(250px,78vw,300px)] snap-start flex-col rounded-[14px] border border-ink/12 bg-white p-6.5
+                    flex shrink-0 basis-[clamp(250px,78vw,300px)] snap-start flex-col rounded-[14px] border border-ink/12 bg-white p-5 md:p-6.5
                     transition-[transform,box-shadow] duration-200 hover:-translate-y-0.75 hover:shadow-lift
-                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy motion-reduce:hover:translate-y-0
+                    motion-reduce:hover:translate-y-0
                   "
                 >
                   <Box
@@ -131,31 +176,46 @@ export default function ChangeRelatedSlider({ id, data }) {
                     <Icon size={24} strokeWidth={1.7} />
                   </Box>
 
-                  <Text
-                    as="h3"
-                    className="mb-2 font-display text-[18px] leading-[1.3] font-medium text-ink"
-                  >
-                    {item.title}
-                  </Text>
-                  <Text as="p" className="mb-4.5 text-[15px] leading-[1.55] text-ink-muted">
-                    {item.description}
-                  </Text>
-
-                  {item.link ? (
+                  {title ? (
                     <Text
-                      as="span"
-                      className="mt-auto inline-flex items-center gap-1.75 font-body text-[14px] font-semibold text-navy"
+                      as="h3"
+                      className="mb-2 font-display text-[18px] leading-[1.3] font-medium text-ink"
                     >
-                      {item.link}
+                      <Link
+                        href={href}
+                        title={linkTitle}
+                        className="rounded-xs transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      >
+                        {title}
+                      </Link>
+                    </Text>
+                  ) : null}
+
+                  {description ? (
+                    <Text as="p" className="mb-4.5 text-[15px] leading-[1.55] text-ink-muted">
+                      {description}
+                    </Text>
+                  ) : null}
+
+                  {footerLabel ? (
+                    <Link
+                      href={href}
+                      title={linkTitle}
+                      className="
+                        group/rel mt-auto inline-flex w-fit items-center gap-1.75 rounded-xs font-body text-[14px] font-semibold text-navy
+                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy
+                      "
+                    >
+                      <span>{footerLabel}</span>
                       <ArrowRight
                         size={16}
                         strokeWidth={2}
                         aria-hidden="true"
                         className="transition-transform duration-200 group-hover/rel:translate-x-1"
                       />
-                    </Text>
+                    </Link>
                   ) : null}
-                </Link>
+                </Box>
               );
             })}
           </Box>
@@ -163,7 +223,7 @@ export default function ChangeRelatedSlider({ id, data }) {
       </Reveal>
 
       {hubLink?.href ? (
-        <Text as="p" className="mt-7 text-center">
+        <Text as="p" className="mt-5 md:mt-7 text-center">
           <Link
             href={hubLink.href}
             className="border-b-2 border-lime pb-0.5 font-display text-[14px] leading-normal font-bold text-ink focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
