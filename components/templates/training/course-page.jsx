@@ -1,3 +1,4 @@
+import Box from "@/components/ui/Box";
 import Hero from "@/components/common/hero";
 import LastRevised from "@/components/sections/course/last-revised";
 import CourseAskAi from "@/components/sections/course/course-ask-ai";
@@ -28,6 +29,8 @@ import CourseScenarios from "@/components/sections/course/v3/course-scenarios";
 import CourseFrameworks from "@/components/sections/course/v3/course-frameworks";
 import WhyEdstellar from "@/components/sections/course/why-edstellar";
 import AlsoFromEdstellar from "@/components/sections/course/also-from-edstellar";
+import V2Products from "@/components/sections/course/v2/products";
+import { COURSE_V2_DEFAULTS } from "@/content/courses/v2";
 
 import GroupQuote from "@/components/forms/group-quote";
 import LeadForm from "@/components/forms/lead-form";
@@ -80,6 +83,12 @@ export default function CoursePage({ course }) {
   // only — those whose `course_v3_gap` section renders (same test as
   // CourseGap's own guard). Other courses get no date line.
   const revisedDate = course.course_v3_gap?.heading ? course.updated_at : null;
+
+  // "Edstellar Products That Extend Your Training" — the same shared block
+  // the v2 design shows (`course_products` in content/courses/v2/defaults.json,
+  // identical for every course). It sits in the "Why Choose Edstellar" section,
+  // just above "How Edstellar Delivers the Training".
+  const products = <V2Products data={COURSE_V2_DEFAULTS.course_products} />;
 
   // Every brochure button on the page (the domain's PDF) opens the
   // gated-download drawer.
@@ -168,9 +177,13 @@ export default function CoursePage({ course }) {
         <CourseMapSection
           data={course.mapsectionData}
           approachSlot={hasNewDelivery ? <CourseDelivery data={course.course_v3_delivery_modes} embedded /> : null}
+          productsSlot={products}
         />
       ) : (
-        <CourseDelivery data={course.course_v3_delivery_modes} />
+        <>
+          <Box className="w-full bg-[#F3F1E8] px-5 pt-10 lg:px-10 lg:pt-20">{products}</Box>
+          <CourseDelivery data={course.course_v3_delivery_modes} />
+        </>
       )}
       <AlsoFromEdstellar />
       <GroupQuote courseName={course.name} />
