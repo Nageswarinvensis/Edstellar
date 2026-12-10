@@ -17,7 +17,7 @@ export const ABOUT_US = {
     path: "/about-us",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "About Us", href: null },
   ],
 

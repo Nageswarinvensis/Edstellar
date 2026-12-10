@@ -54,7 +54,7 @@ export default function CourseSchema({ course, slug, courseSlug, faqItems: faqOv
           "@type": "BreadcrumbList",
           "@id": `${url}#breadcrumb`,
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: BASE },
+            { "@type": "ListItem", position: 1, name: "Edstellar", item: BASE },
             { "@type": "ListItem", position: 2, name: "Corporate Training", item: `${BASE}/corporate-training` },
             { "@type": "ListItem", position: 3, name: course.domain_name, item: `${BASE}/corporate-training/${slug}` },
             { "@type": "ListItem", position: 4, name: pageTitle, item: url },

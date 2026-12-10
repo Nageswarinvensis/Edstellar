@@ -11,7 +11,7 @@
 export const TRAINER_PAGE = {
   breadcrumbs: [
     // No "Trainers" crumb: there is no trainers listing page, only profiles.
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
   ],
 
   // Only sections the trainer actually has content for are shown in the bar.

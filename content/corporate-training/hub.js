@@ -26,7 +26,7 @@ export const CORPORATE_TRAINING_HUB = {
     path: "/corporate-training",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Corporate Training", href: null },
   ],
 

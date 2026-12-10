@@ -35,6 +35,12 @@ const SIDE =
  * title slug from `lib/framework-slugs.js`) deep-links a framework; closing
  * returns to `#toolkit`. Items are keyed by that slug — no CMS id is used.
  */
+/** The framework logo as the CMS links it, and the site's own copy of the same file. */
+const MEDIA_LOGO = /^https?:\/\/media\.edstellar\.com\/edstellar\.svg(\?.*)?$/i;
+const LOCAL_LOGO = "/course/edstellar.svg";
+/** A transparent 1x1 GIF, for images the export cannot fetch. */
+const BLANK_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 export default function CourseFrameworksExplorer({ data, coursePath, thumbs = [], figures = [] }) {
   const { items = [] } = data;
   const [cur, setCur] = useState(0);
@@ -111,6 +117,12 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
     frame.className = "pointer-events-none fixed top-0 left-[-10000px] w-[1200px] bg-white";
     frame.setAttribute("aria-hidden", "true");
     frame.appendChild(content.cloneNode(true));
+    // html-to-image re-downloads every image to embed it, and
+    // media.edstellar.com sends no CORS header, so its logo would fail the
+    // whole export. The copy uses the site's own identical file instead.
+    for (const img of frame.querySelectorAll("img")) {
+      if (MEDIA_LOGO.test(img.getAttribute("src") ?? "")) img.setAttribute("src", LOCAL_LOGO);
+    }
     content.parentElement.parentElement.appendChild(frame); // inside the viewer, so scoped styles apply
     try {
       const [{ toPng }] = await Promise.all([import("html-to-image"), document.fonts?.ready]);
@@ -119,6 +131,9 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
         width: EXPORT_WIDTH,
         height: frame.offsetHeight,
         backgroundColor: "#ffffff",
+        // Any other image that cannot be fetched is left blank rather than
+        // failing the download.
+        imagePlaceholder: BLANK_PIXEL,
         // The copy is drawn from the frame's own styles; without this its
         // off-screen position would place the drawing outside the image.
         style: { position: "static", left: "0", top: "0", transform: "none" },

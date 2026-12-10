@@ -18,7 +18,7 @@ export const CLIENT_EXPERIENCE = {
     path: "/exceptional-customer-experience",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Client experience", href: null },
   ],
 

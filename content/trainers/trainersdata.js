@@ -41,7 +41,7 @@ export const TRAINERS_DATA = {
   BreadcrumbData: [
     {
       href: "/",
-      label: "Home",
+      label: "Edstellar",
     },
   ],
 

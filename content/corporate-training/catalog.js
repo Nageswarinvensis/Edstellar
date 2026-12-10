@@ -26,7 +26,7 @@ export const CATALOG_PAGE = {
   brochure_key: "catalog",
 
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Corporate Training", href: "/corporate-training" },
     { label: "Corporate Training Catalog", href: null },
   ],

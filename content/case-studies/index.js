@@ -32,7 +32,7 @@ export const CASE_STUDIES_PAGE = {
     path: "/case-studies",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Case Studies", href: null },
   ],
   hero: {

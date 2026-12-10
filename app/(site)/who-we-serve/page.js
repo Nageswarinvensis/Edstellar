@@ -28,7 +28,7 @@ export const metadata = buildMetadata({
 });
 
 const BREADCRUMBS = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Edstellar" },
   { label: "Who We Serve" },
 ];
 

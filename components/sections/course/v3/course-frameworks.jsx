@@ -19,7 +19,8 @@ import { frameworkSlugs } from "@/lib/framework-slugs";
  * Data is the CMS `course_v3_frameworks` component, read verbatim: heading
  * (italic phrase in `<span>`), lead, noun, card_cta, items[] with title,
  * description, thumb (inline SVG) and `html`, the framework's whole
- * infographic as self-contained markup (its own scoped `<style>`). The title
+ * infographic as markup with its own diagram `<style>`; the base styles every
+ * template shares live in `public/css/frameworks-base.css`, linked below. The title
  * is each item's key (`lib/framework-slugs.js`); `id` and `code` are not
  * used. That markup is ~25 KB a framework, almost all drawings
  * and CSS, so the page carries only its *text* — `frameworkText()` below,
@@ -48,6 +49,11 @@ export default function CourseFrameworks({ data, coursePath }) {
           {data.lead}
         </Text>
       )}
+      {/* The framework templates' shared base styles (public/css/frameworks-base.css):
+          the CMS `html` carries only each diagram's own CSS. React hoists this
+          link into <head> and loads it once, only on pages where this section
+          renders. Bump ?v= when the file changes. */}
+      <link rel="stylesheet" href="/css/frameworks-base.css?v=1" precedence="default" />
       <Box className={styles.fw}>
         <CourseFrameworksExplorer
           coursePath={coursePath}

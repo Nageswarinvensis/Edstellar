@@ -31,7 +31,7 @@ const DELIVERY_META = [
  * { label: "..." }]`.
  */
 export const BREADCRUMB_PREFIX = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Edstellar" },
   { href: "/corporate-training", label: "Corporate Training" },
 ];
 

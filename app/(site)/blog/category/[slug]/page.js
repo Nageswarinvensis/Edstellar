@@ -37,7 +37,7 @@ export default async function CategoryPage({ params }) {
   if (!category) notFound();
 
   const breadcrumbs = [
-    { href: "/", label: "Home" },
+    { href: "/", label: "Edstellar" },
     { href: "/blog", label: "Blog" },
     { label: category.name },
   ];

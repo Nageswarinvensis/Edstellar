@@ -170,7 +170,7 @@ export default async function BlogPostPage({ params }) {
     .slice(0, 6);
 
   const breadcrumb = [
-    { label: "Home", href: "/", title: "Click here to go to the Edstellar homepage" },
+    { label: "Edstellar", href: "/", title: "Click here to go to the Edstellar homepage" },
     { label: "Blog", href: "/blog", title: "Click here to view the Edstellar blog" },
     ...(category
       ? [

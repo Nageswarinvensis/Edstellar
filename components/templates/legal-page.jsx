@@ -25,7 +25,7 @@ export default function LegalPage({ page, path }) {
   const { seo, legal_hero: hero, legal_body: body, legal_contact_cta: contact } = page;
   const title = legalTitle(seo);
   const breadcrumbs = [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: title, href: null },
   ];
 

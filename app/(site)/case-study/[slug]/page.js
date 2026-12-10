@@ -29,7 +29,7 @@ export default async function CaseStudyDetailPage({ params }) {
   if (!study) notFound();
 
   const breadcrumbs = [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Case Studies", href: "/case-studies" },
     { label: study.title, href: null },
   ];

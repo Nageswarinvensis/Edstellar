@@ -56,7 +56,7 @@ export default function BlogMainHero({ articleCount, categoryCount }) {
           className="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-paper/50"
         >
           <Link href="/" className="text-paper/65 transition-colors hover:text-lime">
-            Home
+            Edstellar
           </Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page" className="font-medium text-lime">

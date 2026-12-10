@@ -15,7 +15,7 @@ export const SUCCESS_STORIES_PAGE = {
     path: "/success-stories",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Success Stories", href: null },
   ],
 

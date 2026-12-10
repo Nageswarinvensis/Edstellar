@@ -13,7 +13,7 @@ export const CLIENTS = {
   },
   "breadcrumbs": [
     {
-      "label": "Home",
+      "label": "Edstellar",
       "href": "/"
     },
     {

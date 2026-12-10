@@ -17,7 +17,7 @@ export const RFP_PAGE = {
     path: "/request-for-proposal",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Request for proposal", href: null },
   ],
 

@@ -22,7 +22,7 @@ export const LEADERSHIP_RETREATS = {
     path: "/leadership-retreats",
   },
   breadcrumbs: [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "Leadership retreats", href: null },
   ],
 

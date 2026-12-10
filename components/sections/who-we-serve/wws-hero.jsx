@@ -7,7 +7,7 @@ import RichHeading from "@/components/common/rich-heading";
 import Breadcrumbs from "@/components/common/breadcrumbs";
 
 const BREADCRUMBS = [
-  { label: "Home", href: "/" },
+  { label: "Edstellar", href: "/" },
   { label: "Who we serve" },
 ];
 

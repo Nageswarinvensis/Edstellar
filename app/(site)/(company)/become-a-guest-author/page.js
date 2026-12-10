@@ -22,7 +22,7 @@ const PATH = "/become-a-guest-author";
 // The CMS `breadcrumbs` component on this page currently names the wrong page
 // ("Coaching Solutions"), so the trail is set here.
 const BREADCRUMBS = [
-  { label: "Home", href: "/" },
+  { label: "Edstellar", href: "/" },
   { label: "Become a Guest Author", href: null },
 ];
 

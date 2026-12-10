@@ -30,7 +30,7 @@ function Breadcrumbs({ items: itemsProp, className, tone = "light", newTab = fal
           const segments = pathname.split("/").filter((seg) => seg && seg !== "corporate-training");
 
           return [
-            { label: "Home", href: "/" },
+            { label: "Edstellar", href: "/" },
             ...segments.map((seg, index) => ({
               label: slugToLabel(seg),
               href: index < segments.length - 1 ? "/" + segments.slice(0, index + 1).join("/") : null,

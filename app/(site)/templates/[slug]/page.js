@@ -42,7 +42,7 @@ export default async function TemplateRoute({ params }) {
   const BASE = "https://www.edstellar.com";
   const pageUrl = `${BASE}/templates/${slug}`;
   const breadcrumbs = template.breadcrumbs ?? [
-    { label: "Home", href: "/" },
+    { label: "Edstellar", href: "/" },
     { label: "L&D Templates", href: "/learning-development-templates" },
     { label: template.title, href: null },
   ];
