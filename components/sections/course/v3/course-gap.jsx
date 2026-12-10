@@ -25,6 +25,10 @@ const ICONS = {
  * cta: { heading, description, label, href } }. `stats[].label` is the
  * optional pill above the number. A course without that
  * component renders nothing here.
+ *
+ * Each card spans five rows of the rail's grid (`grid-rows-subgrid`), so the
+ * icon, label, number, description and source line up across a row of cards
+ * even when one description wraps to more lines than its neighbours.
  */
 export default function CourseGap({ data }) {
   if (!data?.heading) return null;
@@ -59,12 +63,12 @@ export default function CourseGap({ data }) {
               <Box
                 as="article"
                 key={`${stat.value}-${stat.description}`}
-                className="grid content-start gap-2 rounded-2xl border border-ink/12 bg-white p-4.5"
+                className="row-span-5 grid grid-rows-subgrid gap-2 rounded-2xl border border-ink/12 bg-white p-4.5"
               >
                 {Icon && (
                   <Text
                     as="span"
-                    className="grid size-8.5 place-items-center rounded-[10px] bg-navy text-lime"
+                    className="row-start-1 grid size-8.5 place-items-center rounded-[10px] bg-navy text-lime"
                   >
                     <Icon size={18} strokeWidth={2} aria-hidden="true" />
                   </Text>
@@ -73,24 +77,24 @@ export default function CourseGap({ data }) {
                 {stat.label && (
                   <Text
                     as="span"
-                    className="mt-0.5 justify-self-start rounded-full bg-lime-soft px-2 py-0.75 font-mono text-[9.5px] leading-normal font-semibold tracking-[0.12em] text-olive uppercase"
+                    className="row-start-2 mt-0.5 justify-self-start self-start rounded-full bg-lime-soft px-2 py-0.75 font-mono text-[9.5px] leading-normal font-semibold tracking-[0.12em] text-olive uppercase"
                   >
                     {stat.label}
                   </Text>
                 )}
                 <Text
                   as="p"
-                  className="mt-1.5 font-display text-[length:clamp(24px,2.4vw,34px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
+                  className="row-start-3 mt-1.5 font-display text-[length:clamp(24px,2.4vw,34px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap text-ink"
                 >
                   {stat.value}
                 </Text>
-                <Text as="p" className="text-sm leading-normal text-ink">
+                <Text as="p" className="row-start-4 text-sm leading-normal text-ink">
                   {stat.description}
                 </Text>
                 {stat.source && (
                   <Text
                     as="span"
-                    className="font-mono text-[10px] leading-normal tracking-[0.08em] text-ink-muted uppercase"
+                    className="row-start-5 font-mono text-[10px] leading-normal tracking-[0.08em] text-ink-muted uppercase"
                   >
                     Source: {stat.source}
                   </Text>
