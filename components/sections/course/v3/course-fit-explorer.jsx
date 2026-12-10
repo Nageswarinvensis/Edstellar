@@ -43,7 +43,7 @@ export default function CourseFitExplorer({ data }) {
       hashPrefix="learning-fit-"
       returnId="fit"
       renderCards={({ cur, open, cardRef }) => (
-        <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 @min-[520px]:grid-cols-2 @min-[820px]:gap-4">
+        <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 @min-[520px]:grid-cols-2 @min-[820px]:grid-cols-3 @min-[820px]:gap-4">
           {cohorts.map((c, i) => {
             const on = i === cur;
             return (

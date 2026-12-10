@@ -3,6 +3,7 @@ import Text from "@/components/ui/Text";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import Breadcrumbs from "@/components/common/breadcrumbs";
+import LastRevised from "./last-revised";
 import EtlHeroIllo from "./etl-hero-illo";
 import { CourseBannerV2Actions } from "./lazy-sections";
 
@@ -83,7 +84,7 @@ function BannerIllustration({ url, inline }) {
  *
  * Pass `illustration={<YourSvg />}` to override the right-side SVG inline.
  */
-export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, breadcrumbs }) {
+export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, breadcrumbs, revised }) {
   const {
     illustration_url,
     heading,
@@ -103,6 +104,7 @@ export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, b
       {/* Breadcrumbs — full width, above the two-column grid */}
       <Reveal>
         <Breadcrumbs items={breadcrumbs} />
+        <LastRevised date={revised} />
       </Reveal>
 
       {/* Two-column grid */}

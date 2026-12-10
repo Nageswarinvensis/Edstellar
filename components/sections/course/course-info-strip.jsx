@@ -246,7 +246,7 @@ function CourseInfoStrip({ stats = [], delivery, trainers, trainersImage, action
   if (!hours && !modules && !trainers) return null;
 
   return (
-    <Box className="@container mt-5.5 max-sm:mt-0">
+    <Box className="@container mt-5.5 max-sm:mt-4">
       <Box
         className={cn(
           "flex flex-col gap-5 rounded-[18px] bg-navy px-5 py-5",

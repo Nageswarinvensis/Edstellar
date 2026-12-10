@@ -1,4 +1,5 @@
 import Hero from "@/components/common/hero";
+import LastRevised from "@/components/sections/course/last-revised";
 import CourseAskAi from "@/components/sections/course/course-ask-ai";
 import CourseBannerV2 from "@/components/sections/course/course-banner-v2";
 import CourseInfo from "@/components/sections/course/course-info";
@@ -75,6 +76,11 @@ export default function CoursePage({ course }) {
   const hasNewAudience = Boolean(course.course_v3_audience?.heading && course.course_v3_audience.lenses?.length);
   const hasNewDelivery = Boolean(course.course_v3_delivery_modes?.heading && course.course_v3_delivery_modes.stages?.length);
 
+  // "Last Revised Date" under the hero breadcrumb is for new-design courses
+  // only — those whose `course_v3_gap` section renders (same test as
+  // CourseGap's own guard). Other courses get no date line.
+  const revisedDate = course.course_v3_gap?.heading ? course.updated_at : null;
+
   // Every brochure button on the page (the domain's PDF) opens the
   // gated-download drawer.
   return (
@@ -84,13 +90,14 @@ export default function CoursePage({ course }) {
       title={course.domain_name ? `${course.domain_name} training brochure` : "Training brochure"}
     >
       {course.hero_v2
-        ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} />
+        ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} revised={revisedDate} />
         : <Hero
             hero={course.hero}
             breadcrumbs={course.breadcrumbs?.items}
             headingSize=""
             className="py-15 lg:py-15"
             askAi={<CourseAskAi topic={topic} slug={course.slug} />}
+            revised={revisedDate && <LastRevised date={revisedDate} />}
           />
       }
       <CourseInfo

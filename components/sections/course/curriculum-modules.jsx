@@ -281,10 +281,12 @@ export default function CurriculumModules({ modules, topic }) {
             >
               <ModuleTrigger module={module} />
 
-              {/* Left padding = trigger padding + `w-6` number + gap
-                  (16+24+12 / sm: 20+24+14), so the panel starts on the
-                  title's first letter. Change those together. */}
-              <AccordionContent className="border-t border-ink/8 bg-paper-warm/50 pt-5.5 pr-6 pb-5.5 pl-13 sm:pl-14.5">
+              {/* Phones: the trigger's own 16px on both sides, so the panel
+                  uses the card's full width. sm and up: left padding =
+                  trigger padding + `w-6` number + gap (20+24+14), so the
+                  panel starts on the title's first letter. Change those
+                  together. */}
+              <AccordionContent className="border-t border-ink/8 bg-paper-warm/50 px-4 pt-5.5 pb-5.5 sm:pr-6 sm:pl-14.5">
                 {/* With practice details, the lab moves into ModulePractice below. */}
                 {module.lab?.description && !hasModulePractice(module) ? (
                   <Text

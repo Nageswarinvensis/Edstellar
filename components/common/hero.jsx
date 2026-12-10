@@ -27,7 +27,7 @@ import RichHeading from "@/components/common/rich-heading";
  */
 const MOBILE_H1 = "max-lg:text-[clamp(32px,5vw,50px)]";
 
-function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1, askAi = null, className = "" }) {
+function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1, askAi = null, revised = null, className = "" }) {
   if (!hero) return null;
 
   return (
@@ -88,6 +88,10 @@ function Hero({ hero, breadcrumbs, headingSize = MOBILE_H1, askAi = null, classN
           <Reveal>
             <Breadcrumbs items={breadcrumbs} />
           </Reveal>
+
+          {/* Optional line under the breadcrumbs — the course page's "Last
+              Revised Date" (`LastRevised`); the domain page passes none. */}
+          {revised && <Reveal>{revised}</Reveal>}
 
           {/* Optional row under the breadcrumbs — the course page's "Ask AI
               about this course" (`CourseAskAi`); the domain page passes none. */}

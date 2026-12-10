@@ -52,7 +52,7 @@ export default function CourseGap({ data }) {
       )}
 
       {stats.length > 0 && (
-        <Box className="mt-1 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
+        <Box className="mt-1 grid grid-cols-1 gap-3 @min-[520px]:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
           {stats.map((stat) => {
             const Icon = ICONS[stat.icon];
             return (
