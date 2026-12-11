@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Lock, MessageSquare, Target, X } from "lucide-react";
+import { Check, Lock, MessageSquare, Target, X } from "lucide-react";
 
 import Section from "@/components/ui/Section";
 import Box from "@/components/ui/Box";
@@ -252,7 +252,7 @@ export default function CoachingWhy({ data }) {
               as="article"
               key={item.title}
               delay={Math.min((index % 3) + 1, 4)}
-              className="row-span-5 grid min-w-0 grid-rows-subgrid content-start gap-y-0 rounded-[14px] border border-ink/12 bg-white p-7 max-[600px]:p-5.5"
+              className="row-span-5 grid min-w-0 grid-rows-subgrid content-start gap-y-0 rounded-[14px] border border-ink/12 bg-white p-7 max-[600px]:p-5"
             >
               <span className="mb-4 grid size-11 place-items-center rounded-xl bg-lime-soft text-navy">
                 {Icon ? <Icon size={20} strokeWidth={1.7} aria-hidden="true" /> : null}
@@ -270,12 +270,12 @@ export default function CoachingWhy({ data }) {
                 // Hidden from screen readers only when the diagram is built-in
                 // markup; a CMS image carries the card title as its alt.
                 aria-hidden={isImageVisual(item.visual) ? undefined : "true"}
-                className="mt-1.5 mb-4.5 flex min-h-43 flex-wrap items-center justify-center gap-2 rounded-xl bg-paper-warm p-4.5 font-mono text-[11px] max-[420px]:px-2.5 max-[420px]:py-3.5"
+                className="mt-1.5 mb-4.5 flex min-h-43 flex-wrap items-center justify-center gap-2 rounded-xl bg-paper-warm p-4 font-mono text-[12px] max-[420px]:px-2.5 max-[420px]:py-3.5"
               >
                 <Visual visual={item.visual} alt={item.title} />
               </Box>
               <Box className="border-t border-ink/12 pt-3.5">
-                <Text as="span" className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-muted">
+                <Text as="span" className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
                   {difference_label}
                 </Text>
                 <b className="text-[14px] leading-normal text-ink">{item.difference}</b>
@@ -307,24 +307,17 @@ export default function CoachingWhy({ data }) {
               const Icon = coachingIcon(item.icon);
               return (
                 <Reveal key={item.title} delay={Math.min(index + 1, 4)} className="h-full">
-                  <Box
-                    as={Link}
-                    href={item.href}
-                   
-                    className="group flex h-full flex-col gap-3 rounded-[14px] border border-ink/12 bg-white p-7 text-ink no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0 max-[600px]:p-5.5"
-                  >
+                  <Box className="flex h-full flex-col gap-3 rounded-[14px] border border-ink/12 bg-white p-7 text-ink max-[600px]:p-5.5">
                     <span className="grid size-12 place-items-center rounded-xl bg-lime-soft text-navy">
                       {Icon ? <Icon size={22} strokeWidth={1.7} aria-hidden="true" /> : null}
                     </span>
                     <Text as="h4" className="text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">
-                      {item.title}
+                      <Link href={item.href} title={`Click Here to View ${item.title}`} className="no-underline">
+                        {item.title}
+                      </Link>
                     </Text>
-                    <Text as="p" className="m-0 text-[14.5px] leading-[1.6] text-ink-muted">
+                    <Text as="p" className="m-0 text-[14px] leading-[1.6] text-ink-muted">
                       {item.description}
-                    </Text>
-                    <Text as="span" className="mt-auto inline-flex items-center gap-2 pt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-navy">
-                      {item.link}
-                      <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
                     </Text>
                   </Box>
                 </Reveal>

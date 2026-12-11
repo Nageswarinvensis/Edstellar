@@ -19,8 +19,6 @@ import Text from "@/components/ui/Text";
 import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 
-/** CMS `icon` → lucide icon. Covers the names the CMS sends today and the
- * suggested ones (scansearch, graduationcap, messagessquare, network, sprout). */
 const ICONS = {
   scansearch: ScanSearch,
   graduationcap: GraduationCap,
@@ -33,17 +31,9 @@ const ICONS = {
   chart: ChartColumnIncreasing,
 };
 
-/** Hand-typed CMS names arrive as "ScanSearch", "scan-search" or " scansearch"
- * — match on letters only. */
 const iconKey = (name) => name?.toLowerCase().replace(/[^a-z]/g, "");
 
-/**
- * "Where the evidence goes next" — a grid of cross-links to the sibling services
- * that pick up where assessment findings leave off (TNA, training, coaching, OD,
- * L&D).
- *
- * Design: `#related`, `.rel-grid`, `.rel`.
- */
+
 export default function RelatedLinks({ data }) {
   if (!data?.items?.length) return null;
 
@@ -54,7 +44,7 @@ export default function RelatedLinks({ data }) {
 
   return (
     <Section id={section_id} className="bg-paper-warm">
-      <Box className="mb-12 max-w-[760px]">
+      <Box className="mb-12 max-w-190">
         <Reveal>
           <RichHeading heading={heading} emphasisClassName="font-normal" />
         </Reveal>
@@ -73,14 +63,15 @@ export default function RelatedLinks({ data }) {
       <Box className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
         {items.map((item, index) => {
           const Icon = item.icon ? ICONS[iconKey(item.icon)] || Sparkles : null;
+          const href = item.href || "#";
+          const linkLabel = item.cta ?? item.link;
+          const linkTitle = item.title
+            ? `Click Here to View ${item.title} Services`
+            : "Click Here to View Services";
+
           return (
             <Reveal key={item.title} delay={Math.min((index % 3) + 1, 4)}>
-              <Box
-                as={Link}
-                href={item.href}
-               
-                className="group flex h-full flex-col rounded-2xl border border-ink/12 bg-white p-8 no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift"
-              >
+              <Box className="flex h-full flex-col rounded-2xl border border-ink/12 bg-white p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift">
                 {Icon ? (
                   <Box
                     as="span"
@@ -101,25 +92,34 @@ export default function RelatedLinks({ data }) {
                   as="h3"
                   className="mt-2 mb-2 font-display text-[18px] font-medium leading-[1.3] text-ink"
                 >
-                  {item.title}
+                  <Link
+                    href={href}
+                    title={linkTitle}
+                    className="rounded-xs no-underline transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  >
+                    {item.title}
+                  </Link>
                 </Text>
                 <Text
                   as="p"
-                  className="mb-6 text-[15px] leading-[1.5] text-ink-muted"
+                  className="mb-6 text-[16px] leading-normal text-ink-muted"
                 >
                   {item.description}
                 </Text>
-                <Text
-                  as="span"
-                  className="mt-auto inline-flex items-center gap-2 text-[14px] font-semibold text-ink"
-                >
-                  {item.cta ?? item.link}
-                  <ArrowRight
-                    size={16}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Text>
+                {linkLabel ? (
+                  <Link
+                    href={href}
+                    title={linkTitle}
+                    className="group mt-auto inline-flex w-fit items-center gap-2 rounded-xs text-[14px] font-semibold text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  >
+                    <span>{linkLabel}</span>
+                    <ArrowRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </Link>
+                ) : null}
               </Box>
             </Reveal>
           );

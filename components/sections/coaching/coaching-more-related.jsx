@@ -57,13 +57,14 @@ export default function CoachingMoreRelated({ data }) {
             const href = item.href || item.card_href || "#";
             const ctaLabel = item.cta_label || item.card_cta_label;
             const isFirstCard = index === 0;
+            const linkTitle = title
+              ? `Click Here to View ${title}`
+              : "Click Here to View";
 
             return (
               <Reveal key={href || index} delay={Math.min(index + 1, 4)}>
                 <Box
-                  as={Link}
-                  href={href}
-                  className={`group flex h-full flex-col justify-between rounded-[14px] border p-5 lg:p-7 no-underline transition-all duration-300 ease-in-out ${
+                  className={`group flex h-full flex-col justify-between rounded-[14px] border p-5 lg:p-7 transition-all duration-300 ease-in-out ${
                     isFirstCard
                       ? "border-[#0a16281f] bg-white shadow-xl shadow-slate-200/60 hover:-translate-y-1 hover:border-slate-300 hover:shadow-2xl"
                       : "border-[#0a16281f] bg-white hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/50"
@@ -96,7 +97,9 @@ export default function CoachingMoreRelated({ data }) {
                         as="h3"
                         className="mt-5 text-[18px] font-bold text-ink"
                       >
-                        {title}
+                        <Link href={href} title={linkTitle} className="no-underline">
+                          {title}
+                        </Link>
                       </Text>
                     )}
 
@@ -113,16 +116,17 @@ export default function CoachingMoreRelated({ data }) {
 
                   {/* Card Link CTA */}
                   {ctaLabel && (
-                    <Box
-                      as="span"
-                      className="mt-6 flex items-center gap-1.5 text-[14px] font-semibold text-ink"
+                    <Link
+                      href={href}
+                      title={linkTitle}
+                      className="group/cta mt-6 flex w-fit items-center gap-1.5 text-[14px] font-semibold text-ink no-underline"
                     >
-                      {ctaLabel}
+                      <span>{ctaLabel}</span>
                       <ArrowRight
                         size={18}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
+                        className="transition-transform duration-200 group-hover/cta:translate-x-1"
                       />
-                    </Box>
+                    </Link>
                   )}
                 </Box>
               </Reveal>
@@ -137,6 +141,11 @@ export default function CoachingMoreRelated({ data }) {
               <Box
                 as={Link}
                 href={footer_cta.href || "#"}
+                title={
+                  footer_cta.label
+                    ? `Click Here to View ${footer_cta.label}`
+                    : "Click Here to View"
+                }
                 className="group flex items-center gap-2 text-base font-bold text-ink no-underline"
               >
                 <Box as="span" className="border-b-2 border-lime-400 pb-0.5">

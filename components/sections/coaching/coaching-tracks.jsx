@@ -158,7 +158,7 @@ export default function CoachingTracks({ data }) {
               role="tabpanel"
               aria-labelledby={`wh-t${index}`}
               hidden={index !== active}
-              className="rounded-[20px] bg-paper-warm p-11 max-[600px]:p-7"
+              className="rounded-[20px] bg-paper-warm p-9 max-[600px]:p-5"
             >
               {/* Kicker */}
               <Text as="span" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-0">
@@ -212,7 +212,7 @@ export default function CoachingTracks({ data }) {
 
       {/* CTA band */}
       {cta ? (
-        <Box className="mt-10 mx-auto max-w-250 rounded-[20px] bg-navy px-8.5 py-7 text-paper flex flex-wrap items-center justify-between gap-5">
+        <Box className="mt-8 sm:mt-10 mx-auto max-w-250 rounded-[20px] bg-navy p-5 sm:px-8 sm:py-7 text-paper flex flex-wrap items-center justify-between gap-5">
           <Box>
             <Text as="p" className="font-display text-[clamp(19px,2vw,23px)] font-bold text-paper">
               {cta.heading}
