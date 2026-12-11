@@ -7,8 +7,8 @@ import Reveal from "@/components/common/reveal";
 import SectionHead, { SECTION_WIDTH, SECTION_PADDING } from "@/components/common/section-head";
 
 /**
- * "Which option fits your team" — four linked cards, from a one-off session
- * to the Custom package, each pointing at the quote form.
+ * "Which option fits your team" — four cards, from a one-off session to the
+ * Custom package; only each card's "Enquire Now" link points at the quote form.
  *
  * Design: corporate-training-pricing-v2 `#which-option`, `.fit`.
  */
@@ -23,11 +23,7 @@ export default function PricingOptions({ data }) {
       <Box className="grid gap-4.5 min-[561px]:grid-cols-2 min-[1001px]:grid-cols-4">
         {items.map((item, index) => (
           <Reveal key={item.title} delay={Math.min(index + 1, 4)} className="flex">
-            <a
-              href={data.cta_href}
-              title={`Click Here to Enquire About ${item.title}`}
-              className="group relative flex w-full flex-col overflow-hidden rounded-[18px] border border-ink/12 bg-white p-5 md:p-7 transition-[transform,box-shadow,border-color] duration-250 after:absolute after:inset-x-0 after:bottom-0 after:h-0.75 after:origin-left after:scale-x-0 after:bg-lime after:transition-transform after:duration-300 after:content-[''] hover:-translate-y-1.5 hover:border-ink/22 hover:shadow-[0_24px_50px_-30px_rgba(10,22,40,0.4)] hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-            >
+            <Box className="relative flex w-full flex-col rounded-[18px] border border-ink/12 bg-white p-5 md:p-7">
               <Text as="span" className="mb-3 block font-mono text-[10px] leading-normal tracking-[0.16em] text-olive uppercase">
                 {item.who}
               </Text>
@@ -37,9 +33,11 @@ export default function PricingOptions({ data }) {
               <Text as="p" className="flex-1 text-[16px] leading-[1.7]">
                 {item.text}
               </Text>
-              <Text
-                as="span"
-                className="mt-4.5 inline-flex items-center gap-2 font-mono text-[12px] leading-none tracking-[0.14em] text-navy uppercase"
+              {/* Only the "Enquire Now" link is clickable, not the whole card. */}
+              <a
+                href={data.cta_href}
+                title={`Click Here to Enquire About ${item.title}`}
+                className="group mt-4.5 inline-flex items-center gap-2 self-start font-mono text-[12px] leading-none tracking-[0.14em] text-navy uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 {data.cta_label}
                 <ArrowRight
@@ -48,8 +46,8 @@ export default function PricingOptions({ data }) {
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
                 />
-              </Text>
-            </a>
+              </a>
+            </Box>
           </Reveal>
         ))}
       </Box>
