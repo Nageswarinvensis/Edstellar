@@ -27,6 +27,7 @@ import CourseAudience from "@/components/sections/course/v3/course-audience";
 import CourseFit from "@/components/sections/course/v3/course-fit";
 import CourseScenarios from "@/components/sections/course/v3/course-scenarios";
 import CourseFrameworks from "@/components/sections/course/v3/course-frameworks";
+import CourseTools from "@/components/sections/course/v3/course-tools";
 import WhyEdstellar from "@/components/sections/course/why-edstellar";
 import AlsoFromEdstellar from "@/components/sections/course/also-from-edstellar";
 import V2Products from "@/components/sections/course/v2/products";
@@ -77,6 +78,8 @@ export default function CoursePage({ course }) {
   // their own empty-data guards.
   const hasOldAudience = Boolean(course.audience?.departments?.length || course.audience?.roles?.length);
   const hasNewAudience = Boolean(course.course_v3_audience?.heading && course.course_v3_audience.lenses?.length);
+  // Same test as CourseFrameworks' own empty-data guard.
+  const hasFrameworks = Boolean(course.course_v3_frameworks?.heading && course.course_v3_frameworks.items?.some((it) => it.title));
   const hasNewDelivery = Boolean(course.course_v3_delivery_modes?.heading && course.course_v3_delivery_modes.stages?.length);
 
   // "Last Revised Date" under the hero breadcrumb is for new-design courses
@@ -140,7 +143,12 @@ export default function CoursePage({ course }) {
       >
         <Curriculum curriculum={course.curriculum} trainersImage={trainersImage} topic={topic} />
         <CourseScenarios data={course.course_v3_scenario} modules={course.curriculum?.modules} />
-        <CourseFrameworks data={course.course_v3_frameworks} coursePath={course.slug} />
+        {/* The tools card closes the frameworks section, as in the design; a
+            course without frameworks gets it as its own section. */}
+        <CourseFrameworks data={course.course_v3_frameworks} coursePath={course.slug}>
+          <CourseTools data={course.course_v3_tools} />
+        </CourseFrameworks>
+        {!hasFrameworks && <CourseTools data={course.course_v3_tools} standalone />}
         <Skills skills={course.skills} progression={course.course_v3_skills_progression} />
         <CourseFit data={course.course_v3_fit} />
         {/* Each audience section shows only when its own CMS component is present.

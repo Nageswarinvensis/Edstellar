@@ -41,16 +41,19 @@ export default function CourseCustomize({ data }) {
           {hints.length ? (
             <Box className="mt-2.5 max-w-[70ch] text-[12.5px] leading-[1.7] text-ink-muted">
               {data.hints_label ? (
-                <Text as="span" className="mr-1.5 font-semibold text-ink after:content-[':']">
+                <Text as="span" className="mr-1.5 font-semibold text-ink after:content-[':'] max-sm:block">
                   {data.hints_label}
                 </Text>
               ) : null}
               <Box as="ul" className="inline">
                 {hints.map((hint) => (
+                  // inline-block keeps each hint whole on one line while it fits;
+                  // max-w-full lets a hint longer than the line (a long course
+                  // name on a phone) wrap instead of pushing the page sideways.
                   <Box
                     as="li"
                     key={hint}
-                    className="inline-block whitespace-nowrap not-last:after:mx-2 not-last:after:content-['·']"
+                    className="inline-block max-w-full not-last:after:mx-2 not-last:after:content-['·']"
                   >
                     {hint}
                   </Box>

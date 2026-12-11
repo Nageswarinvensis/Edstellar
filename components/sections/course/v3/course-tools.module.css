@@ -1,0 +1,398 @@
+/* CourseTools: "The Tools Your Team Works in Hands-On". Ported from the
+   course design's stylesheet (`.nx-tools`). The wires are an SVG drawn over
+   the grid by the client leaf, and the filter / entrance motion toggles
+   state classes (`is-on`, `on`, `off`, `is-leaving`, `is-pre`, `is-live`,
+   `has-motion`) from script, so this stays a CSS module rather than Tailwind
+   utilities — the same call as course-frameworks.module.css. Text sizes are
+   raised from the design's (tool names ~7px there) to the course page's
+   readable scale. */
+
+.tools {
+  --nx-navy: var(--color-navy);
+  --nx-ink: var(--color-ink);
+  --nx-lime: var(--color-lime);
+  --nx-muted: var(--color-ink-muted);
+  --nx-olive: var(--color-olive);
+  --nx-line: color-mix(in srgb, var(--color-navy) 12%, transparent);
+  --nx-line-2: color-mix(in srgb, var(--color-navy) 22%, transparent);
+  --nx-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --nx-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --nx-mono: var(--font-mono), ui-monospace, monospace;
+
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  margin-top: 40px;
+  padding: clamp(20px, 3.4vw, 36px);
+  border: 1px solid var(--nx-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.06), 0 8px 24px rgba(10, 22, 40, 0.06);
+}
+
+/* Standalone (no frameworks section above it): no gap above the card. */
+.standalone {
+  margin-top: 0;
+}
+
+.heading {
+  font-family: var(--nx-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--nx-ink);
+}
+
+.lead {
+  padding-left: 24px;
+  border-left: 1px solid var(--nx-line-2);
+  font-family: var(--nx-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--nx-muted);
+}
+
+/* ---- Filters ---- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.filter {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--nx-line);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--nx-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nx-ink);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filter:hover {
+  border-color: var(--nx-navy);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--nx-olive);
+  outline-offset: 2px;
+}
+
+.count {
+  font-family: var(--nx-mono);
+  font-size: 9.5px;
+  color: var(--nx-muted);
+}
+
+.filter:global(.is-on) {
+  border-color: var(--nx-navy);
+  background: var(--nx-navy);
+  color: #fff;
+}
+
+.filter:global(.is-on) .count {
+  color: var(--nx-lime);
+}
+
+/* ---- Stage: tiles, wires and the workflow node ---- */
+.stage {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+@container (min-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: center;
+    gap: 44px;
+  }
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wires :global(.wire) {
+  fill: none;
+  stroke: rgba(10, 22, 40, 0.14);
+  stroke-width: 1;
+  transition: stroke 0.2s, opacity 0.3s;
+}
+
+.wires :global(.wire.on) {
+  stroke: #86b30c;
+  stroke-width: 1.6;
+}
+
+.wires :global(.dash) {
+  fill: none;
+  stroke: #86b30c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 200;
+  stroke-dashoffset: 6;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.wires :global(.off) {
+  opacity: 0 !important;
+}
+
+.tools:global(.has-motion) .wires :global(.dash) {
+  opacity: 0.85;
+  animation: travel 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.tools:global(.has-motion.is-live) .wires :global(.dash) {
+  animation-play-state: running;
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 6;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.tiles {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 600px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tiles > li {
+  display: block;
+  border-radius: 12px;
+}
+
+.tools:global(.is-pre) .tiles > li {
+  opacity: 0;
+}
+
+.tile {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 6px 10px;
+  border: 1px solid var(--nx-line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.tile:hover,
+.tile:global(.is-on) {
+  transform: translateY(-2px);
+  border-color: var(--nx-navy);
+  background: color-mix(in srgb, var(--nx-lime) 16%, white);
+  box-shadow: 0 2px 4px rgba(10, 22, 40, 0.08), 0 14px 30px -12px rgba(10, 22, 40, 0.3);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--nx-olive);
+  outline-offset: 2px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-bottom: 3px;
+}
+
+.logoSvg {
+  width: 24px;
+  height: 24px;
+  fill: var(--nx-navy);
+}
+
+.mono {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 3px;
+  border: 1.3px solid var(--nx-navy);
+  border-radius: 7px;
+  font-family: var(--nx-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--nx-navy);
+}
+
+.tileText {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+
+.tileName {
+  font-family: var(--nx-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--nx-ink);
+  overflow-wrap: break-word;
+}
+
+.tileMaker {
+  font-family: var(--nx-body);
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--nx-muted);
+  overflow-wrap: break-word;
+}
+
+.flow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 4px;
+  border: 1.5px solid var(--nx-lime);
+  border-radius: 50%;
+  background: var(--nx-navy);
+  box-shadow: 0 0 0 6px rgba(200, 241, 53, 0.22), 0 0 24px rgba(200, 241, 53, 0.35);
+}
+
+.ring svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--nx-lime);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tools:global(.has-motion.is-live) .ring {
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 12px rgba(200, 241, 53, 0.12), 0 0 40px rgba(200, 241, 53, 0.45);
+  }
+}
+
+.flowTitle {
+  margin-top: 3px;
+  font-family: var(--nx-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--nx-ink);
+}
+
+.kicker {
+  font-family: var(--nx-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nx-olive);
+}
+
+.readout {
+  min-height: 4.6em;
+  font-family: var(--nx-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--nx-muted);
+}
+
+.readout b {
+  display: block;
+  font-weight: 600;
+  color: var(--nx-ink);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: 12px;
+  font-family: var(--nx-body);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--nx-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .wires :global(.wire) {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:global(.is-on) {
+    transform: none;
+  }
+
+  .ring {
+    animation: none !important;
+  }
+}

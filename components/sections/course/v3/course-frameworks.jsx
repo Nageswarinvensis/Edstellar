@@ -33,7 +33,7 @@ import { frameworkSlugs } from "@/lib/framework-slugs";
  * yet opens a viewer with just its header until the CMS adds it. With no
  * titled items the section renders nothing.
  */
-export default function CourseFrameworks({ data, coursePath }) {
+export default function CourseFrameworks({ data, coursePath, children = null }) {
   const items = (data?.items ?? []).filter((it) => it.title);
   if (!data?.heading || !items.length) return null;
   const slugs = frameworkSlugs(items);
@@ -76,6 +76,8 @@ export default function CourseFrameworks({ data, coursePath }) {
           )}
         />
       </Box>
+      {/* Extra blocks that close the section, e.g. the tools card. */}
+      {children}
     </Section>
   );
 }
