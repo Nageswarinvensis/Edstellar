@@ -113,8 +113,6 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
                           ) : link.anchor ? (
                             <a
                               href={link.href}
-                              target="_blank"
-                              rel="noopener"
                               title={link.title || `Click Here to View ${link.label}`}
                               onClick={onClose}
                               className="block min-h-11 py-2 text-[15px] leading-relaxed text-ink/75 transition-colors duration-200 hover:text-ink hover:underline hover:underline-offset-4"
@@ -125,8 +123,6 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
                             <Link
                               prefetch={false}
                               href={link.href}
-                              target="_blank"
-                              rel="noopener"
                               title={link.title || `Click Here to View ${link.label}`}
                               onClick={onClose}
                               className="block min-h-11 py-2 text-[15px] leading-relaxed text-ink/75 transition-colors duration-200 hover:text-ink hover:underline hover:underline-offset-4"
@@ -141,8 +137,6 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
                       <Link
                         prefetch={false}
                         href={group.more.href}
-                        target="_blank"
-                        rel="noopener"
                         title={group.more.title || `Click Here to View ${group.more.label}`}
                         onClick={onClose}
                         className="mb-1 inline-flex min-h-11 items-center gap-2 py-2 text-[15px] font-semibold text-navy transition-colors duration-200 hover:underline hover:underline-offset-4"
@@ -170,8 +164,6 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
                   <Link
                     prefetch={false}
                     href={section.foot.href}
-                    target="_blank"
-                    rel="noopener"
                     title={section.foot.title || `Click Here to View ${section.foot.label}`}
                     onClick={onClose}
                     className="mt-1 inline-flex min-h-11 items-center gap-2 py-2 text-[15px] font-semibold text-navy transition-colors duration-200 hover:underline hover:underline-offset-4"
@@ -200,8 +192,6 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
           <Link
             prefetch={false}
             href="/contact-us"
-            target="_blank"
-            rel="noopener"
             title="Click here to view Edstellar's contact details"
             onClick={onClose}
             className="border-b border-ink/12 py-4 font-display text-[17px] font-semibold text-ink"

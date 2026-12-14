@@ -51,8 +51,6 @@ export default function BlogDetailMoreInsights({ posts = [] }) {
                 >
                   <Link
                     href={`/blog/${post.slug}`}
-                    target="_blank"
-                    rel="noopener"
                     title={`Click here to read ${post.title}`}
                     className="no-underline transition-colors hover:text-olive"
                   >

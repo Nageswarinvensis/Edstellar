@@ -48,8 +48,6 @@ export default function BlogDetailSubscribeCta() {
             render={
               <Link
                 href="/learning-development-resources"
-                target="_blank"
-                rel="noopener noreferrer"
               />
             }
             color="lime"

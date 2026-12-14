@@ -86,8 +86,6 @@ export default function WwsCompare({ data }) {
           <Link
             href={data.cta.href}
             title={data.cta.title}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-[14px] font-semibold text-ink underline decoration-olive underline-offset-2 transition-colors hover:text-olive"
           >
             {data.cta.label} →

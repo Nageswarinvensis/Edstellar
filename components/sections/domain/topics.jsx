@@ -195,8 +195,6 @@ function ProgramCard({ program }) {
           {program.href ? (
             <a
               href={program.href}
-              target="_blank"
-              rel="noopener"
               title={programLinkTitle(program.title)}
               className="hover:underline hover:underline-offset-3"
             >

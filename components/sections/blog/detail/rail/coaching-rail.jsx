@@ -66,8 +66,6 @@ export default function CoachingRail() {
 
       <Link
         href="/coaching-solutions"
-        target="_blank"
-        rel="noopener"
         title="Click here to explore coaching programs"
         className="mt-3.5 inline-flex items-center gap-1.5 text-[13px] [@media(min-width:1141px)_and_(max-height:680px)]:mt-2.5 font-semibold text-navy underline decoration-1 underline-offset-3 hover:decoration-2"
       >

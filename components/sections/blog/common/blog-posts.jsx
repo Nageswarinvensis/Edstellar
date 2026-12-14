@@ -186,8 +186,6 @@ export default function BlogPosts({
                 {post.cover_image && (
                   <Link
                     href={`/blog/${post.slug}`}
-                    target="_blank"
-                    rel="noopener"
                     title={`Click Here to Read ${post.title}`}
                     className="block h-50 flex-none overflow-hidden"
                   >
@@ -204,8 +202,6 @@ export default function BlogPosts({
                 <Box className="flex h-full flex-col rounded-b-lg border-b-[6px] border-lime p-6">
                   <Link
                     href={`/blog/${post.slug}`}
-                    target="_blank"
-                    rel="noopener"
                     title={`Click Here to Read ${post.title}`}
                     className="group"
                   >

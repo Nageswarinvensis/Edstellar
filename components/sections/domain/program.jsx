@@ -221,7 +221,7 @@ function CourseCard({ course, data, hidden }) {
           only a proposed program carries a tag here. */}
       {course.proposed && <b>{cardData.proposedLabel}</b>}
 
-      <a href={course.href} target="_blank" rel="noopener" title={linkTitle}>
+      <a href={course.href} title={linkTitle}>
         <h3>
           {titleHead}
           {/* The arrow is glued to the last word so it never wraps onto a
@@ -242,7 +242,7 @@ function CourseCard({ course, data, hidden }) {
         {course.proposed ? (
           <>
             <Duration duration={course.duration} data={data} />
-            <a data-r="" href={course.href} target="_blank" rel="noopener" title={linkTitle}>
+            <a data-r="" href={course.href} title={linkTitle}>
               {cardData.requestProgram}
               <svg aria-hidden="true"><use href="#dp-arrow" /></svg>
             </a>

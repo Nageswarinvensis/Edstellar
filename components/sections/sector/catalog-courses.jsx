@@ -38,8 +38,6 @@ function CatalogCourse({ course, deliveryLabel }) {
         {course.href ? (
           <a
             href={course.href}
-            target="_blank"
-            rel="noopener"
             title={courseLinkTitle(course.name)}
             className="group/course hover:underline hover:underline-offset-3"
           >

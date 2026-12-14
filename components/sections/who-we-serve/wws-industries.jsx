@@ -53,8 +53,6 @@ export default function WwsIndustries({ data }) {
               <a
                 href={ind.href}
                 title={ind.title}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center rounded-full border border-ink/15 bg-paper px-4 py-2 text-[14px] font-medium text-ink no-underline transition-colors hover:border-ink/30 hover:bg-paper-warm"
               >
                 {ind.label}

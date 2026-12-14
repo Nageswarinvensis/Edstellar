@@ -69,8 +69,6 @@ export default function WwsFaq({ data }) {
                     <Link
                       href={item.link.href}
                       title={item.link.title}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="font-semibold text-ink underline decoration-olive underline-offset-[3px] hover:text-olive"
                     >
                       {item.link.text}

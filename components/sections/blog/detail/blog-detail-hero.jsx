@@ -60,8 +60,6 @@ export default function BlogDetailHero({
               {categorySlug ? (
                 <Link
                   href={`/blog/category/${categorySlug}`}
-                  target="_blank"
-                  rel="noopener"
                   title={`Click here to view ${category} articles`}
                   className="inline-flex rounded-full border border-paper/28 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-lime transition-colors hover:border-lime"
                 >
@@ -114,8 +112,6 @@ export default function BlogDetailHero({
                     {authorSlug ? (
                       <Link
                         href={`/blog/author/${authorSlug}`}
-                        target="_blank"
-                        rel="noopener"
                         title={`Click here to view ${authorName}'s profile`}
                         className="font-display text-[15px] font-semibold tracking-[-0.01em] text-paper hover:underline hover:underline-offset-3"
                       >

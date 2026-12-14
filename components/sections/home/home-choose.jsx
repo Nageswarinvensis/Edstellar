@@ -83,8 +83,8 @@ export default function HomeChoose({ data }) {
         </Box>
       </Reveal>
 
-      {/* ── Mobile cards (< md) ── */}
-      <Box as="ul" className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
+      {/* ── Mobile cards (< md) — aria-hidden so crawlers read the table only ── */}
+      <Box as="ul" aria-hidden="true" className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
         {rows.map((row, i) => (
           <Reveal key={i} as="li" delay={i % 2} className="rounded-[12px] border border-ink/12 bg-white overflow-hidden">
             {/* Navy answer bar */}

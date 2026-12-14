@@ -34,8 +34,6 @@ function RoleCard({ card }) {
               key={link.href}
               href={link.href}
               title={link.title}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-[12px] font-medium text-ink underline decoration-olive underline-offset-2 transition-colors hover:text-olive"
             >
               {link.label}

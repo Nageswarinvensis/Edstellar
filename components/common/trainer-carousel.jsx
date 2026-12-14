@@ -282,7 +282,7 @@ export default function TrainerCarousel({ people, desktopCards = 3 }) {
                   // A profile opens in a new tab; the form anchor stays in this one.
                   render={
                     trainer.slug ? (
-                      <a href={`/trainer/${trainer.slug}`} target="_blank" rel="noopener" />
+                      <a href={`/trainer/${trainer.slug}`} />
                     ) : (
                       <a href="#apply" />
                     )
