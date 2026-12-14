@@ -23,7 +23,7 @@ export default function LandDCTA({ data, emphasisClassName }) {
   };
 
   return (
-    <Section id={sectionId} className="bg-ink py-16 lg:py-20">
+    <Section id={sectionId} className="bg-ink">
       <Box className="mx-auto max-w-4xl text-center flex flex-col items-center px-4">
         {/* Main Heading & Description */}
           <Box className="flex flex-col items-center">

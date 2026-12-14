@@ -24,7 +24,7 @@ export default function TnaCardGrid({ id, data, columns = 4, background = "paper
 
   return (
     <Section id={id} className={cn("border-t border-ink/12", BACKGROUNDS[background])}>
-      <Box className="mb-11 max-w-[62ch]">
+      <Box className="mb-8 sm:mb-11 max-w-[62ch]">
         <Reveal>
           <RichHeading
             heading={heading}
@@ -48,7 +48,7 @@ export default function TnaCardGrid({ id, data, columns = 4, background = "paper
       <Box className={cn("grid grid-cols-1 gap-5", GRID_COLUMNS[columns] || GRID_COLUMNS[4])}>
         {items?.map((item, index) => (
           <Reveal key={item.title} delay={Math.min(index + 2, 4)}>
-            <Box className="h-full rounded-[14px] border border-ink/12 bg-white p-7">
+            <Box className="h-full rounded-[14px] border border-ink/12 bg-white p-5 sm:p-7">
               <Text
                 as="h3"
                 className="mb-2.5 font-display text-[16px] leading-[1.3] font-medium tracking-[-0.01em] text-ink hyphens-none"
@@ -56,7 +56,7 @@ export default function TnaCardGrid({ id, data, columns = 4, background = "paper
                 {item.title}
               </Text>
 
-              <Text as="p" className="text-[15px] leading-[1.7] text-ink-muted hyphens-none">
+              <Text as="p" className="text-[16px] leading-[1.7] text-ink-muted hyphens-none">
                 {item.description}
               </Text>
             </Box>

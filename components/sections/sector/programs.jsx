@@ -61,11 +61,11 @@ export default function Programs({ data }) {
                     width={item.image.width}
                     height={item.image.height}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                    className="mb-4.5 aspect-[558/221] w-full object-cover"
+                    className="aspect-558/221 w-full object-cover"
                   />
                 ) : null}
 
-                <Box className="flex flex-1 flex-col px-5.5 pb-5.5">
+                <Box className="flex flex-1 flex-col p-5">
                   <Text
                     as="h3"
                     className="mb-1.5 text-[16px] leading-[1.3] tracking-[-0.01em]"

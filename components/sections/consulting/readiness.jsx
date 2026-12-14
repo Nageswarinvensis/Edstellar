@@ -16,7 +16,7 @@ function ChecklistCard({ checklist }) {
   return (
     <Box
       aria-hidden="true"
-      className="w-full max-w-95 rounded-[14px] bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.7)] max-[900px]:max-w-none"
+      className="w-full max-w-95 rounded-[14px] bg-white p-5 sm:p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.7)] max-[900px]:max-w-none"
     >
       <Text
         as="p"
@@ -40,7 +40,7 @@ function ChecklistCard({ checklist }) {
           <Text
             as="span"
             className={cn(
-              "flex-1 text-[12.5px] leading-[1.3]",
+              "flex-1 text-[12px] leading-[1.3]",
               item.done ? "text-ink" : "text-ink-muted",
             )}
           >
@@ -99,7 +99,7 @@ export default function Readiness({ id, data }) {
                   <Box
                     as="li"
                     key={point}
-                    className="relative pl-5.5 text-[14.5px] leading-[1.5] text-paper"
+                    className="relative pl-5.5 text-[14px] leading-normal text-paper"
                   >
                     <Box
                       aria-hidden="true"

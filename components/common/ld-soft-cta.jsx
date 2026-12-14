@@ -80,7 +80,7 @@ export default function LdSoftCta({ data }) {
 
   return (
     <Reveal className="w-full">
-      <Box className="w-full flex flex-wrap items-center justify-between gap-6 rounded-[14px] border border-l-4 border-ink/12 border-l-lime bg-white px-6 sm:px-7.5 py-6 sm:py-6.5 shadow-rest">
+      <Box className="w-full flex flex-wrap items-center justify-between gap-6 rounded-[14px] border border-l-4 border-ink/12 border-l-lime bg-white p-5 sm:p-7 shadow-rest">
         <Box className="flex-1 max-[600px]:w-full">
           <Text
             as="h3"

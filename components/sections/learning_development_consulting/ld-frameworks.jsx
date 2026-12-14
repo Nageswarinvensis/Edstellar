@@ -10,7 +10,7 @@ const MONO_LABEL = "font-mono text-[10px] leading-[1.7] tracking-[0.12em] upperc
 /** One framework: what it is, its steps, how Edstellar uses it, and an origin / best-for card. */
 function FrameworkPanel({ item }) {
   return (
-    <Box className="grid grid-cols-1 items-start gap-5.5 min-[761px]:grid-cols-[1fr_250px] min-[761px]:gap-9">
+    <Box className="grid grid-cols-1 items-start gap-5 min-[761px]:grid-cols-[1fr_250px] min-[761px]:gap-9">
       <Box>
         <Text as="p" className="mb-5 max-w-[64ch] text-[16.5px] leading-[1.6] text-ink">
           {item.description}
@@ -26,8 +26,8 @@ function FrameworkPanel({ item }) {
               as="span"
               className={
                 step.marker
-                  ? "inline-flex items-center gap-2 rounded-full border border-ink/12 bg-paper-warm py-1.25 pr-3.25 pl-1.5 text-[12.5px] leading-[1.7] text-navy"
-                  : "inline-flex items-center rounded-full border border-ink/12 bg-paper-warm px-3.25 py-1.25 text-[12.5px] leading-[1.7] text-navy"
+                  ? "inline-flex items-center gap-2 rounded-full border border-ink/12 bg-paper-warm py-1.25 pr-3.25 pl-1.5 text-[12px] leading-[1.7] text-navy"
+                  : "inline-flex items-center rounded-full border border-ink/12 bg-paper-warm px-3.25 py-1.25 text-[12px] leading-[1.7] text-navy"
               }
             >
               {step.marker ? (
@@ -48,7 +48,7 @@ function FrameworkPanel({ item }) {
             <Text as="span" className={`${MONO_LABEL} mb-1.25 block text-navy`}>
               {item.usage.label}
             </Text>
-            <Text as="p" className="text-[14.5px] leading-[1.55] text-ink-muted">
+            <Text as="p" className="text-[14px] leading-[1.55] text-ink-muted">
               {item.usage.text}
             </Text>
           </Box>
@@ -56,7 +56,7 @@ function FrameworkPanel({ item }) {
       </Box>
 
       {item.meta?.length ? (
-        <Box as="aside" className="rounded-[12px] border border-ink/12 bg-paper-warm p-5.5">
+        <Box as="aside" className="rounded-[12px] border border-ink/12 bg-paper-warm p-5">
           {item.meta.map((entry) => (
             <Box key={entry.label} className="mb-4.5 last:mb-0">
               <Text as="p" className={`${MONO_LABEL} mb-1 text-ink-muted`}>
@@ -64,7 +64,7 @@ function FrameworkPanel({ item }) {
               </Text>
               <Text
                 as="p"
-                className="font-display text-[14.5px] leading-[1.35] font-semibold text-navy"
+                className="font-display text-[14px] leading-[1.35] font-semibold text-navy"
               >
                 {entry.value}
               </Text>
@@ -119,7 +119,7 @@ export default function LdFrameworks({ data }) {
           idPrefix="fw"
           listClassName="mt-2 flex-nowrap overflow-x-auto pb-1.5 [scrollbar-width:thin]"
           tabClassName="px-5"
-          panelClassName="px-8 py-7.5"
+          panelClassName="p-5 sm:p-7"
           items={items.map(({ id, name }) => ({ id, name }))}
           panels={items.map((item) => (
             <FrameworkPanel key={item.id} item={item} />

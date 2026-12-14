@@ -7,19 +7,7 @@ import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import { CtaButton } from "@/components/common/cta-button";
 
-/**
- * "Customized Skilling Solutions Tailored to Your Needs" — the navy band with
- * the heading, lede and an Enquire Now button on the left and a photo on the
- * right. Same band as the talent-assessment tool spotlight, but that one
- * carries a tool's use cases and an inline diagram; this one a photo and a
- * button, so it is its own section.
- *
- * `data`: `section_id`, `heading` (emphasis in `<span>`), `description`,
- * `cta` `{ label, href }`, `image` `{ src, alt, width, height }`.
- *
- * Design: government-employees-training-courses / training-for-universities
- * `[data-cmp="tool-spotlight"]` `.tsp`, `.tsp-g`, `.tsp-btn`, `.tsp-photo`.
- */
+
 export default function SectorSpotlight({ data }) {
   if (!data?.heading) return null;
 

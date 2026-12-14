@@ -8,21 +8,21 @@ import RichHeading from "@/components/common/rich-heading";
 import SvgOrImage from "@/components/common/svg-or-image";
 
 /**
-- The concept section shared across the talent-assessment family: a decorative
-- illustration beside the principles behind the method. The illustration is
-- chosen by `data.art` so each sub-page shows the right diagram — `behavior-map`
-- (default) for the pillar, `competency-grid` for assessment/development centers.
-- Server Component with inline SVG/markup illustrations (the established
-- pattern — see `organizational_development_consulting/shift-section.jsx`).
+ * The concept section shared across the talent-assessment family: a decorative
+ * illustration beside the principles behind the method. The illustration is
+ * chosen by `data.art` so each sub-page shows the right diagram — `behavior-map`
+ * (default) for the pillar, `competency-grid` for assessment/development centers.
+ * Server Component with inline SVG/markup illustrations (the established
+ * pattern — see `organizational_development_consulting/shift-section.jsx`).
  *
-- Design: `#concept`, `.ib`, `.ib-art`, `.ib-list`.
+ * Design: `#concept`, `.ib`, `.ib-art`, `.ib-list`.
  */
 
 /**
-- Example exercise × competency grid. All of it — column headers, row labels,
-- which cells are observed and the footer caption — comes from the content
-- record (`concept.grid`); nothing is hardcoded here, so each page supplies its
-- own. Renders nothing if the data is absent.
+ * Example exercise × competency grid. All of it — column headers, row labels,
+ * which cells are observed and the footer caption — comes from the content
+ * record (`concept.grid`); nothing is hardcoded here, so each page supplies its
+ * own. Renders nothing if the data is absent.
  */
 function CompetencyGrid({ grid }) {
   const columns = grid?.columns ?? [];
@@ -39,7 +39,7 @@ function CompetencyGrid({ grid }) {
           <Text
             as="span"
             key={col}
-            className="text-center font-body text-[11px] font-semibold leading-[1.2] text-ink"
+            className="text-center font-body text-[12px] font-semibold leading-[1.2] text-ink"
           >
             {col}
           </Text>
@@ -89,9 +89,9 @@ const MAP_POSITIONS = [
 ];
 
 /**
-- The behavior map illustration. Every label — the two axes, the four plotted
-- points and the caption — comes from `concept.map`; only the plot geometry is
-- fixed here. Renders nothing if the data is absent.
+ * The behavior map illustration. Every label — the two axes, the four plotted
+ * points and the caption — comes from `concept.map`; only the plot geometry is
+ * fixed here. Renders nothing if the data is absent.
  */
 function BehaviorMap({ map }) {
   if (!map?.nodes?.length) return null;
@@ -127,7 +127,7 @@ function BehaviorMap({ map }) {
       {map.caption ? (
         <>
           <rect x="120" y="356" width="220" height="34" rx="17" className="fill-navy" />
-          <text x="230" y="378" textAnchor="middle" className="fill-white font-display text-[13px] font-bold">{map.caption}</text>
+          <text x="230" y="378" textAnchor="middle" className="fill-white font-display text-[12px] font-bold">{map.caption}</text>
         </>
       ) : null}
     </svg>
@@ -142,7 +142,7 @@ export default function Concept({ data }) {
 
   return (
     <Section id={section_id} className="bg-paper-warm">
-      <Box className="mb-7 lg:mb-12 `max-w-190`">
+      <Box className="mb-7 lg:mb-12 max-w-190">
         <Reveal>
           <RichHeading heading={heading} emphasisClassName="font-normal" />
         </Reveal>
@@ -163,7 +163,7 @@ export default function Concept({ data }) {
           <Box
             as="figure"
             title={headingAlt}
-            className="m-0 max-[900px]:mx-auto `max-[900px]:max-w-105`"
+            className="m-0 max-[900px]:mx-auto max-[900px]:max-w-105"
           >
             {/* A page's own diagram from the CMS (`svg_image`) wins over the
                 built-in ones picked by `art` — inline SVG code or a webp URL. */}
@@ -186,11 +186,11 @@ export default function Concept({ data }) {
             const isLast = index === principles.length - 1;
             return (
               <Reveal as="li" key={item.title} delay={Math.min(index + 1, 4)}>
-                <Box className="flex gap-4.5 rounded-2xl border border-ink/12 bg-white px-6.5 py-6 max-[600px]:gap-3.5 max-[600px]:p-5">
+                <Box className="flex flex-col gap-3 rounded-2xl border border-ink/12 bg-white p-5 sm:flex-row sm:gap-4.5 sm:p-6">
                   <Box
                     as="span"
                     aria-hidden="true"
-                    className={`flex size-9 flex-none items-center justify-center rounded-full font-display text-[15px] font-bold ${
+                    className={`flex size-9 flex-none items-center justify-center rounded-full font-display text-[16px] font-bold ${
                       isLast ? "bg-lime text-navy" : "bg-navy text-lime"
                     }`}
                   >
@@ -203,7 +203,7 @@ export default function Concept({ data }) {
                     >
                       {item.title}
                     </Text>
-                    <Text as="p" className="text-[15px] leading-[1.6] text-ink-muted">
+                    <Text as="p" className="text-[16px] leading-[1.6] text-ink-muted">
                       {item.description}
                     </Text>
                   </Box>

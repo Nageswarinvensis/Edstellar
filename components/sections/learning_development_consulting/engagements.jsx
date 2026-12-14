@@ -25,8 +25,8 @@ export default function Engagements({ data }) {
       ctaCard.secondary_btn?.text);
 
   return (
-    <Section id="engagements" className="bg-paper py-16 lg:py-20">
-      <Box className="mx-auto max-w-225 px-4 sm:px-6">
+    <Section id="engagements" className="bg-paper">
+      <Box className="mx-auto max-w-225">
         {/* Header Block */}
         <Reveal>
           <Box className="mb-8 lg:mb-10 max-w-2xl">
