@@ -36,7 +36,7 @@ function Group({ id, icon: Icon, title, count, children }) {
         <Text as="h2" id={`${id}-h`} className="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">
           {title}
         </Text>
-        <Text as="span" className="font-mono text-[13px] text-ink-muted">{format(count)}</Text>
+        <Text as="span" className="font-mono text-[12px] text-ink-muted">{format(count)}</Text>
       </Box>
       {children}
     </Box>
@@ -65,10 +65,10 @@ function JumpChips({ groups }) {
         <a
           key={group.id}
           href={`#${group.id}`}
-          className="inline-flex items-center gap-2 rounded-full border border-ink/22 bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-navy transition-colors hover:border-navy"
+          className="inline-flex items-center gap-2 rounded-full border border-ink/22 bg-white px-3.5 py-1.5 text-[14px] font-semibold text-navy transition-colors hover:border-navy"
         >
           {group.title}
-          <Text as="span" className="rounded-full bg-lime px-1.5 py-0.5 font-mono text-[11px] leading-none font-medium text-navy">
+          <Text as="span" className="rounded-full bg-lime px-1.5 py-0.5 font-mono text-[12px] leading-none font-medium text-navy">
             {format(group.count)}
           </Text>
         </a>
@@ -124,7 +124,7 @@ export default function SearchPage({ results }) {
         <Text as="h1" className="mb-6 text-[clamp(30px,3.6vw,42px)] leading-[1.1] font-bold">
           {query ? <>Results for &ldquo;{query}&rdquo;</> : "What are you looking for?"}
         </Text>
-        <SiteSearch id="search-page-q" mobile defaultValue={query} className="max-w-[640px]" />
+        <SiteSearch id="search-page-q" mobile defaultValue={query} className="max-w-160" />
 
         <Box className="mt-6 flex flex-col gap-4">
           {query && total ? (
@@ -155,9 +155,9 @@ export default function SearchPage({ results }) {
                 {domains.map((hit) => (
                   <Box as="li" key={hit.href}>
                     <Link href={hit.href} className={CARD}>
-                      <Text as="span" className="text-[17px] leading-[1.3] font-bold tracking-[-0.01em] text-navy">{hit.label}</Text>
+                      <Text as="span" className="text-[16px] leading-[1.3] font-bold tracking-[-0.01em] text-navy">{hit.label}</Text>
                       <Text as="span" className="mt-1 text-[14px] text-ink-muted">{format(hit.count)} courses</Text>
-                      <Text as="span" className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-navy group-hover:underline group-hover:underline-offset-4">
+                      <Text as="span" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy group-hover:underline group-hover:underline-offset-4">
                         View all courses <ArrowRight size={14} aria-hidden="true" />
                       </Text>
                     </Link>
@@ -173,7 +173,7 @@ export default function SearchPage({ results }) {
                 {courses.map((hit) => (
                   <Box as="li" key={hit.href}>
                     <Link href={hit.href} prefetch={false} className={cn(CARD, "gap-2")}>
-                      <Text as="span" className="text-[15px] leading-[1.4] font-semibold text-navy group-hover:underline group-hover:underline-offset-4">{hit.label}</Text>
+                      <Text as="span" className="text-[16px] leading-[1.4] font-semibold text-navy group-hover:underline group-hover:underline-offset-4">{hit.label}</Text>
                       <Text as="span" className={cn(TAG, "mt-auto")}>{hit.domain}</Text>
                     </Link>
                   </Box>
@@ -201,9 +201,9 @@ export default function SearchPage({ results }) {
                   <Box as="li" key={hit.href}>
                     <Link href={hit.href} className={cn(CARD, "gap-1.5")}>
                       <Text as="span" className={TAG}>{hit.section}</Text>
-                      <Text as="span" className="mt-1 text-[15.5px] leading-[1.35] font-bold text-navy group-hover:underline group-hover:underline-offset-4">{hit.label}</Text>
+                      <Text as="span" className="mt-1 text-[16px] leading-[1.35] font-bold text-navy group-hover:underline group-hover:underline-offset-4">{hit.label}</Text>
                       {hit.description ? (
-                        <Text as="span" className="line-clamp-2 text-[13.5px] leading-[1.55] text-ink-muted">{hit.description}</Text>
+                        <Text as="span" className="line-clamp-2 text-[12px] leading-[1.55] text-ink-muted">{hit.description}</Text>
                       ) : null}
                     </Link>
                   </Box>
@@ -217,7 +217,7 @@ export default function SearchPage({ results }) {
               {strongPosts.length ? <ArticleList posts={strongPosts} /> : null}
               {otherPosts.length ? (
                 <>
-                  <Text as="p" className={cn("mb-3 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase", strongPosts.length && "mt-6")}>
+                  <Text as="p" className={cn("mb-3 font-mono text-[12px] tracking-[0.12em] text-ink-muted uppercase", strongPosts.length && "mt-6")}>
                     Also mentions &ldquo;{query}&rdquo;
                   </Text>
                   <ArticleList posts={otherPosts} />

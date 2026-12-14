@@ -229,7 +229,7 @@ export default function WhyUs({ id, data }) {
   return (
     <Section id={id ?? section_id} className="border-t border-ink/12 bg-paper">
       {/* Heading Block */}
-      <Box className="mb-11 max-w-[62ch]">
+      <Box className="mb-8 sm:mb-11 max-w-[62ch]">
         <Reveal>
           <RichHeading
             heading={heading}
@@ -256,8 +256,8 @@ export default function WhyUs({ id, data }) {
 
           return (
             <Reveal key={item.title} delay={Math.min((index % 3) + 1, 4)}>
-              <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-7">
-                <Box className="mb-4.5 flex size-11.5 items-center justify-center rounded-xl bg-lime-soft text-navy">
+              <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-5 sm:p-7">
+                <Box className="mb-4.5 flex size-11 items-center justify-center rounded-xl bg-lime-soft text-navy">
                   <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
                 </Box>
 
@@ -311,7 +311,7 @@ export default function WhyUs({ id, data }) {
       {/* Dark CTA band — only when the CMS sent `cta_banner` */}
       {bannerHeading ? (
         <Reveal>
-          <Box className="mx-auto mt-10 flex max-w-[1000px] flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[20px] bg-navy px-6 py-7 shadow-lift sm:mt-12 sm:px-[34px]">
+          <Box className="mx-auto mt-10 flex max-w-250 flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[20px] bg-navy px-6 py-7 shadow-lift sm:mt-12 sm:px-8.5">
             <Box className="max-w-[60ch]">
               <Text
                 as="p"

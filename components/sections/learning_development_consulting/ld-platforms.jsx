@@ -9,7 +9,7 @@ import LdPillTabs from "./ld-pill-tabs";
 function PlatformPanel({ item }) {
   return (
     <>
-      <Text as="p" className="mb-4.5 max-w-[70ch] text-[16px] leading-[1.5] text-ink">
+      <Text as="p" className="mb-4.5 max-w-[70ch] text-[16px] leading-normal text-ink">
         {item.intro}
       </Text>
 
@@ -86,7 +86,7 @@ export default function LdPlatforms({ data }) {
           idPrefix="pt"
           listClassName="mt-1.5 flex-wrap"
           tabClassName="px-5.5"
-          panelClassName="px-7.5 py-7"
+          panelClassName="p-5 sm:p-7"
           items={items.map(({ id, name }) => ({ id, name }))}
           panels={items.map((item) => (
             <PlatformPanel key={item.id} item={item} />

@@ -30,11 +30,7 @@ import Section from "@/components/ui/Section";
 import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 
-// Card icons, resolved from the CMS item's `icon` string. The CMS is not
-// consistent about casing — some pages send lucide PascalCase names
-// (`Target`, `ZoomIn`), others lowercase semantic keys (`change`, `dei`) — so
-// the lookup is lowercased and both styles map here. An unmapped or empty
-// value renders no icon square (the card still works without one).
+
 const serviceIcons = {
   target: Target,
   zoomin: ZoomIn,
@@ -75,7 +71,7 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
 
   return (
     <Section id={sectionId} className={`border-t border-ink/12 ${sectionBg}`}>
-      <Box className="mb-11 max-w-[62ch]">
+      <Box className="mb-8 sm:mb-11 max-w-[62ch]">
         <Reveal>
           {data.heading && (
             <Box className="[&_span]:italic [&_span]:font-serif [&_span]:font-normal">
@@ -101,55 +97,70 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
         >
           {data.items.map((item) => {
             const Icon = serviceIcons[(item.icon || "").trim().toLowerCase()];
+            const linkTitle = item.title
+              ? `Click Here to View ${item.title}`
+              : "Click Here to View";
+
             return (
-            <Box
-              key={item.title}
-              className="
-                flex h-full flex-col justify-between gap-3.5 rounded-[14px] border border-ink/12 bg-white p-5 lg:p-6.5
-                transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift
-                motion-reduce:hover:translate-y-0
-              "
-            >
-              <Box>
-                {Icon ? (
-                  <Box
-                    as="span"
-                    className="mb-4 grid size-11 place-items-center rounded-[12px] bg-lime/22 text-navy"
+              <Box
+                key={item.title}
+                className="
+                  flex h-full flex-col justify-between gap-3.5 rounded-[14px] border border-ink/12 bg-white p-5 sm:p-6.5
+                  transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift
+                  motion-reduce:hover:translate-y-0
+                "
+              >
+                <Box>
+                  {Icon ? (
+                    <Box
+                      as="span"
+                      className="mb-4 grid size-11 place-items-center rounded-[12px] bg-lime/22 text-navy"
+                    >
+                      <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                    </Box>
+                  ) : null}
+
+                  <Text
+                    as="h3"
+                    className="mb-2 text-[18px] leading-[1.3] tracking-[-0.01em]"
                   >
-                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                  </Box>
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        title={linkTitle}
+                        className="no-underline hover:text-navy focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      >
+                        {item.title}
+                      </Link>
+                    ) : (
+                      item.title
+                    )}
+                  </Text>
+                  <Text as="p" className="text-[16px] leading-[1.7] text-ink-muted">
+                    {item.description}
+                  </Text>
+                </Box>
+
+                {item.link && item.href ? (
+                  <Link
+                    href={item.href}
+                    title={linkTitle}
+                    className="
+                      group/go inline-flex w-fit items-center gap-1.5 font-body text-[14px] leading-[1.7] font-semibold text-navy
+                      underline-offset-4 hover:underline
+                      focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy
+                    "
+                  >
+                    {item.link}
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover/go:translate-x-0.5"
+                    />
+                  </Link>
                 ) : null}
-
-                <Text
-                  as="h3"
-                  className="mb-2 text-[18px] leading-[1.3] tracking-[-0.01em]"
-                >
-                  {item.title}
-                </Text>
-                <Text as="p" className="text-[16px] leading-[1.7] text-ink-muted">
-                  {item.description}
-                </Text>
               </Box>
-
-              {item.link && item.href ? (
-                <Link
-                  href={item.href}
-                  className="
-                    group/go inline-flex w-fit items-center gap-1.5 font-body text-[14px] leading-[1.7] font-semibold text-navy
-                    underline-offset-4 hover:underline
-                    focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy
-                  "
-                >
-                  {item.link}
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover/go:translate-x-0.5"
-                  />
-                </Link>
-              ) : null}
-            </Box>
             );
           })}
         </Box>

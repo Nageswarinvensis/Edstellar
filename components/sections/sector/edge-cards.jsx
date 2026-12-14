@@ -55,13 +55,13 @@ export default function EdgeCards({ data }) {
   const { section_id, heading, items } = data;
 
   return (
-    <Section id={section_id} className="bg-paper-warm">
+    <Section id={section_id} className="bg-paper">
       <SectionHead heading={heading} align="start" />
 
       <Box className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
           <Reveal key={item.title} delay={(index % 3) + 1} className="h-full">
-            <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-7 transition-[transform,box-shadow] duration-250 hover:-translate-y-1.25 hover:shadow-lift motion-reduce:hover:translate-y-0">
+            <Box className="flex h-full flex-col rounded-[14px] border border-ink/12 bg-white p-5 sm:p-7 transition-[transform,box-shadow] duration-250 hover:-translate-y-1.25 hover:shadow-lift motion-reduce:hover:translate-y-0">
               <Box
                 aria-hidden="true"
                 className="mb-4 flex size-10.5 items-center justify-center rounded-[11px] bg-lime-soft text-navy"

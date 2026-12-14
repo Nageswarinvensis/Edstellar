@@ -46,8 +46,8 @@ export default function TnaWhyEdstellar({ id, data }) {
 
           return (
             <Reveal key={item.title} delay={Math.min(index + 2, 4)}>
-              <Box className="h-full rounded-[14px] border border-ink/12 bg-white p-7 transition-[translate,box-shadow] duration-250 hover:-translate-y-[5px] hover:shadow-lift motion-reduce:hover:translate-y-0">
-                <Box className="mb-4 grid size-[42px] place-items-center rounded-[11px] bg-lime-soft text-navy">
+              <Box className="h-full rounded-[14px] border border-ink/12 bg-white p-5 sm:p-7 transition-[translate,box-shadow] duration-250 hover:-translate-y-1.25 hover:shadow-lift motion-reduce:hover:translate-y-0">
+                <Box className="mb-4 grid size-10 place-items-center rounded-[11px] bg-lime-soft text-navy">
                   <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
                 </Box>
 

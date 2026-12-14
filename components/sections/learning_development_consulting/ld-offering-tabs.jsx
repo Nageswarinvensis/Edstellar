@@ -109,7 +109,7 @@ export default function LdOfferingTabs({ items, panels }) {
                 >
                   {item.title}
                 </Text>
-                <Text as="span" className="text-[13px] leading-[1.5] text-ink-muted">
+                <Text as="span" className="text-[13px] leading-normal text-ink-muted">
                   {item.summary}
                 </Text>
               </Box>
@@ -118,7 +118,7 @@ export default function LdOfferingTabs({ items, panels }) {
         })}
       </Box>
 
-      <Box className="min-[901px]:sticky min-[901px]:top-[calc(90px_+_var(--mobile-toc-h,0px))]">
+      <Box className="min-[901px]:sticky min-[901px]:top-[calc(90px+var(--mobile-toc-h,0px))]">
         {items.map((item, index) => (
           <Box
             key={item.id}
@@ -127,7 +127,7 @@ export default function LdOfferingTabs({ items, panels }) {
             aria-labelledby={`oft-${item.id}`}
             tabIndex={0}
             hidden={index !== activeIndex}
-            className="flex min-h-105 flex-col gap-6 rounded-[14px] border border-ink/12 bg-white px-8 py-7.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy max-sm:px-5 max-sm:py-6 [&[hidden]]:hidden"
+            className="flex min-h-105 flex-col gap-6 rounded-[14px] border border-ink/12 bg-white px-8 py-7.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy p-5 sm:p-6.5 [[hidden]]:hidden"
           >
             {panels?.[index]}
           </Box>

@@ -17,7 +17,7 @@ export default function Maturity({ data }) {
 
   return (
     <Section id="maturity-model" className="bg-paper-warm">
-      <Box className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Box className="mx-auto max-w-7xl">
         <Reveal>
           <Box className="mb-8 md:mb-10 flex flex-col">
             {/* Heading with responsive max width */}

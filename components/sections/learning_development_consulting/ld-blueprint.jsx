@@ -33,7 +33,7 @@ export default function LdBlueprint({ data }) {
     <Section id={section_id} className="border-t border-ink/12 bg-paper">
       {/* 1. Inner centered container constrained to max-w-230 for the track */}
       <Box className="mx-auto max-w-230">
-        <Box className="mb-12 max-w-[62ch]">
+        <Box className="mb-8 sm:mb-12 max-w-[62ch]">
           <Reveal>
             <RichHeading
               heading={heading}
@@ -62,7 +62,7 @@ export default function LdBlueprint({ data }) {
                   {layer.number}
                 </Box>
 
-                <Box className="rounded-[14px] border border-ink/12 bg-white px-6 py-5 shadow-[0_1px_2px_rgba(10,22,40,0.04),0_14px_30px_-26px_rgba(10,22,40,0.4)]">
+                <Box className="rounded-[14px] border border-ink/12 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(10,22,40,0.04),0_14px_30px_-26px_rgba(10,22,40,0.4)]">
                   <Box className="flex flex-wrap items-baseline justify-between gap-4">
                     <Text
                       as="h3"
