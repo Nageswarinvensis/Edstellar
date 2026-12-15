@@ -9,10 +9,12 @@ import { SITE } from "@/lib/constants";
 import Section from "@/components/ui/Section";
 import Breadcrumbs from "@/components/common/breadcrumbs";
 import Box from "@/components/ui/Box";
-import BlogDetailAccordionInteractivity from "@/components/sections/blog/detail/blog-detail-accordion-interactivity";
-import BlogDetailWhatsNewInteractivity from "@/components/sections/blog/detail/blog-detail-whats-new-interactivity";
-import BlogDetailHighlightReveal from "@/components/sections/blog/detail/blog-detail-highlight-reveal";
-import BlogDetailGamesModal from "@/components/sections/blog/detail/blog-detail-games-modal";
+import {
+  BlogDetailAccordionInteractivity,
+  BlogDetailWhatsNewInteractivity,
+  BlogDetailHighlightReveal,
+  BlogDetailGamesModal,
+} from "@/components/sections/blog/detail/blog-detail-extras-lazy";
 import BlogDetailEnquiryPopup from "@/components/sections/blog/detail/blog-detail-enquiry-popup-lazy";
 import BlogDetailHero from "@/components/sections/blog/detail/blog-detail-hero";
 import BlogDetailAuthorCard from "@/components/sections/blog/detail/blog-detail-author-card";

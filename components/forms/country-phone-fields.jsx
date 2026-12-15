@@ -1,16 +1,39 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Controller } from "react-hook-form";
-import PhoneInput from "react-phone-input-2";
-import "react-phone-input-2/lib/style.css";
-import "./phone-flags.css";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { FormField, formInputClasses } from "@/components/common/form-field";
 import { cn } from "@/lib/utils";
 import { COUNTRIES, PHONE_LOCALIZATION, PREFERRED_COUNTRIES } from "@/lib/countries";
+
+/**
+ * The phone widget and its stylesheets load in a separate chunk after the
+ * page has painted (see `./phone-input.jsx`), so its ~41 KB of CSS is not
+ * render-blocking on every page. One shared request for every field on the
+ * page.
+ */
+let phoneInputPromise;
+function loadPhoneInput() {
+  phoneInputPromise ??= import("./phone-input").then((module) => module.default);
+  return phoneInputPromise;
+}
+
+function useLazyPhoneInput() {
+  const [PhoneInput, setPhoneInput] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadPhoneInput().then((Component) => {
+      if (live) setPhoneInput(() => Component);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return PhoneInput;
+}
 
 const COUNTRY_CODES = COUNTRIES.map((country) => country.iso2);
 const PRESERVE_ORDER = ["onlyCountries", "preferredCountries"];
@@ -90,8 +113,9 @@ export function phoneForSubmit(phone) {
  * whose own fields look different (the header's brief composer, the v2
  * course quote form).
  *
- * react-phone-input-2 is client-only and ships its own stylesheet, imported
- * here; Tailwind overrides need `!` (TASTE.md §7.2).
+ * react-phone-input-2 is client-only and ships its own stylesheet; both
+ * load lazily through `./phone-input.jsx`. Tailwind overrides need `!`
+ * (TASTE.md §7.2).
  */
 export default function CountryPhoneFields({
   form: { register, control, watch, setValue, errors },
@@ -109,6 +133,7 @@ export default function CountryPhoneFields({
   // React's ids look like `«R1a»`; keep only [A-Za-z0-9_-] so a checker that
   // matches `label[for]` with a plain selector still pairs label and input.
   const phoneId = `phone-${useId().replace(/[^\w-]/g, "")}`;
+  const PhoneInput = useLazyPhoneInput();
   // The ~235 country <option>s render only once the dropdown is first
   // touched: this field sits in up to three forms per course page, and the
   // full lists otherwise add ~700 elements to the initial HTML. Mounted on
@@ -119,6 +144,12 @@ export default function CountryPhoneFields({
   const selectedCountry = watch("country");
   const selectedIso =
     COUNTRIES.find((country) => country.name === watch("country"))?.iso2 || "us";
+
+  const phoneInputClass =
+    phoneInputClassName ??
+    (dark
+      ? "!h-auto !w-full !rounded-xl !border-paper/12 !bg-paper/5 !py-3.25 !pl-[4.25rem] !pr-3.5 !font-body !text-[14.5px] !leading-normal !text-paper focus:!border-lime focus:!bg-paper/8"
+      : "!h-auto !w-full !rounded-xl !border-ink/15 !bg-paper !py-3 !pl-[4.25rem] !pr-3.5 !text-[13.5px] !leading-normal !text-ink focus:!border-navy focus:!bg-white");
 
   function onPhoneChange(field, value, data) {
     field.onChange(value);
@@ -201,7 +232,24 @@ export default function CountryPhoneFields({
               name="phone"
               control={control}
               rules={{ validate: (value) => validPhone(value, watch("dialCode")) }}
-              render={({ field }) => (
+              render={({ field }) =>
+                !PhoneInput ? (
+                  // Until the widget's chunk arrives (a moment after first
+                  // paint): a plain input with the same classes, so the
+                  // field has its final size and look and nothing shifts.
+                  // `border` stands in for the library stylesheet's border
+                  // width, which the `!border-*` colour classes assume.
+                  <Box className="relative w-full">
+                    <input
+                      id={phoneId}
+                      type="tel"
+                      readOnly
+                      aria-busy="true"
+                      aria-label={dark ? phoneLabel : undefined}
+                      className={cn("border border-solid", phoneInputClass)}
+                    />
+                  </Box>
+                ) : (
                 <PhoneInput
                   country={selectedIso}
                   preferredCountries={PREFERRED_COUNTRIES}
@@ -256,12 +304,7 @@ export default function CountryPhoneFields({
                     dark &&
                       "[&_.flag-dropdown]:!border-r-paper/12 [&_.flag-dropdown.open_.selected-flag]:!bg-paper/10 [&_.selected-flag:hover]:!bg-paper/10 [&_.selected-flag:focus]:!bg-paper/10 [&_.selected-flag_.arrow]:!border-t-paper/70",
                   )}
-                  inputClass={
-                    phoneInputClassName ??
-                    (dark
-                      ? "!h-auto !w-full !rounded-xl !border-paper/12 !bg-paper/5 !py-3.25 !pl-[4.25rem] !pr-3.5 !font-body !text-[14.5px] !leading-normal !text-paper focus:!border-lime focus:!bg-paper/8"
-                      : "!h-auto !w-full !rounded-xl !border-ink/15 !bg-paper !py-3 !pl-[4.25rem] !pr-3.5 !text-[13.5px] !leading-normal !text-ink focus:!border-navy focus:!bg-white")
-                  }
+                  inputClass={phoneInputClass}
                   dropdownClass={cn(
                     // As wide as the input, no wider; the search box sits flush at the
                     // top so rows don't show above it while scrolling.
@@ -276,7 +319,8 @@ export default function CountryPhoneFields({
                     "[&_.no-entries-message]:!px-3.5 [&_.no-entries-message]:!py-2.5 [&_.no-entries-message]:!text-ink-muted",
                   )}
                 />
-              )}
+                )
+              }
             />
           </>
         ),
