@@ -32,6 +32,7 @@ import {
   StepDots,
   TeamSizeChoices,
 } from "@/components/forms/group-quote-parts";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 const SESSION_OPTIONS = ["2", "4", "8", "custom"];
 
@@ -86,6 +87,7 @@ export default function GroupQuoteWizard({
   initialMode = "one-time",
   initialTeamSize = "",
 }) {
+  const hydrated = useHydrated();
   const cardRef = useRef(null);
 
   // The current course is pre-selected and locked in the RFP builder (shown as
@@ -828,6 +830,7 @@ export default function GroupQuoteWizard({
 
             <Box
               as="form"
+              method="post"
               aria-label="Group quote request"
               noValidate
               onSubmit={handleContactSubmit(onContactSubmit)}
@@ -945,7 +948,7 @@ export default function GroupQuoteWizard({
                 <CtaButton
                   type="submit"
                   arrow
-                  disabled={contactSubmitting}
+                  disabled={!hydrated || contactSubmitting}
                   title="Click here to request your training quote"
                 >
                   {contactSubmitting ? "Submitting…" : "Request quote"}

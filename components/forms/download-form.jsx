@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 import CtaButton from "@/components/common/cta-button";
 import { submitCatalogDownload } from "@/lib/actions/submit-catalog-download";
 import { BROCHURE_THANK_YOU } from "@/lib/constants";
+import { useHydrated } from "@/components/forms/use-hydrated";
+import { SpamTrapFields } from "@/components/forms/spam-trap";
+import { ELAPSED_FIELD, HONEYPOT_FIELD } from "@/lib/leads/spam-trap";
 
 /**
  * The gated-download form — name / work email / company / phone in front of
@@ -49,6 +52,7 @@ export default function DownloadForm({
   formLabel = "Brochure download",
   compact = false,
 }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -93,7 +97,8 @@ export default function DownloadForm({
         // Which brochure this form unlocks; the server resolves it to the
         // link Zoho's thank-you email carries.
         brochureKey,
-        company_website: event.currentTarget.elements.company_website?.value ?? "",
+        [HONEYPOT_FIELD]: event.currentTarget.elements[HONEYPOT_FIELD]?.value ?? "",
+        [ELAPSED_FIELD]: event.currentTarget.elements[ELAPSED_FIELD]?.value ?? "",
         page: window.location.pathname,
         // For the Cliq alert only; Zoho's entry does not record it.
         thankYou,
@@ -122,7 +127,7 @@ export default function DownloadForm({
   }
 
   return (
-    <form noValidate onSubmit={submit} aria-label={formLabel}>
+    <form method="post" noValidate onSubmit={submit} aria-label={formLabel}>
       <Field
         id={`${idPrefix}-name`}
         label="Name"
@@ -176,15 +181,7 @@ export default function DownloadForm({
         className={compact ? "mt-4" : "mt-3"}
       />
 
-      <input
-        type="text"
-        name="company_website"
-        aria-label="Leave this field empty"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="hidden"
-      />
+      <SpamTrapFields />
 
       {error ? (
         <Text as="p" role="alert" className="mt-3 text-[12px] leading-[1.45] text-destructive">
@@ -192,7 +189,7 @@ export default function DownloadForm({
         </Text>
       ) : null}
 
-      <CtaButton type="submit" arrow block disabled={submitting} title={`Click here to ${lowerFirst(submitLabel)}`} className={compact ? "mt-4.5 py-2.5 text-[13px]" : "mt-3.5 py-3.5 text-[13px]"}>
+      <CtaButton type="submit" arrow block disabled={!hydrated || submitting} title={`Click here to ${lowerFirst(submitLabel)}`} className={compact ? "mt-4.5 py-2.5 text-[13px]" : "mt-3.5 py-3.5 text-[13px]"}>
         {submitting ? "Sending…" : submitLabel}
       </CtaButton>
     </form>
@@ -209,7 +206,7 @@ function Field({ id, label, type = "text", onChange, error, className, compact =
         htmlFor={id}
         className={compact ? "sr-only" : "mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted"}
       >
-        {label} <span className="text-destructive">*</span>
+        {label} <span aria-hidden="true" className="text-destructive">*</span>
       </label>
       <input
         id={id}

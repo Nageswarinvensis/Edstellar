@@ -12,6 +12,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN } from "@/lib/constants";
 import { submitPartnership } from "@/lib/actions/submit-partnership";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 /** A labelled `<select>` with a blank first option as its prompt. */
 function SelectField({ label, required, error, placeholder, options, registration }) {
@@ -61,6 +62,7 @@ export default function PartnerForm({
   id = "partner-form",
   thankYou,
 }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -110,6 +112,7 @@ export default function PartnerForm({
     <Box className="overflow-hidden rounded-[22px] border border-ink/12 bg-white shadow-[0_30px_70px_-50px_rgba(10,22,40,0.55)]">
       <Box
         as="form"
+        method="post"
         aria-label="Partner program application"
         id={id}
         noValidate
@@ -196,7 +199,7 @@ export default function PartnerForm({
         ) : null}
 
         <Box className="mt-6.5 flex justify-end border-t border-ink/12 pt-6">
-          <CtaButton type="submit" arrow disabled={isSubmitting} className="w-full min-[901px]:w-auto">
+          <CtaButton type="submit" arrow disabled={!hydrated || isSubmitting} className="w-full min-[901px]:w-auto">
             {isSubmitting ? "Submitting…" : submitLabel}
           </CtaButton>
         </Box>

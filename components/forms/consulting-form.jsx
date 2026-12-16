@@ -23,6 +23,7 @@ import {
   EMPLOYEES_IMPACTED,
   TIMELINES,
 } from "@/content/consulting-form";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 const groupByKey = Object.fromEntries(CONSULTING_GROUPS.map((group) => [group.key, group]));
 
@@ -119,6 +120,7 @@ function SelectField({ label, required, error, placeholder, options, registratio
  * `sla_note` — the same CMS fields LeadForm reads.
  */
 export default function ConsultingForm({ data, group, background = "navy", id = "apply", thankYou = "consulting" }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -203,7 +205,7 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
 
       <Reveal delay={2}>
         <Box className="overflow-hidden rounded-[22px] border border-ink/12 bg-white shadow-[0_30px_70px_-50px_rgba(10,22,40,0.55)]">
-          <Box as="form" aria-label="Consulting enquiry" noValidate onSubmit={handleSubmit(onSubmit)} className="px-4 py-7.5 sm:p-9 lg:p-13">
+          <Box as="form" method="post" aria-label="Consulting enquiry" noValidate onSubmit={handleSubmit(onSubmit)} className="px-4 py-7.5 sm:p-9 lg:p-13">
             <HoneypotField register={register} />
             <Box className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <FormField label="Full name" required error={errors.name?.message}>
@@ -340,7 +342,7 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
                   {data.sla_note}
                 </Text>
               ) : null}
-              <CtaButton type="submit" arrow disabled={isSubmitting} className="w-full sm:w-auto">
+              <CtaButton type="submit" arrow disabled={!hydrated || isSubmitting} className="w-full sm:w-auto">
                 {/* `Button_Label` is the site-pages CMS field; `submit_label` the local-content one. */}
                 {isSubmitting ? "Submitting…" : data.Button_Label || data.submit_label || "Submit"}
               </CtaButton>

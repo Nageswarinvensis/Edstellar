@@ -14,6 +14,7 @@ import {
   BlogDetailWhatsNewInteractivity,
   BlogDetailHighlightReveal,
   BlogDetailGamesModal,
+  BlogDetailGamesArticle,
 } from "@/components/sections/blog/detail/blog-detail-extras-lazy";
 import BlogDetailEnquiryPopup from "@/components/sections/blog/detail/blog-detail-enquiry-popup-lazy";
 import BlogDetailHero from "@/components/sections/blog/detail/blog-detail-hero";
@@ -124,6 +125,13 @@ const LAYOUT_VARIANT_CSS = {
   // `.fs-modal { display: none }` would never reach the modal element.
   Games: scopeToBlogContent(readBlogContentCss("Games.css"), [".blog-games-modal"]),
 };
+
+/**
+ * New-format games blogs wrap their body in `.games-article`. Their styles
+ * load beside Games.css (which keeps styling the older games blogs), picked
+ * by that wrapper rather than by layout_variant.
+ */
+const GAMES_ARTICLE_CSS = scopeToBlogContent(readBlogContentCss("GamesArticle.css"));
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -317,6 +325,10 @@ export default async function BlogPostPage({ params }) {
               />
             )}
 
+            {post.styleBlocks.includes("gamesArticle") && (
+              <style dangerouslySetInnerHTML={{ __html: GAMES_ARTICLE_CSS }} />
+            )}
+
             {post.scopedStyle && (
               <style
                 dangerouslySetInnerHTML={{
@@ -387,6 +399,8 @@ export default async function BlogPostPage({ params }) {
           <BlogDetailGamesModal />
         </Box>
       )}
+
+      {post.styleBlocks.includes("gamesArticle") && <BlogDetailGamesArticle />}
 
       {/* Only posts in a `popup_form: "yes"` category whose body has the
           popup CTA render the drawer — and download its JS. */}

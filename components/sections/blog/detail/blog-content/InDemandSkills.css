@@ -433,33 +433,8 @@
    E · Insight / expert quote — .insight / .insight-icon / .ename
    -------------------------------------------------------------------------- */
 
-.insight {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--lime);
-  border-radius: 16px;
-  padding: 24px 26px;
-  margin: 28px 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--muted);
-}
 
-.expert-label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
 
-.expert-label svg {
-  width: 20px;
-  height: 20px;
-}
 
 .insight-icon {
   width: 42px;
@@ -473,16 +448,6 @@
   flex-shrink: 0;
 }
 
-.insight .ename {
-  margin-bottom: 0 !important;
-  font-family: var(--mono);
-  font-style: normal;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--lime-ink);
-}
 
 .author-del {
   margin-bottom: 0 !important;

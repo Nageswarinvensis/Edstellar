@@ -34,3 +34,10 @@ export const BlogDetailHighlightReveal = dynamic(
 export const BlogDetailGamesModal = dynamic(
   () => import("@/components/sections/blog/detail/blog-detail-games-modal"),
 );
+
+// New-format games blogs (`.games-article` bodies). Listeners only, like the
+// first three, so no server render.
+export const BlogDetailGamesArticle = dynamic(
+  () => import("@/components/sections/blog/detail/blog-detail-games-article"),
+  { ssr: false },
+);

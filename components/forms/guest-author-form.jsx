@@ -11,7 +11,8 @@ import { FormField, formInputClasses } from "@/components/common/form-field";
 import { HoneypotField } from "@/components/forms/country-phone-fields";
 import { submitGuestAuthor } from "@/lib/actions/submit-guest-author";
 import { cn } from "@/lib/utils";
-import { EMAIL_PATTERN } from "@/lib/constants";
+import { EMAIL_PATTERN, LINKEDIN_PROFILE_MESSAGE, LINKEDIN_PROFILE_PATTERN } from "@/lib/constants";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 /**
  * Guest-author pitch form on `/become-a-guest-author`: name, email, LinkedIn,
@@ -26,6 +27,7 @@ import { EMAIL_PATTERN } from "@/lib/constants";
  * Design: become-a-guest-author `#author-form`, `.form-card`, `.field`.
  */
 export default function GuestAuthorForm({ data, thankYou = "become-a-guest-author" }) {
+  const hydrated = useHydrated();
   const {
     register,
     handleSubmit,
@@ -69,7 +71,7 @@ export default function GuestAuthorForm({ data, thankYou = "become-a-guest-autho
         Fields marked <Text as="span" className="text-red-600">*</Text> are required
       </Text>
 
-      <Box as="form" aria-label="Guest author pitch" noValidate onSubmit={handleSubmit(onSubmit)} className="relative flex flex-col gap-6">
+      <Box as="form" method="post" aria-label="Guest author pitch" noValidate onSubmit={handleSubmit(onSubmit)} className="relative flex flex-col gap-6">
         <HoneypotField register={register} />
 
         <FormField label="Full name" required error={errors.name?.message}>
@@ -97,7 +99,11 @@ export default function GuestAuthorForm({ data, thankYou = "become-a-guest-autho
 
         <FormField label="LinkedIn profile" required error={errors.linkedin?.message}>
           <input
-            {...register("linkedin", { required: "Please enter your LinkedIn profile URL." })}
+            {...register("linkedin", {
+              required: "Please enter your LinkedIn profile URL.",
+              setValueAs: (value) => value.trim(),
+              pattern: { value: LINKEDIN_PROFILE_PATTERN, message: LINKEDIN_PROFILE_MESSAGE },
+            })}
             type="url"
             autoComplete="url"
             placeholder="https://www.linkedin.com/in/..."
@@ -133,7 +139,7 @@ export default function GuestAuthorForm({ data, thankYou = "become-a-guest-autho
         ) : null}
 
         <Box>
-          <CtaButton type="submit" color="lime" block disabled={isSubmitting}>
+          <CtaButton type="submit" color="lime" block disabled={!hydrated || isSubmitting}>
             {isSubmitting ? "Submitting…" : data.submit_label}
           </CtaButton>
           {data.note ? (

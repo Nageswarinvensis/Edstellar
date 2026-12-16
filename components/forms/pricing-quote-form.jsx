@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN } from "@/lib/constants";
 import { submitEnquiry } from "@/lib/actions/submit-enquiry";
 import { PRICING_ENQUIRE_EVENT } from "@/components/sections/pricing/pricing-plans";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 const inputClasses =
   "w-full min-w-0 rounded-xl border border-paper/12 bg-paper/5 px-3.5 py-3.25 font-body text-[14.5px] text-paper outline-none transition-colors placeholder:text-paper/50 focus:border-lime focus:bg-paper/8 aria-invalid:border-red-400";
@@ -34,10 +35,10 @@ function WithPlaceholders({ text }) {
   );
 }
 
-function FieldError({ error }) {
+function FieldError({ error, id }) {
   if (!error) return null;
   return (
-    <Text as="span" role="alert" className="mt-1 block text-[12px] leading-[1.4] text-red-300">
+    <Text as="span" id={id} role="alert" className="mt-1 block text-[12px] leading-[1.4] text-red-300">
       {error.message}
     </Text>
   );
@@ -67,6 +68,12 @@ function FieldError({ error }) {
  * Design: corporate-training-pricing-v2 `.quote`, `.ask`.
  */
 export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
+  const hydrated = useHydrated();
+  // The card has no visible labels (placeholders and `aria-label`s), so each
+  // required field says so with `aria-required` and points at its error.
+  const uid = useId().replace(/[^\w-]/g, "");
+  const errorId = (name) => `pricing-${uid}-${name}-error`;
+  const describedBy = (name) => (errors[name] ? errorId(name) : undefined);
   const {
     register,
     control,
@@ -157,7 +164,7 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
       ) : null}
 
 
-      <Box as="form" aria-label="Pricing quote request" noValidate onSubmit={handleSubmit(onSubmit)} className="relative grid gap-3">
+      <Box as="form" method="post" aria-label="Pricing quote request" noValidate onSubmit={handleSubmit(onSubmit)} className="relative grid gap-3">
         <HoneypotField register={register} />
         <Box>
           <input
@@ -166,10 +173,12 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
             autoComplete="name"
             placeholder="Enter your Name*"
             aria-label="Name"
+            aria-required="true"
+            aria-describedby={describedBy("name")}
             aria-invalid={Boolean(errors.name)}
             className={inputClasses}
           />
-          <FieldError error={errors.name} />
+          <FieldError error={errors.name} id={errorId("name")} />
         </Box>
 
         <Box>
@@ -182,10 +191,12 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
             autoComplete="email"
             placeholder="Enter your Work Email*"
             aria-label="Work Email"
+            aria-required="true"
+            aria-describedby={describedBy("email")}
             aria-invalid={Boolean(errors.email)}
             className={inputClasses}
           />
-          <FieldError error={errors.email} />
+          <FieldError error={errors.email} id={errorId("email")} />
         </Box>
 
         <Box>
@@ -195,10 +206,12 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
             autoComplete="organization"
             placeholder="Enter your Company Name*"
             aria-label="Company Name"
+            aria-required="true"
+            aria-describedby={describedBy("company")}
             aria-invalid={Boolean(errors.company)}
             className={inputClasses}
           />
-          <FieldError error={errors.company} />
+          <FieldError error={errors.company} id={errorId("company")} />
         </Box>
 
         <Box>
@@ -208,10 +221,12 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
             autoComplete="organization-title"
             placeholder="Enter your Job Title*"
             aria-label="Job Title"
+            aria-required="true"
+            aria-describedby={describedBy("jobTitle")}
             aria-invalid={Boolean(errors.jobTitle)}
             className={inputClasses}
           />
-          <FieldError error={errors.jobTitle} />
+          <FieldError error={errors.jobTitle} id={errorId("jobTitle")} />
         </Box>
 
         <CountryPhoneFields form={{ register, control, watch, setValue, errors }} dark />
@@ -229,7 +244,7 @@ export default function PricingQuoteForm({ data, thankYou = "pricing" }) {
           </Text>
         ) : null}
 
-        <CtaButton type="submit" color="lime" block arrow disabled={isSubmitting} className="mt-1.5">
+        <CtaButton type="submit" color="lime" block arrow disabled={!hydrated || isSubmitting} className="mt-1.5">
           {isSubmitting ? "Submitting…" : data.submit_label}
         </CtaButton>
       </Box>

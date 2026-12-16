@@ -11,6 +11,8 @@ import { submitGlobalNavigation } from "@/lib/actions/submit-global-navigation";
 import { EMAIL_PATTERN } from "@/lib/constants";
 import { BRIEF } from "@/lib/nav-data";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/components/forms/use-hydrated";
+import { ELAPSED_FIELD, HONEYPOT_FIELD } from "@/lib/leads/spam-trap";
 
 /** The three sentence blanks, in order: "We need {service} for {who} in {where}." */
 const SLOTS = ["service", "who", "where"];
@@ -38,9 +40,9 @@ function Tick({ show }) {
 }
 
 /** A field's error line, under it. */
-function FieldError({ message }) {
+function FieldError({ message, id }) {
   return message ? (
-    <Text as="span" role="alert" className="mt-1.25 block text-[13px] text-[#FFB4AB]">
+    <Text as="span" id={id} role="alert" className="mt-1.25 block text-[13px] text-[#FFB4AB]">
       {message}
     </Text>
   ) : null;
@@ -59,6 +61,7 @@ function FieldError({ message }) {
  * `.bf-list`, `.bf-next`, `.bf-sent`.
  */
 export default function BriefBuilder({ data, thankYou = "catalog-build-your-brief" }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [choice, setChoice] = useState({ service: "", who: "", where: "" });
   const [openSlot, setOpenSlot] = useState(null);
@@ -141,7 +144,8 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
         briefWho: optionLabel("who", choice.who),
         briefWhere: optionLabel("where", choice.where),
         message: values.requirements.trim(),
-        company_website: values.company_website ?? "",
+        [HONEYPOT_FIELD]: values[HONEYPOT_FIELD] ?? "",
+        [ELAPSED_FIELD]: values[ELAPSED_FIELD] ?? "",
         page: window.location.pathname,
         // For the Cliq alert only; Zoho's entry does not record it.
         thankYou,
@@ -249,7 +253,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
         </Box>
       ) : null}
 
-      <Box as="form" aria-label="Build your brief" noValidate onSubmit={handleSubmit(onSubmit, onInvalid)} className="relative">
+      <Box as="form" method="post" aria-label="Build your brief" noValidate onSubmit={handleSubmit(onSubmit, onInvalid)} className="relative">
         {alert ? (
           <Text as="p" role="alert" className="mt-4 rounded-[10px] border border-[#FF8A80]/45 bg-[#FF8A80]/8 px-3 py-2.5 text-[13px] leading-normal text-[#FFB4AB]">
             {alert}
@@ -268,19 +272,19 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
             id="brief-needs"
             rows={4}
             maxLength={2000}
-            aria-describedby="brief-needs-hint"
+            aria-describedby={errors.requirements ? "brief-needs-hint brief-needs-error" : "brief-needs-hint"}
             aria-invalid={Boolean(errors.requirements)}
             {...register("requirements")}
             className={cn(INPUT, "block min-h-24 resize-y leading-normal")}
           />
-          <FieldError message={errors.requirements?.message} />
+          <FieldError message={errors.requirements?.message} id="brief-needs-error" />
         </Box>
 
         <Box className="mt-5 grid gap-2.5 border-t border-paper/14 pt-5">
           <Box>
             <label htmlFor="brief-name" className={LABEL}>Full name</label>
-            <input id="brief-name" type="text" autoComplete="name" aria-invalid={Boolean(errors.name)} {...register("name", { required: "Enter your full name." })} className={INPUT} />
-            <FieldError message={errors.name?.message} />
+            <input id="brief-name" type="text" autoComplete="name" aria-required="true" aria-describedby={errors.name ? "brief-name-error" : undefined} aria-invalid={Boolean(errors.name)} {...register("name", { required: "Enter your full name." })} className={INPUT} />
+            <FieldError message={errors.name?.message} id="brief-name-error" />
           </Box>
           <Box>
             <label htmlFor="brief-email" className={LABEL}>Work email</label>
@@ -289,19 +293,19 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
               type="email"
               inputMode="email"
               autoComplete="email"
-              aria-invalid={Boolean(errors.email)}
+              aria-required="true" aria-describedby={errors.email ? "brief-email-error" : undefined} aria-invalid={Boolean(errors.email)}
               {...register("email", {
                 required: "Enter your work email.",
                 pattern: { value: EMAIL_PATTERN, message: "Enter an email address like name@company.com." },
               })}
               className={INPUT}
             />
-            <FieldError message={errors.email?.message} />
+            <FieldError message={errors.email?.message} id="brief-email-error" />
           </Box>
           <Box>
             <label htmlFor="brief-company" className={LABEL}>Organization</label>
-            <input id="brief-company" type="text" autoComplete="organization" aria-invalid={Boolean(errors.company)} {...register("company", { required: "Enter your organization's name." })} className={INPUT} />
-            <FieldError message={errors.company?.message} />
+            <input id="brief-company" type="text" autoComplete="organization" aria-required="true" aria-describedby={errors.company ? "brief-company-error" : undefined} aria-invalid={Boolean(errors.company)} {...register("company", { required: "Enter your organization's name." })} className={INPUT} />
+            <FieldError message={errors.company?.message} id="brief-company-error" />
           </Box>
           <CountryPhoneFields form={{ register, control, watch, setValue, errors }} phoneLabel="Phone" dark labelled country={false} />
 
@@ -312,7 +316,7 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
           <Box className="mt-1.5 flex flex-wrap items-center gap-3.5">
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={!hydrated || isSubmitting}
               title="Click here to send your brief"
               className="min-h-11 cursor-pointer rounded-full bg-paper px-5.5 py-2.5 font-body text-[14px] leading-none font-bold text-navy transition-shadow hover:shadow-[0_10px_24px_-12px_rgba(250,250,247,0.5)] disabled:cursor-progress disabled:opacity-70"
             >

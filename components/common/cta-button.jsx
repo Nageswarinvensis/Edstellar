@@ -1,4 +1,4 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { cloneElement } from "react";
 import { cva } from "class-variance-authority";
 import { ArrowRight } from "lucide-react";
 
@@ -17,9 +17,10 @@ import { cn } from "@/lib/utils";
  * e.g. for CTAs that sit on a dark background) — `ghost` stays ink-on-transparent
  * regardless, since nothing in the designs needs a colored ghost button yet.
  *
- * To render as a link, use Base UI's `render` prop — there is no `asChild` in
- * Base UI:
+ * To render as a link, pass the link element as `render` (there is no
+ * `asChild`); it renders as that plain link, never with `role="button"`:
  *   <CtaButton render={<Link href="/contact" />}>Talk to us</CtaButton>
+ * Without `render` it is a native `<button>` (`type="button"` unless given).
  */
 /** The bordered, transparent "ghost" pill — shared by the `ghost`, `secondary`
  * and `outline` variant names (the designs have one bordered button; the CMS
@@ -89,23 +90,35 @@ function CtaButton({
   title,
   ...props
 }) {
-  return (
-    <ButtonPrimitive
-      data-slot="cta-button"
-      render={render}
-      nativeButton={!render}
-      title={title}
-      className={cn(
-        ctaButtonVariants({ variant, color, size, block }),
-        className,
-      )}
-      {...props}
-    >
+  const classes = cn(ctaButtonVariants({ variant, color, size, block }), className);
+  const content = (
+    <>
       {children}
       {arrow ? (
         <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
       ) : null}
-    </ButtonPrimitive>
+    </>
+  );
+
+  // A link (`render={<Link href="…" />}` or `<a>`) stays a plain link: no
+  // `role="button"` or `tabindex`, which would make screen readers call it a
+  // button and Space would not follow it. Its own props win over ours, its
+  // classes are added to ours.
+  if (render) {
+    return cloneElement(render, {
+      "data-slot": "cta-button",
+      title,
+      ...props,
+      ...render.props,
+      className: cn(classes, render.props.className),
+      children: content,
+    });
+  }
+
+  return (
+    <button type="button" data-slot="cta-button" title={title} {...props} className={classes}>
+      {content}
+    </button>
   );
 }
 

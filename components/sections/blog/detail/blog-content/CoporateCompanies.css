@@ -449,21 +449,6 @@
    G · Insight / expert quote card — .insight / .insight-icon / .ename
    -------------------------------------------------------------------------- */
 
-.insight {
-  display: flex;
-  gap: 18px;
-  background: var(--paper-warm);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--lime);
-  border-radius: 16px;
-  padding: 24px 26px;
-  margin: 24px 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--muted);
-}
 
 .insight-icon {
   width: 42px;
@@ -478,22 +463,17 @@
   font-size: 18px;
 }
 
-.insight .ename {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-style: normal;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--lime-ink);
+
+/* the card itself is the default .insight (Global.css); a card with an
+   .insight-icon puts the icon beside the text */
+.insight:has(.insight-icon) {
+  flex-direction: row;
+  gap: 18px;
 }
 
 @media (max-width: 640px) {
-  .insight {
+  .insight:has(.insight-icon) {
     flex-direction: column;
-    padding: 20px;
     gap: 14px;
   }
 }

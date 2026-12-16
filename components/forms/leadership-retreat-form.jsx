@@ -15,6 +15,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { submitRetreat } from "@/lib/actions/submit-retreat";
 import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN, FREE_MAIL_DOMAINS } from "@/lib/constants";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 /**
  * Leadership Retreats' "Request an invitation" form — name, work email,
@@ -27,6 +28,7 @@ import { EMAIL_PATTERN, FREE_MAIL_DOMAINS } from "@/lib/constants";
  * Design: leadership-retreats `.contact`, `#leadForm`.
  */
 export default function LeadershipRetreatForm({ data, id = "contact", thankYou = "request-invite" }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -87,6 +89,7 @@ export default function LeadershipRetreatForm({ data, id = "contact", thankYou =
       <Reveal delay={1} className="mx-auto max-w-240">
         <Box
           as="form"
+          method="post"
           aria-label="Leadership retreat request"
           noValidate
           onSubmit={handleSubmit(onSubmit)}
@@ -184,7 +187,7 @@ export default function LeadershipRetreatForm({ data, id = "contact", thankYou =
             <Text as="p" className="max-w-[44ch] text-[13px] leading-normal">
               {data.sla_note}
             </Text>
-            <CtaButton type="submit" arrow disabled={isSubmitting} className="w-full text-gold sm:w-auto">
+            <CtaButton type="submit" arrow disabled={!hydrated || isSubmitting} className="w-full text-gold sm:w-auto">
               {isSubmitting ? "Sending…" : data.submit_label}
             </CtaButton>
           </Box>

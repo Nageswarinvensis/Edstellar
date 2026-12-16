@@ -5,9 +5,10 @@ import { Controller } from "react-hook-form";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
-import { FormField, formInputClasses } from "@/components/common/form-field";
+import { FormField, fieldErrorId, formInputClasses } from "@/components/common/form-field";
 import { cn } from "@/lib/utils";
 import { COUNTRIES, PHONE_LOCALIZATION, PREFERRED_COUNTRIES } from "@/lib/countries";
+import { guessVisitorCountry } from "@/components/forms/visitor-country";
 
 /**
  * The phone widget and its stylesheets load in a separate chunk after the
@@ -54,7 +55,7 @@ const darkInputClasses =
  * no visible label (the control carries an `aria-label`) and the error below
  * the field, as the pricing card's other fields do.
  */
-function Field({ dark, labelled, label, error, inputId, className, children }) {
+function Field({ dark, labelled, label, error, inputId, errorFor, className, children }) {
   if (!dark) {
     return (
       <FormField label={label} required error={error} htmlFor={inputId} className={className}>
@@ -71,7 +72,7 @@ function Field({ dark, labelled, label, error, inputId, className, children }) {
       ) : null}
       {children}
       {error ? (
-        <Text as="span" role="alert" className="mt-1 block text-[12px] leading-[1.4] text-red-300">
+        <Text as="span" id={inputId || errorFor ? fieldErrorId(inputId || errorFor) : undefined} role="alert" className="mt-1 block text-[12px] leading-[1.4] text-red-300">
           {error}
         </Text>
       ) : null}
@@ -132,7 +133,9 @@ export default function CountryPhoneFields({
 }) {
   // React's ids look like `«R1a»`; keep only [A-Za-z0-9_-] so a checker that
   // matches `label[for]` with a plain selector still pairs label and input.
-  const phoneId = `phone-${useId().replace(/[^\w-]/g, "")}`;
+  const uid = useId().replace(/[^\w-]/g, "");
+  const phoneId = `phone-${uid}`;
+  const countryId = `country-${uid}`;
   const PhoneInput = useLazyPhoneInput();
   // The ~235 country <option>s render only once the dropdown is first
   // touched: this field sits in up to three forms per course page, and the
@@ -142,8 +145,40 @@ export default function CountryPhoneFields({
   const [listMounted, setListMounted] = useState(false);
   const mountList = () => setListMounted(true);
   const selectedCountry = watch("country");
+  // The visitor's country when it is one of the five preferred countries
+  // (US, UK, India, Australia, Canada), from the time zone, else the browser
+  // language; worked out after hydration so server and client first render
+  // agree. The US until then, and for a visitor anywhere else. Only a default: a country the
+  // visitor picks (dropdown or flag) always wins, and the Country dropdown
+  // itself stays unselected for them to choose.
+  const [guessedIso, setGuessedIso] = useState(null);
+  useEffect(() => {
+    const guess = guessVisitorCountry(PREFERRED_COUNTRIES);
+    if (!guess) return;
+    setGuessedIso(guess);
+    // The dial code goes with the flag until the visitor types or picks.
+    if (!watch("phone") && !watch("country")) {
+      const dial = COUNTRIES.find((country) => country.iso2 === guess)?.dialCode.replace(/\D/g, "");
+      if (dial) setValue("dialCode", dial);
+    }
+    // Once, on mount: `watch`/`setValue` are stable form methods.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const selectedIso =
-    COUNTRIES.find((country) => country.name === watch("country"))?.iso2 || "us";
+    COUNTRIES.find((country) => country.name === selectedCountry)?.iso2 || guessedIso || "us";
+
+  // The flag button is the library's own `<div role="button">` with only a
+  // `title` (no prop to name it); give it an accessible name that says what
+  // it does and which code is chosen, kept in step with the country.
+  useEffect(() => {
+    const button = document.getElementById(phoneId)?.parentElement?.querySelector(".selected-flag");
+    if (!button) return;
+    const current = COUNTRIES.find((country) => country.iso2 === selectedIso);
+    button.setAttribute(
+      "aria-label",
+      current ? `Phone country code: ${current.name} ${current.dialCode}. Change country` : "Phone country code. Change country",
+    );
+  });
 
   const phoneInputClass =
     phoneInputClassName ??
@@ -169,12 +204,18 @@ export default function CountryPhoneFields({
         ? phoneField({
         label: "Country",
         error: errors.country?.message,
+        errorFor: countryId,
         className: countryClassName,
         children: (
         <select
           {...register("country", { required: "Please select your country." })}
           autoComplete="country-name"
-          aria-label="Country"
+          // Named by its visible label (FormField) where there is one; only
+          // the dark card and custom wrappers, with no visible label, need this.
+          aria-label={dark || renderField ? "Country" : undefined}
+          aria-required="true"
+          id={countryId}
+          aria-describedby={errors.country && !renderField ? fieldErrorId(countryId) : undefined}
           aria-invalid={Boolean(errors.country)}
           onPointerDown={mountList}
           onKeyDown={mountList}
@@ -246,6 +287,7 @@ export default function CountryPhoneFields({
                       readOnly
                       aria-busy="true"
                       aria-label={dark ? phoneLabel : undefined}
+                      aria-required="true"
                       className={cn("border border-solid", phoneInputClass)}
                     />
                   </Box>
@@ -289,7 +331,11 @@ export default function CountryPhoneFields({
                     ref: field.ref,
                     autoComplete: "tel",
                     "aria-label": dark ? phoneLabel : undefined,
+                    "aria-required": "true",
                     "aria-invalid": Boolean(errors.phone),
+                    // The error message under the field (FormField or the
+                    // dark wrapper); a custom `renderField` has its own.
+                    "aria-describedby": errors.phone && !renderField ? fieldErrorId(phoneId) : undefined,
                   }}
                   containerClass={cn(
                     // A size container, so the flag list (positioned inside
@@ -329,18 +375,6 @@ export default function CountryPhoneFields({
   );
 }
 
-/** The honeypot (TASTE.md §7.1): off-screen and out of the tab order, so only
- * a bot fills it — the lead pipeline then drops the submission. */
-export function HoneypotField({ register }) {
-  return (
-    <input
-      {...register("company_website")}
-      type="text"
-      aria-label="Leave this field empty"
-      tabIndex={-1}
-      autoComplete="off"
-      aria-hidden="true"
-      className="absolute left-[-9999px] size-px opacity-0"
-    />
-  );
-}
+/** The spam trap (TASTE.md §7.1): the honeypot and the time-to-submit field
+ * (`./spam-trap.jsx`), under the name the lead forms already import. */
+export { SpamTrapFields as HoneypotField } from "@/components/forms/spam-trap";

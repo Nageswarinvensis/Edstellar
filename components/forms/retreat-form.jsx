@@ -16,6 +16,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { submitEnquiry } from "@/lib/actions/submit-enquiry";
 import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN, FREE_MAIL_DOMAINS } from "@/lib/constants";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 /**
  * The short navy lead form — name, work email, company, title, country,
@@ -42,6 +43,7 @@ export default function RetreatForm({
   accent = "gold",
   split = false,
 }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -158,6 +160,7 @@ export default function RetreatForm({
         <Reveal delay={1} className={split ? "w-full" : "mx-auto max-w-240"}>
           <Box
             as="form"
+            method="post"
             aria-label="Training enquiry"
             noValidate
             onSubmit={handleSubmit(onSubmit)}
@@ -283,7 +286,7 @@ export default function RetreatForm({
               <CtaButton
                 type="submit"
                 arrow
-                disabled={isSubmitting}
+                disabled={!hydrated || isSubmitting}
                 title={data.submit_title}
                 className={cn("w-full sm:w-auto", ACCENT[accent])}
               >

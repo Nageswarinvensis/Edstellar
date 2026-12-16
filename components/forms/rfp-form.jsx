@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { cloneElement, isValidElement, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Check, ChevronDown, FileText, X } from "lucide-react";
@@ -13,6 +13,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { submitRfp } from "@/lib/actions/submit-rfp";
 import { EMAIL_PATTERN, FREE_MAIL_DOMAINS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 const ACCEPT = [".pdf", ".docx", ".xlsx"];
 const INPUT =
@@ -20,19 +21,32 @@ const INPUT =
 
 const pad = (n) => String(n).padStart(2, "0");
 
+/**
+ * A labelled field. The control (`children`, one element) is told it is
+ * required unless the field is `optional`, and pointed at its error — or
+ * its hint while there is no error — with `aria-describedby`.
+ */
 function Field({ id, label, optional, hint, error, className, children }) {
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const control = isValidElement(children)
+    ? cloneElement(children, {
+        "aria-required": optional ? undefined : "true",
+        "aria-describedby": error ? errorId : hint ? hintId : undefined,
+      })
+    : children;
   return (
     <Box className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={id} className="text-[14.5px] font-semibold text-ink">
         {label} {optional ? <Text as="span" className="text-[14px] font-normal text-ink-muted">(optional)</Text> : null}
       </label>
-      {children}
+      {control}
       {error ? (
-        <Text as="span" role="alert" className="text-[12.5px] text-red-600">
+        <Text as="span" id={errorId} role="alert" className="text-[12.5px] text-red-600">
           {error}
         </Text>
       ) : hint ? (
-        <Text as="span" className="text-[12.5px] text-ink-muted">
+        <Text as="span" id={hintId} className="text-[12.5px] text-ink-muted">
           {hint}
         </Text>
       ) : null}
@@ -40,10 +54,10 @@ function Field({ id, label, optional, hint, error, className, children }) {
   );
 }
 
-function Select({ id, registration, placeholder, options, invalid }) {
+function Select({ id, registration, placeholder, options, invalid, ...aria }) {
   return (
     <Box className="relative">
-      <select id={id} {...registration} defaultValue="" aria-invalid={invalid} className={cn(INPUT, "cursor-pointer appearance-none pr-10")}>
+      <select id={id} {...registration} {...aria} defaultValue="" aria-invalid={invalid} className={cn(INPUT, "cursor-pointer appearance-none pr-10")}>
         <option value="">{placeholder}</option>
         {options.map((option) => (
           <option key={option}>{option}</option>
@@ -58,7 +72,8 @@ function Select({ id, registration, placeholder, options, invalid }) {
 function Pill({ type, registration, value, label }) {
   return (
     <label className="cursor-pointer">
-      <input type={type} value={value} {...registration} aria-label={label} className="peer sr-only" />
+      {/* Named by the pill's visible text (the wrapping label). */}
+      <input type={type} value={value} {...registration} className="peer sr-only" />
       <Text
         as="span"
         className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-white px-4 py-2 text-[14.5px] text-ink transition-colors peer-checked:border-navy peer-checked:bg-navy peer-checked:text-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy"
@@ -96,6 +111,7 @@ function Part({ number, title, children }) {
  * Design: request-for-proposal `#submit`, `.f2-form`.
  */
 export default function RfpForm({ data, thankYou = "consulting" }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [files, setFiles] = useState([]);
   const [fileError, setFileError] = useState("");
@@ -158,7 +174,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
 
   return (
     <Box className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
-      <Box as="form" aria-label="Request for proposal" noValidate onSubmit={handleSubmit(onSubmit)} className="relative rounded-[20px] border border-ink/12 bg-white px-4 py-7.5 shadow-[0_30px_70px_-50px_rgba(10,22,40,0.55)] sm:p-10">
+      <Box as="form" method="post" aria-label="Request for proposal" noValidate onSubmit={handleSubmit(onSubmit)} className="relative rounded-[20px] border border-ink/12 bg-white px-4 py-7.5 shadow-[0_30px_70px_-50px_rgba(10,22,40,0.55)] sm:p-10">
         <HoneypotField register={register} />
         <Part number={1} title="About you">
           <Box className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -195,7 +211,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
 
         <Part number={2} title="About your RFP">
           <Box className="flex flex-col gap-6">
-            <Box role="radiogroup" aria-label="Document type">
+            <Box role="radiogroup" aria-label="Document type" aria-required="true" aria-describedby={errors.docType ? "rfp-doctype-error" : undefined}>
               <Text as="p" className="mb-2.5 text-[14.5px] font-semibold text-ink">
                 Document type
               </Text>
@@ -205,7 +221,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
                 ))}
               </Box>
               {errors.docType ? (
-                <Text as="p" role="alert" className="mt-2 text-[12.5px] text-red-600">
+                <Text as="p" id="rfp-doctype-error" role="alert" className="mt-2 text-[12.5px] text-red-600">
                   {errors.docType.message}
                 </Text>
               ) : null}
@@ -218,7 +234,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
                 <Select id="rfp-headcount" registration={register("headcount", required("Please select a range."))} placeholder="Select a range" options={data.headcounts} invalid={Boolean(errors.headcount)} />
               </Field>
             </Box>
-            <Box role="group" aria-label="Services in scope">
+            <Box role="group" aria-label="Services in scope" aria-describedby={errors.services ? "rfp-services-error" : undefined}>
               <Text as="p" className="mb-2.5 text-[14.5px] font-semibold text-ink">
                 Services in scope <Text as="span" className="text-[14px] font-normal text-ink-muted">(choose all that apply)</Text>
               </Text>
@@ -228,7 +244,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
                 ))}
               </Box>
               {errors.services ? (
-                <Text as="p" role="alert" className="mt-2 text-[12.5px] text-red-600">
+                <Text as="p" id="rfp-services-error" role="alert" className="mt-2 text-[12.5px] text-red-600">
                   {errors.services.message}
                 </Text>
               ) : null}
@@ -318,7 +334,7 @@ export default function RfpForm({ data, thankYou = "consulting" }) {
             </Text>
           ) : null}
           <Box className="mt-7 flex flex-wrap items-center gap-4">
-            <CtaButton type="submit" arrow disabled={isSubmitting}>
+            <CtaButton type="submit" arrow disabled={!hydrated || isSubmitting}>
               {isSubmitting ? "Submitting…" : data.submit_label}
             </CtaButton>
             <Text as="p" className="text-[13.5px] text-ink-muted">

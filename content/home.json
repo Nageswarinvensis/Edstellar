@@ -87,7 +87,8 @@
     "heading": "Trusted by companies from fast-growing teams to global brands",
     "see": {
       "label": "See all clients",
-      "href": "/clients"
+      "href": "/clients",
+      "title": "Click here to view Edstellar's clients"
     },
     "logos": [
       "microsoft",
@@ -354,7 +355,8 @@
         "text": "A single training program, coaching track or assessment for one team, scoped to one clear goal.",
         "best_for": "A specific skill gap, a new team or a one-off event",
         "cta": "Browse programs",
-        "href": "/corporate-training"
+        "href": "/corporate-training",
+        "link_title": "Click here to browse corporate training programs"
       },
       {
         "chip": "Plan the year",
@@ -362,7 +364,8 @@
         "text": "A training needs analysis, then a year of programs built from it, with one plan, one budget and one impact report.",
         "best_for": "Companies building their first structured L&D plan",
         "cta": "See how TNA works",
-        "href": "/training-needs-analysis-services"
+        "href": "/training-needs-analysis-services",
+        "link_title": "Click here to see how training needs analysis works"
       },
       {
         "chip": "Full service",
@@ -371,6 +374,7 @@
         "best_for": "Companies without a dedicated L&D function",
         "cta": "Explore managed learning",
         "href": "/managed-learning-services",
+        "link_title": "Click here to explore managed learning services",
         "featured": true
       }
     ]

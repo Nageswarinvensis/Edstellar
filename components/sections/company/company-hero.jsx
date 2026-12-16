@@ -12,6 +12,9 @@ import RichHeading from "@/components/common/rich-heading";
  * instead (the enquiry page puts its form there); with neither, the text runs
  * in a single column.
  *
+ * `image` is `{ src, alt, mobileSrcSet? }`; `mobileSrcSet` is an optional
+ * `srcset` of 16:9 crops used below `lg`.
+ *
  * Design: become-a-guest-author / contact-us `.hero`, `.hero-grid`,
  * `.media-frame`; enquiry-form `.enquire`, `.enquire-grid`.
  */
@@ -91,15 +94,28 @@ export default function CompanyHero({ id, heading, description, breadcrumbs, ima
         {image ? (
           <Reveal delay={1}>
             <Box className="aspect-video overflow-hidden rounded-[14px] border border-white/16 bg-navy-soft shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:aspect-4/3">
-              <img loading="eager"
-                src={image.src}
-                alt={image.alt}
-                width={1200}
-                height={900}
-                fetchPriority="high"
-                decoding="async"
-                className="size-full object-cover"
-              />
+              <picture>
+                {/* Below `lg` the frame is 16:9, so the 4:3 photo loses a
+                    quarter of its pixels to `object-cover`. A page can pass
+                    pre-cropped 16:9 files for that range (`mobileSrcSet`), so
+                    phones don't download the part that is cut off. */}
+                {image.mobileSrcSet ? (
+                  <source
+                    media="(max-width: 1023.98px)"
+                    srcSet={image.mobileSrcSet}
+                    sizes="calc(100vw - 42px)"
+                  />
+                ) : null}
+                <img loading="eager"
+                  src={image.src}
+                  alt={image.alt}
+                  width={1200}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
+              </picture>
             </Box>
           </Reveal>
         ) : null}

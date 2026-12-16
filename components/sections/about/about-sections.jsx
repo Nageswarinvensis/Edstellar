@@ -682,7 +682,7 @@ export function AboutClients({ data, homeClients, reach }) {
             <Text as="p" className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
               {homeClients.heading}
             </Text>
-            <a href={homeClients.see?.href} title={`Click here to view ${homeClients.see?.label}`} className="hidden shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-olive sm:inline-flex">
+            <a href={homeClients.see?.href} title={homeClients.see?.title} className="hidden shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-olive sm:inline-flex">
               {homeClients.see?.label}
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true" className="ml-1.5">
                 <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />

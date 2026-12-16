@@ -15,6 +15,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN, FREE_MAIL_DOMAINS } from "@/lib/constants";
 import { submitEnquiry } from "@/lib/actions/submit-enquiry";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 const BACKGROUND_CLASSES = {
   "paper-warm": "bg-paper-warm",
@@ -37,6 +38,7 @@ const BACKGROUND_CLASSES = {
  * slug); without it Zoho gets the page name in both, as on static pages.
  */
 export default function LeadForm({ data, background = "paper-warm", id = "apply", thankYou = "consulting", branch }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -124,7 +126,7 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
       <Reveal delay={2}>
         <Box className="overflow-hidden rounded-[22px] border border-ink/12 bg-white shadow-[0_30px_70px_-50px_rgba(10,22,40,0.55)]">
           <Box className="px-4 py-7.5 sm:p-9 lg:p-13">
-            <Box as="form" aria-label="Training enquiry" noValidate onSubmit={handleSubmit(onSubmit)}>
+            <Box as="form" method="post" aria-label="Training enquiry" noValidate onSubmit={handleSubmit(onSubmit)}>
               <HoneypotField register={register} />
               <Box className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <FormField label="Name" required error={errors.name?.message}>
@@ -235,7 +237,7 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
                 <CtaButton
                   type="submit"
                   arrow
-                  disabled={isSubmitting}
+                  disabled={!hydrated || isSubmitting}
                   // Only the default label has this title; CMS labels like
                   // "Book a consultation" say something else.
                   title={/^submit request$/i.test(submitLabel) ? "Click here to submit your training request" : undefined}

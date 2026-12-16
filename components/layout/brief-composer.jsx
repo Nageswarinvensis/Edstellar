@@ -10,6 +10,9 @@ import CountryPhoneFields, { phoneForSubmit } from "@/components/forms/country-p
 import { submitGlobalNavigation } from "@/lib/actions/submit-global-navigation";
 import { BRIEF } from "@/lib/nav-data";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/components/forms/use-hydrated";
+import { SpamTrapFields } from "@/components/forms/spam-trap";
+import { ELAPSED_FIELD, HONEYPOT_FIELD } from "@/lib/leads/spam-trap";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -182,6 +185,7 @@ function Field({ id, name, label, type = "text", optional, autoComplete, error, 
         name={name}
         type={type}
         autoComplete={autoComplete}
+        aria-required={optional ? undefined : "true"}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={`${id}-err`}
         onInput={onInput}
@@ -207,6 +211,7 @@ function Field({ id, name, label, type = "text", optional, autoComplete, error, 
  * visitor lands on `/thank-you/{thankYou}`.
  */
 export default function BriefComposer({ open, onClose, variant = "desktop", idPrefix = "bd", thankYou = "build-your-brief" }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const pid = (suffix) => `${idPrefix}-${suffix}`;
   const [state, setState] = useState({ service: "", who: "", where: "" });
@@ -290,7 +295,8 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
         briefWho: chosen("who"),
         briefWhere: chosen("where"),
         message: String(data.get("requirements") || "").trim(),
-        company_website: String(data.get("website") || ""),
+        [HONEYPOT_FIELD]: String(data.get(HONEYPOT_FIELD) || ""),
+        [ELAPSED_FIELD]: String(data.get(ELAPSED_FIELD) || ""),
         page: window.location.pathname,
         // For the Cliq alert only; Zoho's entry does not record it.
         thankYou,
@@ -377,17 +383,13 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
           </Text>
         </Box>
 
-        <Box as="form" aria-label="Build your brief" ref={formRef} onSubmit={onSubmit} noValidate className="mt-5 border-t border-ink/12 pt-5">
+        <Box as="form" method="post" aria-label="Build your brief" ref={formRef} onSubmit={onSubmit} noValidate className="mt-5 border-t border-ink/12 pt-5">
           {alert && (
             <Box role="alert" className="mb-3.5 rounded-[10px] border border-error bg-white px-3 py-2.5 text-[13px] text-error">
               {alert}
             </Box>
           )}
-          {/* Honeypot */}
-          <Box aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
-            <label htmlFor={pid("website")}>Leave this field empty</label>
-            <input type="text" id={pid("website")} name="website" tabIndex={-1} autoComplete="off" />
-          </Box>
+          <SpamTrapFields />
 
           <Box
             className="grid gap-8 max-nav:gap-6"
@@ -446,7 +448,7 @@ export default function BriefComposer({ open, onClose, variant = "desktop", idPr
                 <Box
                   as="button"
                   type="submit"
-                  disabled={submitting}
+                  disabled={!hydrated || submitting}
                   title="Click here to send your brief"
                   className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-navy px-5 py-3 font-body text-[14px] font-semibold text-lime whitespace-nowrap transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(10,22,40,0.07),0_4px_12px_rgba(10,22,40,0.07)] disabled:cursor-not-allowed disabled:opacity-60"
                 >

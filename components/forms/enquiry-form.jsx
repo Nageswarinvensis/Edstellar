@@ -13,6 +13,7 @@ import CountryPhoneFields, { HoneypotField, phoneForSubmit } from "@/components/
 import { cn } from "@/lib/utils";
 import { EMAIL_PATTERN } from "@/lib/constants";
 import { submitEnquiry } from "@/lib/actions/submit-enquiry";
+import { useHydrated } from "@/components/forms/use-hydrated";
 
 /**
  * Training enquiry card — the form on `/contact-us`, `/enquiry-now`, the
@@ -45,6 +46,7 @@ import { submitEnquiry } from "@/lib/actions/submit-enquiry";
  * Design: contact-us / enquiry-form `.form-card`, `.field`, `.phone-group`.
  */
 export default function EnquiryForm({ data, thankYou = "contact-us", program, queryParam, branch, variant = "card", hideHeader = false, className }) {
+  const hydrated = useHydrated();
   const {
     register,
     control,
@@ -100,6 +102,7 @@ export default function EnquiryForm({ data, thankYou = "contact-us", program, qu
   const form = (
       <Box
         as="form"
+        method="post"
         aria-label="Training enquiry"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
@@ -181,7 +184,7 @@ export default function EnquiryForm({ data, thankYou = "contact-us", program, qu
               {submitError}
             </Text>
           ) : null}
-          <CtaButton type="submit" color="lime" block arrow disabled={isSubmitting} title={data.submit_title}>
+          <CtaButton type="submit" color="lime" block arrow disabled={!hydrated || isSubmitting} title={data.submit_title}>
             {isSubmitting ? "Submitting…" : data.submit_label}
           </CtaButton>
           <Text as="p" className="mt-4 text-[13px] leading-[1.6] text-ink-muted">

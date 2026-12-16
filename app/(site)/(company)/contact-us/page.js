@@ -12,6 +12,18 @@ export const revalidate = 300;
 
 const PATH = "/contact-us";
 
+/**
+ * 16:9 crops of the hero photo for phones and tablets (the frame is 16:9
+ * below `lg`; the CMS photo is 4:3), keyed by the CMS image they were cut
+ * from. If the CMS points to a different photo, there is no entry and the
+ * hero simply uses that photo everywhere — the crops never show the wrong
+ * picture. Regenerate them if the photo changes.
+ */
+const MOBILE_CROPS = {
+  "/images/company/contact-hero.webp":
+    "/images/company/contact-hero-m720.webp 720w, /images/company/contact-hero-m1080.webp 1080w",
+};
+
 /** The CMS sends the hero image without alt text. */
 const HERO_IMAGE_ALT = "Two colleagues collaborating at a desk";
 
@@ -80,7 +92,15 @@ export default async function ContactUsPage() {
         heading={contact.heading}
         description={contact.description}
         breadcrumbs={contact.breadcrumbs}
-        image={contact.image?.src ? { alt: HERO_IMAGE_ALT, ...contact.image } : null}
+        image={
+          contact.image?.src
+            ? {
+                alt: HERO_IMAGE_ALT,
+                ...contact.image,
+                mobileSrcSet: MOBILE_CROPS[contact.image.src],
+              }
+            : null
+        }
       >
         <a
           href={`mailto:${contact.email}`}

@@ -56,7 +56,10 @@ function FooterLink({ link, stage }) {
     label
   );
   if (!link.href) return <span className={className}>{inner}</span>;
-  if (link.native) return <a href={link.href} title={link.title} target="_blank" rel="noopener" className={className}>{inner}</a>;
+  // `native`: a page outside the Next app (the platform pages are static HTML
+  // behind a rewrite), so a plain <a> for a full page load, not <Link>. Same
+  // tab, as in the header: it is still an Edstellar page.
+  if (link.native) return <a href={link.href} title={link.title} className={className}>{inner}</a>;
   return <Link prefetch={false} href={link.href} title={link.title} className={className}>{inner}</Link>;
 }
 

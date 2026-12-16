@@ -81,6 +81,10 @@
     var sum = $(".edpf-sum");
     var cSel = $("#edpf-country"), phone = $("#edpf-phone"), iti = null;
     var H = function(n){ return form.elements[n]; };
+    /* Spam trap (same names as lib/leads/spam-trap.js): a meaningless
+       honeypot name that browsers do not autofill, and the time since the
+       form was set up, which the lead API checks. */
+    var formReadyAt = Date.now();
 
     var html = "", lastGroup = null;
     PLATFORMS.forEach(function(p){
@@ -253,12 +257,13 @@
         if (window.dataLayer) window.dataLayer.push({event:"platform_form_submit", platform:p.id, source_page:H("source_page").value});
         location.assign(THANK_YOU_URL);
       }
-      if (H("company_website").value) { done(); return; }
+      if (H("hp_field_x").value) { done(); return; }
       var alsoIds = Array.prototype.filter.call(alsoBox.querySelectorAll("input"), function(cb){ return cb.checked; }).map(function(cb){ return cb.value; });
       var goalsText = H("challenges_goals").value.trim();
       var payload = {
         source: "platform-enquiry",
-        company_website: H("company_website").value,
+        hp_field_x: H("hp_field_x").value,
+        form_elapsed_ms: String(Date.now() - formReadyAt),
         page: location.pathname,
         platform: p.name,
         name: H("full_name").value.trim(),
