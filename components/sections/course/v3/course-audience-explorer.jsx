@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import Box from "@/components/ui/Box";
+import LabelText from "@/components/common/label-text";
 import Text from "@/components/ui/Text";
 import CtaButton from "@/components/common/cta-button";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,8 @@ function openModule(number) {
  * only to one that exists, otherwise it renders as plain text.
  */
 export default function CourseAudienceExplorer({ data, moduleNumbers = [] }) {
+  // Pairs each lens tab with its panel (aria-controls / aria-labelledby).
+  const uid = useId().replace(/[^\w-]/g, "");
   const { lenses = [] } = data;
   const [lens, setLens] = useState(lenses[0]?.key);
   // The selected team per lens, so switching back keeps the earlier pick.
@@ -85,6 +88,8 @@ export default function CourseAudienceExplorer({ data, moduleNumbers = [] }) {
                 ref={(el) => (lensRefs.current[i] = el)}
                 type="button"
                 role="tab"
+                id={`${uid}-lens-tab-${l.key}`}
+                aria-controls={`${uid}-lens-panel-${l.key}`}
                 aria-selected={on}
                 tabIndex={on ? 0 : -1}
                 onClick={() => chooseLens(l.key)}
@@ -113,6 +118,9 @@ export default function CourseAudienceExplorer({ data, moduleNumbers = [] }) {
         return (
           <Box
             key={l.key}
+            role="tabpanel"
+            id={`${uid}-lens-panel-${l.key}`}
+            aria-labelledby={`${uid}-lens-tab-${l.key}`}
             hidden={l.key !== lens}
             className="grid grid-cols-1 gap-4 @min-[820px]:grid-cols-[minmax(0,290px)_minmax(0,1fr)] @min-[820px]:items-start"
           >
@@ -196,14 +204,15 @@ export default function CourseAudienceExplorer({ data, moduleNumbers = [] }) {
 
                     {item.cases?.length > 0 && (
                       <>
-                        <Text as="h4" className={cn(MONO_KEY, "mb-2.5 text-olive")}>
+                        {/* Repeated on every team: a label, not a heading. */}
+                        <LabelText className={cn(MONO_KEY, "mb-2.5 text-olive")}>
                           {data.cases_heading}{" "}
                           {data.cases_note && (
                             <span className="font-body font-medium tracking-normal normal-case text-ink-muted">
                               {data.cases_note}
                             </span>
                           )}
-                        </Text>
+                        </LabelText>
                         <Box as="ul" className="m-0 grid list-none border-t border-ink/12 p-0">
                           {item.cases.map((c) => (
                             <li

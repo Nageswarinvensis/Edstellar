@@ -55,8 +55,10 @@ function HeroMedia({ image, video, alt = "", poster, className }) {
     <>
       {preloadLink}
       <Box
-        role={hasMedia ? "img" : undefined}
-        aria-label={hasMedia ? alt : undefined}
+        // The image names itself through its <img alt>; a role="img" label
+        // here only repeated it. A video has no alt, so its box is labelled.
+        role={video ? "img" : undefined}
+        aria-label={video ? alt : undefined}
         aria-hidden={hasMedia ? undefined : "true"}
         className={cn(
           "hidden",

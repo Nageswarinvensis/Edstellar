@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calendar, Download } from "lucide-react";
 
 import Reveal from "@/components/common/reveal";
+import { BROCHURE_BUTTON_PROPS, isBrochureHref } from "@/lib/brochure-button";
 export default function ProofStats({ data }) {
   const proofData = data?.proof || data;
   const stats = proofData?.stats || [];
@@ -87,15 +88,31 @@ export default function ProofStats({ data }) {
   );
 }
 
-const ActionLink = ({ text, title, href, Icon }) => (
-  <Link
-    href={href}
-    title={title || text}
-    className="flex items-center justify-center gap-2.5 rounded-full border border-slate-700 bg-navy-soft px-4 py-2 text-sm text-white transition-transform duration-200 hover:-translate-y-0.5"
-  >
-    <span className="flex size-6 items-center justify-center rounded-full bg-lime text-ink">
-      <Icon className="size-3.5" aria-hidden="true" />
-    </span>
-    {text}
-  </Link>
-);
+const ACTION_CLASS =
+  "flex items-center justify-center gap-2.5 rounded-full border border-slate-700 bg-navy-soft px-4 py-2 text-sm text-white transition-transform duration-200 hover:-translate-y-0.5";
+
+const ActionLink = ({ text, title, href, Icon }) => {
+  const content = (
+    <>
+      <span className="flex size-6 items-center justify-center rounded-full bg-lime text-ink">
+        <Icon className="size-3.5" aria-hidden="true" />
+      </span>
+      {text}
+    </>
+  );
+
+  // The brochure opens a dialog (`BrochureGate`): a button, not a link.
+  if (isBrochureHref(href)) {
+    return (
+      <button {...BROCHURE_BUTTON_PROPS} title={title || text} className={`${ACTION_CLASS} cursor-pointer`}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={href} title={title || text} className={ACTION_CLASS}>
+      {content}
+    </Link>
+  );
+};

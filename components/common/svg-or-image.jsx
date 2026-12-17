@@ -13,13 +13,15 @@ const isInlineMarkup = (value) => /^\s*</.test(value);
  * `className` — size whichever child renders with its `[&_svg]:…` and the
  * matching `[&_img]:…` selectors, since an `<img>` is not an `<svg>`. Decorative
  * by default (`alt=""`); pass `alt` when the illustration carries meaning, and
- * `title` for a hover tooltip on the image (URL images only).
+ * `title` for a hover tooltip on the image (URL images only). `width` and
+ * `height` (URL images only) are the image's intrinsic size, so the browser
+ * reserves its box before it loads; the wrapper's CSS still sizes it.
  *
  * Plain `<img>` (not next/image) so any CMS image host loads without the
  * `next.config` `remotePatterns` allowlist, matching how the rest of the CMS
  * imagery renders.
  */
-export default function SvgOrImage({ value, className, alt = "", title }) {
+export default function SvgOrImage({ value, className, alt = "", title, width, height }) {
   if (!value) return null;
 
   if (isInlineMarkup(value)) {
@@ -28,7 +30,7 @@ export default function SvgOrImage({ value, className, alt = "", title }) {
 
   return (
     <Box className={className}>
-      <img src={value.trim()} alt={alt} title={title || undefined} decoding="async" loading="lazy" />
+      <img src={value.trim()} alt={alt} title={title || undefined} width={width} height={height} decoding="async" loading="lazy" />
     </Box>
   );
 }

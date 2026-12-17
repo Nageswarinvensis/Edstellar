@@ -207,23 +207,30 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
 
   return (
     <>
+      {/* The framework templates' shared base styles: the CMS `html` carries only
+          each diagram's own CSS. Linked once the first design is requested (card
+          hover, focus or open), so it is not render-blocking on page load; it
+          downloads alongside the design. React hoists it into <head> once.
+          Bump ?v= when public/css/frameworks-base.css changes. */}
+      {Object.keys(designs).length > 0 && (
+        <link rel="stylesheet" href="/css/frameworks-base.css?v=1" precedence="default" />
+      )}
       <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-3.5 px-0 pt-1.5 @min-[520px]:grid-cols-2 @min-[820px]:grid-cols-3">
         {items.map((it, i) => {
           const on = i === cur;
           return (
             <li key={it.slug}>
-              <a
+              <button
                 ref={(el) => (cardRefs.current[i] = el)}
-                href={`#framework-${it.slug}`}
+                type="button"
                 aria-haspopup="dialog"
                 onPointerEnter={() => load(i)}
                 onFocus={() => load(i)}
                 onClick={(e) => {
-                  e.preventDefault();
                   open(i, e.currentTarget);
                 }}
                 className={cn(
-                  "group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none",
+                  "group flex h-full w-full cursor-pointer text-left font-[inherit] flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none",
                   on ? "border-lime ring-3 ring-lime/35" : "border-ink/12",
                 )}
               >
@@ -246,7 +253,7 @@ export default function CourseFrameworksExplorer({ data, coursePath, thumbs = []
                     className="transition-transform duration-200 group-hover:translate-x-0.75"
                   />
                 </span>
-              </a>
+              </button>
             </li>
           );
         })}

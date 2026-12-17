@@ -1,5 +1,5 @@
 import Box from "@/components/ui/Box";
-import Text from "@/components/ui/Text";
+import { cn } from "@/lib/utils";
 import Reveal from "@/components/common/reveal";
 import HomeWrap from "@/components/sections/home/home-wrap";
 import HomeSectionHead from "@/components/sections/home/home-section-head";
@@ -7,12 +7,22 @@ import HomeSectionHead from "@/components/sections/home/home-section-head";
 /**
  * "How to choose a learning and development partner." — a 3-column comparison
  * table: question | why it matters | how Edstellar answers (navy header).
- * On mobile the table scrolls horizontally; each row also stacks as cards
- * below the scroll breakpoint for a better reading experience.
+ *
+ * One markup for every screen: a real <table> from `md` up, and below it the
+ * same table restyled as one card per row (question → why → answer, the
+ * answer in a navy bar), with each cell's column name shown above it from
+ * `data-label`. There used to be a second, aria-hidden card list for phones:
+ * crawlers read the rows twice and its cards put the answer before the
+ * question. The explicit `role`s keep the table a table for screen readers
+ * where the cards' `display: block/flex` would otherwise drop it (Safari).
  *
  * Design: `edstellar-homepage-ld-solutions.html` → `#choose`
  * (`.cmp.ask`, thead navy on last th, `.split-head`).
  */
+/** Column name above a cell, on the phone cards only. */
+const CARD_LABEL =
+  "max-md:before:mb-1 max-md:before:block max-md:before:font-mono max-md:before:text-[9px] max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-[0.07em] max-md:before:content-[attr(data-label)]";
+
 export default function HomeChoose({ data }) {
   if (!data?.rows?.length) return null;
   const { heading, lede, col_question, col_why, col_answer, rows } = data;
@@ -25,16 +35,19 @@ export default function HomeChoose({ data }) {
     >
       <HomeSectionHead id="choose-heading" heading={heading} lede={lede} />
 
-      {/* ── Desktop table (md+) ── */}
-      <Reveal className="hidden overflow-x-auto md:block">
+      <Reveal className="md:overflow-x-auto">
         <Box
           as="table"
-          className="w-full min-w-170 border-collapse overflow-hidden rounded-[12px] border border-ink/12 bg-white text-[14px]"
+          role="table"
+          className="w-full border-collapse text-[14px] max-md:block md:min-w-170 md:overflow-hidden md:rounded-[12px] md:border md:border-ink/12 md:bg-white"
         >
-          <thead>
-            <tr>
+          {/* Column headers: visible in the table, read by screen readers on
+              phones too (the cards show the names from data-label). */}
+          <thead role="rowgroup" className="max-md:sr-only">
+            <tr role="row">
               <Box
                 as="th"
+                role="columnheader"
                 scope="col"
                 className="border-b border-ink/8 bg-paper-warm px-4 py-3.5 text-left font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-ink-muted"
               >
@@ -42,6 +55,7 @@ export default function HomeChoose({ data }) {
               </Box>
               <Box
                 as="th"
+                role="columnheader"
                 scope="col"
                 className="border-b border-ink/8 bg-paper-warm px-4 py-3.5 text-left font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-ink-muted"
               >
@@ -49,6 +63,7 @@ export default function HomeChoose({ data }) {
               </Box>
               <Box
                 as="th"
+                role="columnheader"
                 scope="col"
                 className="bg-navy px-4 py-3.5 text-left font-mono text-[10px] font-medium uppercase tracking-[0.07em] text-lime"
               >
@@ -56,24 +71,46 @@ export default function HomeChoose({ data }) {
               </Box>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className="max-md:flex max-md:flex-col max-md:gap-4">
             {rows.map((row, i) => (
-              <tr key={i} className={i % 2 === 1 ? "bg-paper-warm/40" : ""}>
+              <tr
+                key={i}
+                role="row"
+                className={cn(
+                  "max-md:flex max-md:flex-col max-md:overflow-hidden max-md:rounded-[12px] max-md:border max-md:border-ink/12 max-md:bg-white",
+                  i % 2 === 1 && "md:bg-paper-warm/40",
+                )}
+              >
                 <Box
                   as="td"
-                  className="border-t border-ink/8 px-4 py-3.5 align-top font-medium text-ink"
+                  role="cell"
+                  data-label={col_question}
+                  className={cn(
+                    "px-4 align-top font-medium text-ink max-md:pt-3 max-md:pb-1.5 max-md:leading-normal max-md:before:text-ink-muted md:border-t md:border-ink/8 md:py-3.5",
+                    CARD_LABEL,
+                  )}
                 >
                   {row.question}
                 </Box>
                 <Box
                   as="td"
-                  className="border-t border-ink/8 px-4 py-3.5 align-top text-ink-muted"
+                  role="cell"
+                  data-label={col_why}
+                  className={cn(
+                    "px-4 align-top text-ink-muted max-md:pt-1.5 max-md:pb-3 max-md:text-[12px] max-md:leading-[1.55] max-md:before:text-ink-muted md:border-t md:border-ink/8 md:py-3.5",
+                    CARD_LABEL,
+                  )}
                 >
                   {row.why}
                 </Box>
                 <Box
                   as="td"
-                  className="border-t border-ink/8 bg-paper-warm/60 px-4 py-3.5 align-top font-semibold text-ink"
+                  role="cell"
+                  data-label={col_answer}
+                  className={cn(
+                    "px-4 align-top font-semibold max-md:bg-navy max-md:py-3 max-md:leading-normal max-md:text-paper max-md:before:text-lime md:border-t md:border-ink/8 md:bg-paper-warm/60 md:py-3.5 md:text-ink",
+                    CARD_LABEL,
+                  )}
                 >
                   {row.answer}
                 </Box>
@@ -82,38 +119,6 @@ export default function HomeChoose({ data }) {
           </tbody>
         </Box>
       </Reveal>
-
-      {/* ── Mobile cards (< md) — aria-hidden so crawlers read the table only ── */}
-      <Box as="ul" aria-hidden="true" className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
-        {rows.map((row, i) => (
-          <Reveal key={i} as="li" delay={i % 2} className="rounded-[12px] border border-ink/12 bg-white overflow-hidden">
-            {/* Navy answer bar */}
-            <Box className="bg-navy p-3">
-              <Text as="span" className="mb-1 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-lime">
-                {col_answer}
-              </Text>
-              <Text as="p" className="m-0 text-[14px] font-semibold leading-normal text-paper">
-                {row.answer}
-              </Text>
-            </Box>
-            {/* Question + why */}
-            <Box className="px-4 py-3">
-              <Text as="span" className="mb-1 block font-mono text-[8px] font-medium uppercase tracking-[0.07em] text-ink-muted">
-                {col_question}
-              </Text>
-              <Text as="p" className="m-0 mb-3 text-[14px] font-medium leading-normal text-ink">
-                {row.question}
-              </Text>
-              <Text as="span" className="mb-1 block font-mono text-[9px] font-medium uppercase tracking-[0.07em] text-ink-muted">
-                {col_why}
-              </Text>
-              <Text as="p" className="m-0 text-[12px] leading-[1.55] text-ink-muted">
-                {row.why}
-              </Text>
-            </Box>
-          </Reveal>
-        ))}
-      </Box>
     </HomeWrap>
   );
 }

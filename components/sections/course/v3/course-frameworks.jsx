@@ -20,7 +20,8 @@ import { frameworkSlugs } from "@/lib/framework-slugs";
  * (italic phrase in `<span>`), lead, noun, card_cta, items[] with title,
  * description, thumb (inline SVG) and `html`, the framework's whole
  * infographic as markup with its own diagram `<style>`; the base styles every
- * template shares live in `public/css/frameworks-base.css`, linked below. The title
+ * template shares live in `public/css/frameworks-base.css`, which the explorer
+ * links once it loads a design (not render-blocking on page load). The title
  * is each item's key (`lib/framework-slugs.js`); `id` and `code` are not
  * used. That markup is ~25 KB a framework, almost all drawings
  * and CSS, so the page carries only its *text* — `frameworkText()` below,
@@ -49,11 +50,6 @@ export default function CourseFrameworks({ data, coursePath, children = null }) 
           {data.lead}
         </Text>
       )}
-      {/* The framework templates' shared base styles (public/css/frameworks-base.css):
-          the CMS `html` carries only each diagram's own CSS. React hoists this
-          link into <head> and loads it once, only on pages where this section
-          renders. Bump ?v= when the file changes. */}
-      <link rel="stylesheet" href="/css/frameworks-base.css?v=1" precedence="default" />
       <Box className={styles.fw}>
         <CourseFrameworksExplorer
           coursePath={coursePath}
@@ -83,7 +79,32 @@ export default function CourseFrameworks({ data, coursePath, children = null }) 
 }
 
 /** Tags kept in a framework's text: its headings, paragraphs and lists. */
-const TEXT_TAGS = new Set(["h3", "h4", "p", "ul", "ol", "li", "b", "strong", "small", "br"]);
+const TEXT_TAGS = new Set(["h3", "p", "ul", "ol", "li", "b", "strong", "small", "br"]);
+
+/** `html` without every element marked `aria-hidden="true"` (and its
+ * content): the design's arrows, icons and connectors, decorative there and
+ * empty once their drawing is stripped — an arrow `<li>` would otherwise
+ * become an empty list item. Matches each opening tag to its own closing tag. */
+function dropHidden(html) {
+  const open = /<([a-z][a-z0-9]*)\b[^>]*\saria-hidden=["']true["'][^>]*>/i;
+  let out = html;
+  for (let m = out.match(open); m; m = out.match(open)) {
+    const tag = m[1].toLowerCase();
+    const start = m.index;
+    let end = start + m[0].length;
+    if (!m[0].endsWith("/>")) {
+      const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+      re.lastIndex = end;
+      for (let depth = 1, t; depth && (t = re.exec(out)); ) {
+        if (t[0].endsWith("/>")) continue;
+        depth += t[1] ? -1 : 1;
+        end = re.lastIndex;
+      }
+    }
+    out = out.slice(0, start) + out.slice(end);
+  }
+  return out;
+}
 
 /**
  * A framework's text from its CMS infographic markup: the same words, in
@@ -92,15 +113,37 @@ const TEXT_TAGS = new Set(["h3", "h4", "p", "ul", "ol", "li", "b", "strong", "sm
  * (classes, inline styles, ids — the full design reuses those ids). This is
  * what the page carries for crawlers; it is the content users see once the
  * design loads, not separate copy.
+ *
+ * Decorative parts (`aria-hidden`) go, as do list items left empty. Two
+ * chips side by side (a status pill and an output pill: `<span>Unchecked</span>
+ * <span>Unchecked result</span>`) get a " · " between them, so their words do
+ * not run together as "Unchecked Unchecked result".
  */
 function frameworkText(html) {
-  return String(html)
-    .replace(/<(style|svg|script)\b[\s\S]*?<\/\1>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
+  return dropHidden(
+    String(html)
+      .replace(/<(style|svg|script)\b[\s\S]*?<\/\1>/gi, "")
+      .replace(/<!--[\s\S]*?-->/g, ""),
+  )
+    // Wrappers left empty (an icon box whose <svg> is gone).
+    .replace(/<span\b[^>]*>\s*<\/span>/gi, "")
+    // Adjacent inline chips: keep their texts apart.
+    .replace(/<\/span>\s*<span\b/gi, "</span> · <span")
     .replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (_, close, tag) => {
       const name = tag.toLowerCase();
+      // Step and box titles ("Ask", "The outcome") are labels inside the
+      // framework, not headings: bold text, so the framework's own h3 title
+      // is its only heading.
+      if (name === "h4") return close ? "</b></p>" : "<p><b>";
       return TEXT_TAGS.has(name) ? `<${close}${name}>` : " ";
     })
+    .replace(/\s+/g, " ")
+    // A separator with nothing after it, or before a block, is not needed.
+    .replace(/\s*·\s*(?=<\/?(?:li|ol|ul|p|h3|h4)>|$)/g, " ")
+    .replace(/(<(?:li|ol|ul|p|h3|h4)>)\s*·\s*/g, "$1")
+    // List items left empty, then lists left empty.
+    .replace(/<li>\s*<\/li>/g, "")
+    .replace(/<(ol|ul)>\s*<\/\1>/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }

@@ -4,6 +4,7 @@ import { Clock, Download, FileText, Monitor, Play, Star } from "lucide-react";
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { newTabProps } from "@/lib/links";
+import { BROCHURE_BUTTON_PROPS, isBrochureHref } from "@/lib/brochure-button";
 import { cn } from "@/lib/utils";
 import TrainersImage from "@/components/common/trainers-image";
 
@@ -133,6 +134,9 @@ function DeliveryStat({ delivery }) {
 }
 
 function TrainersStat({ trainers, image }) {
+  // The rating the CMS sends as "4.6/5"; `stars` is the fallback.
+  const rating = Number.parseFloat(trainers.value) || trainers.stars || 0;
+
   return (
     <Box
       className={cn(
@@ -152,22 +156,33 @@ function TrainersStat({ trainers, image }) {
         </Text>
       </Box>
 
-      {trainers.stars > 0 && (
+      {rating > 0 && (
         <Box className="flex items-center gap-2.5 whitespace-nowrap">
           <Box
             className="flex items-center gap-1"
             role="img"
-            aria-label={`${trainers.stars} out of 5 stars`}
+            aria-label={`${rating} out of 5 stars`}
           >
-            {Array.from({ length: trainers.stars }).map((_, index) => (
-              <Star
-                key={index}
-                size={12}
-                fill="currentColor"
-                strokeWidth={0}
-                className="text-lime"
-              />
-            ))}
+            {/* Each star fills by its share of the rating: 4.6 → four full
+                stars and one 60% star. */}
+            {[0, 1, 2, 3, 4].map((index) => {
+              const fill = Math.min(1, Math.max(0, rating - index));
+              return (
+                <Box as="span" key={index} className="relative inline-flex">
+                  <Star size={12} fill="currentColor" strokeWidth={0} className="text-paper/25" />
+                  {fill > 0 && (
+                    <Box
+                      as="span"
+                      className="absolute inset-y-0 left-0 overflow-hidden"
+                      // A computed share; no utility class can carry it.
+                      style={{ width: `${fill * 100}%` }}
+                    >
+                      <Star size={12} fill="currentColor" strokeWidth={0} className="max-w-none text-lime" />
+                    </Box>
+                  )}
+                </Box>
+              );
+            })}
           </Box>
 
           <Text
@@ -177,21 +192,8 @@ function TrainersStat({ trainers, image }) {
             {trainers.value}
           </Text>
 
-          {trainers.label && (
-            <>
-              <Box
-                as="span"
-                aria-hidden="true"
-                className="size-1 rounded-full bg-paper/50"
-              />
-              <Text
-                as="span"
-                className="font-body text-[13px] leading-none text-paper/60"
-              >
-                {trainers.label}
-              </Text>
-            </>
-          )}
+          {/* No review count: the CMS `trainers.label` ("47 reviews") is the
+              same on every course, so it is not a real count. */}
         </Box>
       )}
     </Box>
@@ -201,24 +203,17 @@ function TrainersStat({ trainers, image }) {
 function ActionLink({ action }) {
   const isPreview = action.type === "preview";
   const Icon = isPreview ? Play : Download;
-
-  return (
-    <Link
-      href={action.href}
-      // The brochure is an absolute PDF URL — open it in a new tab so the
-      // course page stays open. In-page anchors (`#preview`) are left alone.
-      {...(/^https?:\/\//i.test(action.href ?? "") ? newTabProps(action.href) : {})}
-      title={action.title ?? `Click Here to ${action.label}`}
-      className={cn(
-        "group flex h-11 flex-none items-center gap-2.5 rounded-full",
-        "border border-paper/20 pr-4 pl-1.5",
-        "font-display text-[13px] font-semibold whitespace-nowrap text-paper",
-        "transition-colors duration-300",
-        "hover:border-lime hover:bg-lime/6",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime",
-        "max-sm:justify-center",
-      )}
-    >
+  const className = cn(
+    "group flex h-11 flex-none items-center gap-2.5 rounded-full",
+    "border border-paper/20 pr-4 pl-1.5",
+    "font-display text-[13px] font-semibold whitespace-nowrap text-paper",
+    "transition-colors duration-300",
+    "hover:border-lime hover:bg-lime/6",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime",
+    "max-sm:justify-center",
+  );
+  const content = (
+    <>
       <Box
         as="span"
         aria-hidden="true"
@@ -233,6 +228,32 @@ function ActionLink({ action }) {
       </Box>
 
       {action.label}
+    </>
+  );
+
+  // The brochure opens a dialog (`BrochureGate`): a button, not a link.
+  if (isBrochureHref(action.href)) {
+    return (
+      <button
+        {...BROCHURE_BUTTON_PROPS}
+        title={action.title ?? `Click Here to ${action.label}`}
+        className={cn(className, "cursor-pointer bg-transparent")}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={action.href}
+      // The brochure is an absolute PDF URL — open it in a new tab so the
+      // course page stays open. In-page anchors (`#preview`) are left alone.
+      {...(/^https?:\/\//i.test(action.href ?? "") ? newTabProps(action.href) : {})}
+      title={action.title ?? `Click Here to ${action.label}`}
+      className={className}
+    >
+      {content}
     </Link>
   );
 }

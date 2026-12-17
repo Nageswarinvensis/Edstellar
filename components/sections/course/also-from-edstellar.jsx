@@ -1,4 +1,5 @@
 import Box from "@/components/ui/Box";
+import LabelText from "@/components/common/label-text";
 import Text from "@/components/ui/Text";
 import Reveal from "@/components/common/reveal";
 import { SERVICE_LINK_TITLES } from "@/lib/constants";
@@ -79,12 +80,13 @@ export default function AlsoFromEdstellar() {
                   →
                 </Text>
 
-                <Text
-                  as="h4"
-                  className="pr-7 font-display text-[14px] font-medium leading-tight tracking-[-0.01em] text-ink"
+                {/* The link's name, not a heading of its own. */}
+                <LabelText
+                  as="span"
+                  className="block pr-7 font-display text-[14px] font-medium leading-tight tracking-[-0.01em] text-ink"
                 >
                   {service.title}
-                </Text>
+                </LabelText>
 
                 <Text
                   as="p"

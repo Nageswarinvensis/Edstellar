@@ -16,7 +16,7 @@ const SECTION_CTA = {
 };
 
 const SECTION_DATA = {
-  heading: "Start an RFP <span>shaped to your needs.</span>",
+  heading: "Start an RFP <span>Shaped to Your Needs</span>",
   description:
     "Answer three quick questions about team size, scope, and how often you need the program run, then send the request from the last step. Everything you choose travels with it, so you only fill this in once.",
 };

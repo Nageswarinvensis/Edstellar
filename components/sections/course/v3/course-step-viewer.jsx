@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 
 import Box from "@/components/ui/Box";
+import LabelText from "@/components/common/label-text";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +44,8 @@ export default function CourseStepViewer({
   renderContext,
   renderStep,
 }) {
+  // Pairs each step tab with its panel (aria-controls / aria-labelledby).
+  const uid = useId().replace(/[^\w-]/g, "");
   const [cur, setCur] = useState(0);
   const [step, setStep] = useState(0);
   const dialogRef = useRef(null);
@@ -154,7 +157,9 @@ export default function CourseStepViewer({
       >
         <header className="flex flex-none items-center justify-between gap-3 bg-navy px-[clamp(14px,3vw,32px)] py-2.5 text-white">
           <span className="flex min-w-0 items-center gap-3.5">
-            <img src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={86} height={30} className="h-7.5 w-auto brightness-0 invert max-sm:h-6.5" />
+            {/* Lazy: the dialog starts closed, and an eager <img> would get a
+                React-added preload competing with the hero (LCP). */}
+            <img src="/course/edstellar.svg" alt="Edstellar" title="Edstellar" width={86} height={30} loading="lazy" decoding="async" className="h-7.5 w-auto brightness-0 invert max-sm:h-6.5" />
             <span className="border-l border-white/22 pl-3.5 font-mono text-[11px] tracking-[0.12em] whitespace-nowrap text-lime uppercase max-sm:hidden">
               {label}
             </span>
@@ -196,6 +201,8 @@ export default function CourseStepViewer({
                         key={stepLabel}
                         type="button"
                         role="tab"
+                        id={`${uid}-tab-${i}-${k}`}
+                        aria-controls={`${uid}-panel-${i}-${k}`}
                         aria-selected={on}
                         onClick={() => goStep(k)}
                         className={cn(
@@ -211,7 +218,13 @@ export default function CourseStepViewer({
                   })}
                 </Box>
                 {stepLabels.map((stepLabel, k) => (
-                  <Box key={stepLabel} role="tabpanel" aria-label={stepLabel} hidden={k !== step}>
+                  <Box
+                    key={stepLabel}
+                    role="tabpanel"
+                    id={`${uid}-panel-${i}-${k}`}
+                    aria-labelledby={`${uid}-tab-${i}-${k}`}
+                    hidden={k !== step}
+                  >
                     {renderStep(item, i, k)}
                   </Box>
                 ))}
@@ -278,14 +291,15 @@ function ViewerIcon({ label, onClick, className, children, ref }) {
   );
 }
 
-/** A step's question heading and intro line. */
+/** A step's question line and intro line. The question repeats on every
+ * item ("What Would You Do?"), so it is styled text, not a heading. */
 export function StepHead({ heading, intro }) {
   return (
     <>
       {heading && (
-        <Text as="h4" className="mb-1.5 text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">
+        <LabelText className="mb-1.5 text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">
           {heading}
-        </Text>
+        </LabelText>
       )}
       {intro && (
         <Text as="p" className="mb-4 text-[15px] leading-[1.6] text-ink">

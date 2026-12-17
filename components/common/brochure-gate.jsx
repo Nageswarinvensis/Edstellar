@@ -16,12 +16,18 @@ import DownloadForm from "@/components/forms/download-form";
  * the brochure's href in the CMS but is a different tool, so it passes through.
  */
 function isBrochureLink(link) {
+  // A brochure <button> (`lib/brochure-button.js`) says so itself.
+  if (link.hasAttribute("data-brochure")) return true;
   const label = `${link.textContent} ${link.getAttribute("aria-label") ?? ""}`;
   if (/readiness/i.test(label)) return false;
   return link.getAttribute("href") === "#brochure" || /\bbrochure\b/i.test(label);
 }
 
 /**
+ * Brochure openers our own components render are `<button data-brochure>`
+ * (`lib/brochure-button.js`); links still work for brochure buttons that
+ * arrive inside CMS HTML.
+ *
  * Wraps a page's sections — domain, course, catalog and consulting pages. A
  * click on any brochure link inside it (`isBrochureLink`) opens a right-side
  * drawer with the gated-download form. Once Zoho has the lead the visitor
@@ -46,7 +52,7 @@ export default function BrochureGate({ brochureKey, title = "Brochure", children
   const [open, setOpen] = useState(false);
 
   function onClickCapture(event) {
-    const link = event.target.closest?.("a[href]");
+    const link = event.target.closest?.("a[href], button[data-brochure]");
     if (!link || !isBrochureLink(link)) return;
     event.preventDefault();
     setOpen(true);

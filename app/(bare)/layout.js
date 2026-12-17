@@ -11,7 +11,7 @@ import AppProviders from "@/components/providers/app-providers";
 export default function BareLayout({ children }) {
   return (
     <AppProviders>
-      <Box as="main" className="bg-paper text-ink">
+      <Box as="main" id="main" tabIndex={-1} className="bg-paper text-ink outline-none">
         {children}
       </Box>
     </AppProviders>

@@ -90,7 +90,9 @@ export default function CourseDeliveryStepper({ data }) {
     <Box className="mt-2 grid gap-4.5">
       {/* Controls: format tabs (left) and team scale (right) */}
       <Box className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-ink/12">
-        <Box role="tablist" aria-label="Delivery format" className="flex flex-wrap">
+        {/* A radio group, not tabs: a format changes the stages below rather
+            than showing a panel of its own (same as the team-scale picker). */}
+        <Box role="radiogroup" aria-label="Delivery format" className="flex flex-wrap">
           {formats.map((f, i) => {
             const on = f.key === fmt;
             return (
@@ -98,8 +100,8 @@ export default function CourseDeliveryStepper({ data }) {
                 key={f.key}
                 ref={(el) => (fmtRefs.current[i] = el)}
                 type="button"
-                role="tab"
-                aria-selected={on}
+                role="radio"
+                aria-checked={on}
                 tabIndex={on ? 0 : -1}
                 onClick={() => chooseFmt(f.key)}
                 onKeyDown={(e) => onKey(e, i, formats, fmtRefs, (n) => chooseFmt(formats[n].key))}
@@ -160,8 +162,9 @@ export default function CourseDeliveryStepper({ data }) {
       </Box>
 
       {/* Stage tabs: six across, a sideways scroller below 820px */}
+      {/* A <div>, not an <ol>: a tablist may only contain tabs, and an <ol>
+          would put list items between them. */}
       <Box
-        as="ol"
         role="tablist"
         aria-label="Delivery stages"
         className="no-scrollbar relative m-0 grid list-none grid-cols-6 gap-2 p-0 @max-[819px]:flex @max-[819px]:snap-x @max-[819px]:snap-proximity @max-[819px]:overflow-x-auto"
@@ -171,7 +174,7 @@ export default function CourseDeliveryStepper({ data }) {
           const on = i === stage;
           const done = i < stage;
           return (
-            <li key={st.name} className="@max-[819px]:w-37.5 @max-[819px]:flex-none @max-[819px]:snap-start">
+            <Box key={st.name} role="presentation" className="@max-[819px]:w-37.5 @max-[819px]:flex-none @max-[819px]:snap-start">
               <button
                 ref={(el) => (stepRefs.current[i] = el)}
                 type="button"
@@ -205,7 +208,7 @@ export default function CourseDeliveryStepper({ data }) {
                   {st.summary}
                 </small>
               </button>
-            </li>
+            </Box>
           );
         })}
       </Box>
@@ -218,8 +221,9 @@ export default function CourseDeliveryStepper({ data }) {
               selected format's shows. The team-scale buttons don't change it. */}
           <Box>
             {formats.map((f) => (
+              // h3: the section heading is the h2 right above.
               <Text
-                as="h4"
+                as="h3"
                 key={f.key}
                 hidden={f.key !== fmtItem?.key}
                 className="text-sm leading-[1.7] font-semibold tracking-normal text-navy"

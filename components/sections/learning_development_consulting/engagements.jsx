@@ -54,13 +54,17 @@ export default function Engagements({ data }) {
               <table className="w-full min-w-160 border-collapse text-left">
                 <thead>
                   <tr className="border-b-2 border-[#0a162829]">
-                    {/* Empty Feature Header */}
-                    <th className="w-[40%] bg-transparent p-0" />
+                    {/* The feature column's header: blank on screen, named for
+                        screen readers (an empty header cell names nothing). */}
+                    <th scope="col" className="w-[40%] bg-transparent p-0">
+                      <span className="sr-only">Feature</span>
+                    </th>
 
                     {/* Column Headers */}
                     {content.columns?.map((col) => (
                       <th
                         key={col.id}
+                        scope="col"
                         className="bg-transparent p-0 text-center align-bottom"
                       >
                         <Box className="flex min-h-20 flex-col items-center justify-end px-2 py-3.5">
@@ -97,10 +101,11 @@ export default function Engagements({ data }) {
                             : "border-b border-[#0a162814]"
                         }`}
                       >
-                        {/* Feature */}
-                        <td className="bg-white px-1.5 py-1.5 pl-3 text-[12px] font-normal leading-4 text-[#263244]">
+                        {/* Feature: the row's header, so each tick is read with
+                            its feature and its engagement column. */}
+                        <th scope="row" className="bg-white px-1.5 py-1.5 pl-3 text-left text-[12px] font-normal leading-4 text-[#263244]">
                           {row.feature}
-                        </td>
+                        </th>
 
                         {/* Availability */}
                         {content.columns?.map((col) => {
@@ -113,11 +118,19 @@ export default function Engagements({ data }) {
                                 col.highlight ? "bg-[#C8F1351A]" : "bg-white"
                               }`}
                             >
+                              {/* The tick is drawn, the cell's meaning is spoken:
+                                  a screen reader says "Included" / "Not included",
+                                  not "check mark" or nothing. */}
                               {isAvailable ? (
-                                <span className="inline-block text-[13px] font-bold leading-none text-[#07182c]">
-                                  ✓
-                                </span>
-                              ) : null}
+                                <>
+                                  <span aria-hidden="true" className="inline-block text-[13px] font-bold leading-none text-[#07182c]">
+                                    ✓
+                                  </span>
+                                  <span className="sr-only">Included</span>
+                                </>
+                              ) : (
+                                <span className="sr-only">Not included</span>
+                              )}
                             </td>
                           );
                         })}
@@ -128,9 +141,9 @@ export default function Engagements({ data }) {
                   {/* Footer */}
                   {content.footer && (
                     <tr className="border-t-2 border-[#0a16281a] bg-transparent">
-                      <td className="bg-transparent px-3 py-2.5 align-top text-[10px] font-mono uppercase leading-3 tracking-[0.12em] text-ink">
+                      <th scope="row" className="bg-transparent px-3 py-2.5 text-left align-top text-[10px] font-mono font-normal uppercase leading-3 tracking-[0.12em] text-ink">
                         {content.footer.label}
-                      </td>
+                      </th>
 
                       {content.columns?.map((col) => (
                         <td

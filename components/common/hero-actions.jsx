@@ -3,6 +3,7 @@
 import Box from "@/components/ui/Box";
 import CtaButton from "@/components/common/cta-button";
 import { newTabProps } from "@/lib/links";
+import { BROCHURE_BUTTON_PROPS, isBrochureHref } from "@/lib/brochure-button";
 
 // Plain in-page anchors would let the browser natively navigate to `#id` on
 // click, leaving that hash in the URL — a later hard refresh then jumps
@@ -33,7 +34,19 @@ function HeroActions({ actions }) {
 
   return (
     <Box className="flex flex-wrap gap-3">
-      {actions.map((action, index) => (
+      {actions.map((action, index) =>
+        // The brochure opens a dialog (`BrochureGate`): a button, not a link.
+        isBrochureHref(action.href) ? (
+          <CtaButton
+            key={action.label}
+            variant={VARIANTS[index] ?? "outline"}
+            arrow
+            title={action.title}
+            {...BROCHURE_BUTTON_PROPS}
+          >
+            {action.label}
+          </CtaButton>
+        ) : (
         <CtaButton
           key={action.label}
           variant={VARIANTS[index] ?? "outline"}
@@ -53,7 +66,8 @@ function HeroActions({ actions }) {
         >
           {action.label}
         </CtaButton>
-      ))}
+        ),
+      )}
     </Box>
   );
 }

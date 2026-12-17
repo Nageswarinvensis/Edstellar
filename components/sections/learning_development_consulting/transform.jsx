@@ -11,7 +11,10 @@ import LdSoftCta from "@/components/common/ld-soft-cta";
 function ComparisonItem({ text, isDark }) {
   return (
     <li className="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
+      {/* Decorative: the column heading already says before or after, and a
+          screen reader would read the symbol out ("multiplication x"). */}
       <span
+        aria-hidden="true"
         className={`size-5 rounded-full flex items-center justify-center shrink-0 text-xs ${
           isDark
             ? "bg-lime text-ink font-bold"

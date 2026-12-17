@@ -58,13 +58,12 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
 
   const dark = background === "navy";
 
-  async function onSubmit({ workEmail, ...values }) {
+  async function onSubmit(values) {
     setSubmitError("");
     let result;
     try {
       result = await submitEnquiry({
         ...values,
-        email: workEmail,
         phone: phoneForSubmit(values.phone),
         page: window.location.pathname,
         thankYou,
@@ -80,7 +79,7 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
     }
     if (result?.errors) {
       // The pipeline's field names → this form's.
-      const FIELD = { email: "workEmail", message: "requirements" };
+      const FIELD = { message: "requirements" };
       for (const [field, message] of Object.entries(result.errors)) {
         setError(FIELD[field] ?? field, { message });
       }
@@ -129,7 +128,7 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
             <Box as="form" method="post" aria-label="Training enquiry" noValidate onSubmit={handleSubmit(onSubmit)}>
               <HoneypotField register={register} />
               <Box className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <FormField label="Name" required error={errors.name?.message}>
+                <FormField label="Full name" required error={errors.name?.message}>
                   <input
                     {...register("name", {
                       required: "Please enter your name.",
@@ -144,10 +143,10 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
                 <FormField
                   label="Work email"
                   required
-                  error={errors.workEmail?.message}
+                  error={errors.email?.message}
                 >
                   <input
-                    {...register("workEmail", {
+                    {...register("email", {
                       required: "Please enter your work email address.",
                       pattern: {
                         value: EMAIL_PATTERN,
@@ -200,11 +199,10 @@ export default function LeadForm({ data, background = "paper-warm", id = "apply"
 
                 <CountryPhoneFields
                   form={{ register, control, watch, setValue, errors }}
-                  phoneLabel="Phone"
                 />
 
                 <FormField
-                  label={data.requirements_label || "Your training requirements"}
+                  label={data.requirements_label || "Training requirements"}
                   className="sm:col-span-2"
                 >
                   <textarea

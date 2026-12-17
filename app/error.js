@@ -19,7 +19,9 @@ export default function Error({ error, reset }) {
   return (
     <Box
       as="main"
-      className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-16 text-center"
+      id="main"
+      tabIndex={-1}
+      className="outline-none flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-16 text-center"
     >
       <Box className="flex flex-col items-center gap-2">
         <Text as="h1">Something went wrong</Text>

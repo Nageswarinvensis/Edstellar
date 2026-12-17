@@ -48,16 +48,15 @@ export default function CourseFitExplorer({ data }) {
             const on = i === cur;
             return (
               <li key={c.title}>
-                <a
+                <button
                   ref={cardRef(i)}
-                  href={`#learning-fit-${two(i + 1)}`}
+                  type="button"
                   aria-haspopup="dialog"
                   onClick={(e) => {
-                    e.preventDefault();
                     open(i, e.currentTarget);
                   }}
                   className={cn(
-                    "group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none",
+                    "group flex h-full w-full cursor-pointer text-left font-[inherit] flex-col overflow-hidden rounded-2xl border-[1.5px] bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none",
                     on ? "border-olive" : "border-ink/12",
                   )}
                 >
@@ -98,7 +97,7 @@ export default function CourseFitExplorer({ data }) {
                       <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
                     </span>
                   </span>
-                </a>
+                </button>
               </li>
             );
           })}

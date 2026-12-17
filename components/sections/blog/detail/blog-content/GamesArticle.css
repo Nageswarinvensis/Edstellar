@@ -240,6 +240,8 @@
 .games-article .games-final-cta .games-button,.games-article .games-final-cta .games-button:hover{background:#C8F135;color:var(--games-navy);font:600 14px var(--font-dm-sans),sans-serif;padding:12px 22px;transition:transform .2s,box-shadow .2s}
 .games-article .games-final-cta .games-button:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(200,241,53,.65)}
 .games-article .games-lightbox a{color:#FAFAF7}
+/* The quote cards' author line: Games.css's .author-del (no longer loaded here), at its specificity, so the Author Insight card's own .insight .author-del still wins. */
+:where(.games-article) .author-del{padding:4px;font-size:12px;line-height:20px;color:#047857;font-weight:600;margin-bottom:0!important}
 /* The image viewer sits above the site's sticky header (z-index 900), which
    otherwise covers its top bar and close button; the image fits the screen
    (width and height) instead of overflowing it. */

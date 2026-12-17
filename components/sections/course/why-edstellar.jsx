@@ -23,7 +23,19 @@ function resolveHref(href) {
 /** A learning-path card image's alt and title: the course title as shown. */
 const programImageAlt = (name) => name || "Edstellar training program";
 
-function ProgramCard({ program }) {
+/** A path for comparing hrefs: no origin, no trailing slash. */
+const pathOf = (href) =>
+  String(href ?? "")
+    .replace(/^https?:\/\/(www\.)?edstellar\.com/i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "");
+
+function ProgramCard({ program, currentPath }) {
+  const href = resolveHref(program.href);
+  // The learning path usually includes the course being viewed: no link to
+  // itself, but "You are here" and aria-current instead.
+  const isCurrent = Boolean(currentPath) && pathOf(href) === pathOf(currentPath);
+
   return (
     <Box
       className={[
@@ -65,19 +77,37 @@ function ProgramCard({ program }) {
 
         <Text
           as="h3"
+          aria-current={isCurrent ? "page" : undefined}
           className={[
             "max-w-55 text-[15px] font-medium leading-[1.15] --tw-tracking: -0.025em",
             program.is_featured ? "text-white" : "text-ink",
           ].join(" ")}
         >
-          <a
-            href={resolveHref(program.href)}
-            title={programLinkTitle(program.title)}
-            className="underline-offset-[3px] hover:underline"
-          >
-            {program.title}
-          </a>
+          {isCurrent ? (
+            // Plain text, not a <span>: the global `h3 span` rule
+            // (globals.css) would make it the serif-italic heading accent.
+            program.title
+          ) : (
+            <a
+              href={href}
+              title={programLinkTitle(program.title)}
+              className="underline-offset-[3px] hover:underline"
+            >
+              {program.title}
+            </a>
+          )}
         </Text>
+        {isCurrent && (
+          <Text
+            as="span"
+            className={[
+              "mt-2 inline-flex w-fit items-center rounded-full px-2 py-0.5 font-mono text-[9px] leading-[1.4] font-semibold uppercase tracking-[0.12em]",
+              program.is_featured ? "bg-lime text-navy" : "bg-navy text-lime",
+            ].join(" ")}
+          >
+            You are here
+          </Text>
+        )}
 
         <Text
           as="p"
@@ -201,7 +231,7 @@ function RelatedCourseCard({ course }) {
   );
 }
 
-export default function WhyEds({ data, relatedCourses }) {
+export default function WhyEds({ data, relatedCourses, currentPath }) {
   if (!data) return null;
 
   const programs = data.dynamic_data ?? data.programs;
@@ -235,7 +265,7 @@ export default function WhyEds({ data, relatedCourses }) {
           {programs.map((program, index) => (
             <Box key={program.id} className="contents">
               <Reveal delay={2}>
-                <ProgramCard program={program} />
+                <ProgramCard program={program} currentPath={currentPath} />
               </Reveal>
 
               {index < programs.length - 1 && <ProgramConnector />}

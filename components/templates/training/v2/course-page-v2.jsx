@@ -89,7 +89,7 @@ export default function CoursePageV2({ course: data, cmsCourse }) {
       <V2Faq data={course.course_faq} />
       {/* The live site's sections, shared with the old layout (not v2 sections),
           fed from the page's own CMS course as live is. */}
-      <WhyEdstellar data={cmsCourse?.learning_path ?? cmsCourse?.WhyEds} relatedCourses={cmsCourse?.related_courses} />
+      <WhyEdstellar data={cmsCourse?.learning_path ?? cmsCourse?.WhyEds} relatedCourses={cmsCourse?.related_courses} currentPath={cmsCourse?.slug ? `/corporate-training/${cmsCourse.slug}` : undefined} />
       <AlsoFromEdstellar />
       <GroupQuote courseName={cmsCourse?.name} />
       {/* The live site's lead form, as on the old layout. Wrapped in `#quote`

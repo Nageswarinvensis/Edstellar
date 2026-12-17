@@ -128,12 +128,13 @@ const nextConfig = {
     ];
   },
   images: {
-    // Serve images straight from their source (the CMS and Webflow CDNs
-    // already deliver WebP) instead of through Vercel's /_next/image
-    // optimizer. The project's optimization allowance ran out and Vercel
-    // answered every image with 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED,
-    // so images were missing site-wide.
-    unoptimized: true,
+    // On Vercel (staging) images are served straight from their source:
+    // the project's optimization allowance ran out and Vercel answered every
+    // image with 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED. Everywhere else
+    // (the live server, local dev) Next resizes them itself with sharp, so
+    // <Image> sends a srcset and phones get a smaller file. Vercel sets
+    // VERCEL=1 on its builds.
+    unoptimized: process.env.VERCEL === "1",
     remotePatterns: [
       {
         protocol: "https",

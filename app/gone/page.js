@@ -13,7 +13,9 @@ export default function GonePage() {
   return (
     <Box
       as="main"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-navy-deep px-6 py-20 text-center"
+      id="main"
+      tabIndex={-1}
+      className="outline-none relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-navy-deep px-6 py-20 text-center"
     >
       {/* Decorative background number */}
       <Text

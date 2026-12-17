@@ -57,15 +57,14 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
         <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-3.5 p-0 @min-[520px]:grid-cols-2 @min-[820px]:grid-cols-3">
           {items.map((s, i) => (
             <li key={s.title}>
-              <a
+              <button
                 ref={cardRef(i)}
-                href={`#scenario-${two(i + 1)}`}
+                type="button"
                 aria-haspopup="dialog"
                 onClick={(e) => {
-                  e.preventDefault();
                   open(i, e.currentTarget);
                 }}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border-[1.5px] border-ink/12 bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none"
+                className="group flex h-full w-full cursor-pointer text-left font-[inherit] flex-col overflow-hidden rounded-2xl border-[1.5px] border-ink/12 bg-white text-inherit no-underline transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.75 hover:border-navy hover:shadow-[0_16px_30px_-20px_rgba(10,22,40,0.45)] focus-visible:-translate-y-0.75 focus-visible:border-navy focus-visible:outline-none"
               >
                 <span className="relative grid aspect-[16/8.4] place-items-center border-b border-ink/12 bg-paper-warm">
                   <span className="absolute top-3 left-3 grid h-5.5 min-w-7.5 place-items-center rounded-full bg-navy px-2 font-mono text-[11px] font-semibold text-lime">
@@ -93,7 +92,7 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
                     <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
                   </span>
                 </span>
-              </a>
+              </button>
             </li>
           ))}
         </Box>
@@ -121,6 +120,10 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
                     title={data.speaker_image_alt || s.situation.speaker || undefined}
                     width={56}
                     height={56}
+                    // Inside the closed dialog: lazy, so React does not add a
+                    // <link rel="preload"> that competes with the hero (LCP).
+                    loading="lazy"
+                    decoding="async"
                     className="size-14 flex-none"
                   />
                 )}

@@ -1,7 +1,6 @@
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
-import AskAiRow from "@/components/common/ask-ai-row";
-import { FOOTER_ASK_AI } from "@/lib/constants";
+import { FOOTER_ASK_AI, askAiUrl } from "@/lib/constants";
 
 /** Exported for the course hero's Ask AI row (`course-ask-ai.jsx`); `className` sets its colour. */
 export function Sparkle({ className = "text-lime" }) {
@@ -21,9 +20,9 @@ export function ArrowOut() {
 }
 
 /**
- * "Ask AI about Edstellar": four links that open ChatGPT, Gemini, Claude or
- * Perplexity in a new tab with a ready-made evaluation prompt. The links are
- * plain tool URLs; `AskAiRow` attaches the prompt on click.
+ * "Ask AI about Edstellar": four links that open ChatGPT, Google AI Mode,
+ * Claude or Perplexity in a new tab with a ready-made evaluation prompt. Each
+ * href is the full prompt URL, built here on the server: no JavaScript.
  *
  * Design: `Ask AI on Edstellar – Working Demo.html`, homepage footer card.
  */
@@ -43,12 +42,11 @@ export default function FooterAskAi() {
       <Text as="p" className="m-0 mt-2 text-[14px] leading-[1.6] text-paper/60">
         {text}
       </Text>
-      <AskAiRow prompt={prompt} aria-label={heading} className="m-0 mt-4 grid list-none grid-cols-4 gap-2.5 p-0 max-[700px]:grid-cols-2">
+      <Box as="ul" aria-label={heading} className="m-0 mt-4 grid list-none grid-cols-4 gap-2.5 p-0 max-[700px]:grid-cols-2">
         {tools.map((tool) => (
           <li key={tool.name}>
             <a
-              href={tool.href}
-              data-ai-base={tool.base}
+              href={askAiUrl(tool, prompt)}
               target="_blank"
               rel="nofollow noopener noreferrer"
               title={`Ask ${tool.name} about Edstellar`}
@@ -60,7 +58,7 @@ export default function FooterAskAi() {
             </a>
           </li>
         ))}
-      </AskAiRow>
+      </Box>
       <Text as="p" className="m-0 mt-3 text-[12px] leading-[1.5] text-paper/60">
         {fine}
       </Text>

@@ -38,6 +38,9 @@ export default function CourseInstructors({ data }) {
                   value={card.image}
                   alt={card.image_alt || card.title}
                   title={card.image_alt || card.title}
+                  // The course illustrations are drawn at 480 × 270.
+                  width={480}
+                  height={270}
                   className="mx-3 mt-3 mb-2.5 flex h-44 items-end justify-center overflow-hidden rounded-[14px] border border-ink/12 bg-[radial-gradient(ellipse_60%_55%_at_50%_100%,color-mix(in_srgb,var(--color-lime)_28%,transparent),transparent_70%),radial-gradient(circle_at_1px_1px,color-mix(in_srgb,var(--color-ink)_10%,transparent)_1px,transparent_1.5px)] bg-paper-warm [background-size:auto,14px_14px] px-3.5 pt-3.5 @max-[560px]:h-37.5 [&_img]:block [&_img]:h-full [&_img]:w-full [&_img]:min-h-0 [&_img]:object-contain [&_img]:object-bottom [&_svg]:block [&_svg]:size-full"
                 />
               )}

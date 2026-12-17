@@ -356,11 +356,12 @@ export async function middleware(request) {
   }
 
   // Skip Next.js internals, static assets (including the platform pages'
-  // `public/*.html`), and API routes — none of them has a CMS record.
+  // `public/*.html` and the `/manifest.webmanifest` from `app/manifest.js`),
+  // and API routes — none of them has a CMS record.
   if (
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/api/") ||
-    /\.(ico|png|jpg|jpeg|svg|webp|avif|gif|css|js|woff2?|ttf|otf|map|html|txt|xml|pdf)$/.test(pathname)
+    /\.(ico|png|jpg|jpeg|svg|webp|avif|gif|css|js|woff2?|ttf|otf|map|html|txt|xml|pdf|webmanifest)$/.test(pathname)
   ) {
     return NextResponse.next();
   }

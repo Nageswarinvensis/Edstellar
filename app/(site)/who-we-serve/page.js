@@ -60,7 +60,8 @@ export default function WhoWeServePage() {
           }))
         }} />
       )}
-      <main id="main" tabIndex={-1}>
+      {/* No <main> here: the site layout's <main id="main"> already wraps the page. */}
+      <>
       {/* <SchemaOrg breadcrumbs={BREADCRUMBS} /> */}
       <WwsHero data={pageData.hero} />
       <Section aria-label="Edstellar at a glance" className="bg-navy-deep">
@@ -79,7 +80,7 @@ export default function WhoWeServePage() {
       <WwsTools data={pageData.tools} />
       <WwsFaq data={pageData.faq} />
       <WwsContact data={pageData.contact} />
-    </main>
+      </>
     </>
   );
 }

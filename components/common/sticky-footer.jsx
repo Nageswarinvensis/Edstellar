@@ -7,6 +7,7 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { CtaButton } from "@/components/common/cta-button";
 import { newTabProps } from "@/lib/links";
+import { BROCHURE_BUTTON_PROPS, isBrochureHref } from "@/lib/brochure-button";
 
 const ROTATE_MS = 5200;
 
@@ -118,7 +119,8 @@ export default function StickyFooter({ data }) {
   return (
     <Box
       role="region"
-      aria-label="Training enquiry bar"
+      // Shared by course, domain and consulting pages: a name true on all.
+      aria-label="Quick enquiry"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className={`
@@ -176,7 +178,17 @@ export default function StickyFooter({ data }) {
             </a>
           ) : null}
 
-          {brochure?.href ? (
+          {isBrochureHref(brochure?.href) ? (
+            // Opens the brochure drawer (`BrochureGate`): a button, not a link.
+            <button
+              {...BROCHURE_BUTTON_PROPS}
+              title={brochure.title}
+              className={`${PILL_CLASS} cursor-pointer bg-transparent`}
+            >
+              <Download size={13} strokeWidth={1.8} aria-hidden="true" />
+              {brochure.label}
+            </button>
+          ) : brochure?.href ? (
             <a
               href={brochure.href}
               // The talent-assessment pages use this slot for the readiness

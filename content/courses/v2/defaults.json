@@ -97,7 +97,7 @@
   },
   "course_products": {
     "heading": "Edstellar Products That Extend Your Training",
-    "text": "Alongside its instructor-led programs, Edstellar offers seven products that find skill gaps, run learning, assess leaders and keep teams improving after the training ends.",
+    "text": "Alongside its instructor-led programs, Edstellar offers eight products that find skill gaps, run learning, assess leaders and keep teams improving after the training ends.",
     "stages": [
       {
         "step": "Diagnose needs",
@@ -189,8 +189,8 @@
             "icon_viewbox": "0 0 32 32"
           },
           {
-            "href": null,
-            "coming_soon": true,
+            "href": "https://www.spicatest.com/",
+            "coming_soon": false,
             "icon": "<path d=\"M5 7h22v14H15l-6 5v-5H5z\"/><path d=\"M10.5 17.5l3-7 3 7M11.7 15h3.6\" class=\"pd-lime\"/><path d=\"M20 11.5v6M22.5 11.5v6\" class=\"pd-lime\"/>",
             "kind": "English assessment",
             "name": "Spica",

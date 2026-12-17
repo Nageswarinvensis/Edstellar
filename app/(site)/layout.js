@@ -5,6 +5,21 @@ import SiteFooter from "@/components/layout/site-footer";
 import ReadingProgress from "@/components/common/reading-progress";
 import NavigationProgress from "@/components/common/navigation-progress";
 import JsonLd from "@/components/seo/json-ld";
+import { FOOTER_CONTACT } from "@/lib/constants";
+
+/** Schema.org country codes for the footer's phone lines. */
+const AREA_SERVED = { "United States": "US", "United Kingdom": "GB", India: "IN" };
+
+/** One ContactPoint per country phone line, from the same list the footer
+ * shows (`FOOTER_CONTACT`), so the schema and the visible numbers cannot
+ * drift apart. `telephone` is the international number from the tel: link. */
+const PHONE_CONTACT_POINTS = FOOTER_CONTACT.filter((item) => item.href?.startsWith("tel:")).map((item) => ({
+  "@type": "ContactPoint",
+  "contactType": "training enquiries",
+  "telephone": item.href.slice("tel:".length),
+  ...(AREA_SERVED[item.label] ? { "areaServed": AREA_SERVED[item.label] } : {}),
+  "availableLanguage": "English",
+}));
 
 const BASE = "https://www.edstellar.com";
 
@@ -50,7 +65,8 @@ export default function SiteLayout({ children }) {
             "contactType": "training enquiries",
             "email": "contact@edstellar.com",
             "url": "https://www.edstellar.com/contact-us"
-          }
+          },
+          ...PHONE_CONTACT_POINTS,
         ],
         "knowsAbout": [
           "Corporate training",
@@ -86,7 +102,7 @@ export default function SiteLayout({ children }) {
       <ReadingProgress />
       <SiteHeader />
       <AppProviders>
-        <Box as="main" className="bg-paper text-ink">
+        <Box as="main" id="main" tabIndex={-1} className="bg-paper text-ink outline-none">
           {children}
         </Box>
       </AppProviders>

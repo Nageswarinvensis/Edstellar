@@ -25,7 +25,7 @@ export default function HomeRoute() {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": `${BASE}#webpage`,
+        "@id": `${BASE}/#webpage`,
         "url": BASE,
         "name": page.seo.title,
         ...(page.seo.description && { "description": page.seo.description }),

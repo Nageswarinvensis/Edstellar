@@ -219,9 +219,9 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
                 />
               </FormField>
 
-              <FormField label="Work email" required error={errors.workEmail?.message}>
+              <FormField label="Work email" required error={errors.email?.message}>
                 <input
-                  {...register("workEmail", {
+                  {...register("email", {
                     required: "Please enter your work email address.",
                     pattern: { value: EMAIL_PATTERN, message: "That email address does not look right." },
                     validate: (value) =>
@@ -231,7 +231,7 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
                   type="email"
                   autoComplete="email"
                   placeholder="Enter your work email address"
-                  aria-invalid={Boolean(errors.workEmail)}
+                  aria-invalid={Boolean(errors.email)}
                   className={formInputClasses}
                 />
               </FormField>

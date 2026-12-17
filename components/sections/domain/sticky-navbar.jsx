@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
@@ -142,15 +143,15 @@ export default function StickyTabs({ data, hasTrainers }) {
       <div ref={sentinelRef} aria-hidden="true" className="h-px w-full" />
       <Box
         as="nav"
-        aria-label="Course navigation"
+        // Shared by domain, consulting and who-we-serve pages: a name true on all.
+        aria-label="Page sections"
         className="sticky top-0 z-40 px-3 sm:px-5 lg:px-10 w-full border-y border-[rgba(10,22,40,0.12)] bg-[rgba(250,250,247,0.94)] backdrop-blur-[14px] shadow-[0_10px_24px_-22px_rgba(10,22,40,0.5)]"
       >
         <Box className="mx-auto flex h-15 w-full max-w-7xl items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-          {/* Logo */}
-          <Box
-            as="a"
-            href="#about"
-            onClick={scrollToHash}
+          {/* Logo: the home page, as a site logo does (it pointed to #about,
+              which only domain pages have). */}
+          <Link
+            href="/"
             title={data?.logo?.alt || "Edstellar"}
             className="flex shrink-0 items-center pr-1"
           >
@@ -168,7 +169,7 @@ export default function StickyTabs({ data, hasTrainers }) {
               height={28}
               className="h-6 sm:h-7 w-auto object-contain"
             />
-          </Box>
+          </Link>
 
           {/* Navigation Scroll Container */}
           <Box

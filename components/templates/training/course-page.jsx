@@ -82,7 +82,7 @@ export default function CoursePage({ course }) {
   const hasFrameworks = Boolean(course.course_v3_frameworks?.heading && course.course_v3_frameworks.items?.some((it) => it.title));
   const hasNewDelivery = Boolean(course.course_v3_delivery_modes?.heading && course.course_v3_delivery_modes.stages?.length);
 
-  // "Last Revised Date" under the hero breadcrumb is for new-design courses
+  // "Last revised" under the hero breadcrumb is for new-design courses
   // only — those whose `course_v3_gap` section renders (same test as
   // CourseGap's own guard). Other courses get no date line.
   const revisedDate = course.course_v3_gap?.heading ? course.updated_at : null;
@@ -177,7 +177,7 @@ export default function CoursePage({ course }) {
           Ordered by sort_order; renders nothing when the CMS sends none. */}
       {customBlocks.map((b) => <HtmlBlock key={b.slug} html={b.html} />)}
 
-      <WhyEdstellar data={course.learning_path ?? course.WhyEds} relatedCourses={course.related_courses} />
+      <WhyEdstellar data={course.learning_path ?? course.WhyEds} relatedCourses={course.related_courses} currentPath={`/corporate-training/${course.slug}`} />
       {/* With delivery data, the delivery section replaces the map section's
           dark approach panel (where the design puts it). Without a map
           section, it stands on its own. */}

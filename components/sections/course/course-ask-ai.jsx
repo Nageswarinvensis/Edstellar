@@ -1,15 +1,13 @@
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import { ArrowOut, Sparkle } from "@/components/layout/footer-ask-ai";
-import AskAiRow from "@/components/common/ask-ai-row";
-import { COURSE_ASK_AI, SITE } from "@/lib/constants";
+import { COURSE_ASK_AI, SITE, askAiUrl } from "@/lib/constants";
 
 /**
  * "Not sure yet? Ask AI about this course": four links under the course hero
- * buttons that open ChatGPT, Gemini, Claude or Perplexity in a new tab with a
- * ready-made prompt naming this course and its URL. The links are plain tool
- * URLs; `AskAiRow` attaches the prompt on click. Used by both course
- * layouts (`Hero`'s `askAi` slot and `V2Hero`'s).
+ * buttons that open ChatGPT, Google AI Mode, Claude or Perplexity in a new
+ * tab with a ready-made prompt naming this course and its URL. Each href is
+ * the full prompt URL, built on the server. Used by both course layouts (`Hero`'s `askAi` slot and `V2Hero`'s).
  *
  * `topic` is the course name without "Corporate Training" ("Generative AI");
  * `slug` is the CMS page slug, `{domain}/{course}`.
@@ -33,12 +31,11 @@ export default function CourseAskAi({ topic, slug, className = "" }) {
           {label}
         </Text>
       </Box>
-      <AskAiRow prompt={text} aria-label={heading} className="m-0 flex list-none flex-wrap gap-2 p-0">
+      <Box as="ul" aria-label={heading} className="m-0 flex list-none flex-wrap gap-2 p-0">
         {tools.map((tool) => (
           <li key={tool.name}>
             <a
-              href={tool.href}
-              data-ai-base={tool.base}
+              href={askAiUrl(tool, text)}
               target="_blank"
               rel="nofollow noopener noreferrer"
               title={`Ask ${tool.name} about ${topic} training`}
@@ -50,7 +47,7 @@ export default function CourseAskAi({ topic, slug, className = "" }) {
             </a>
           </li>
         ))}
-      </AskAiRow>
+      </Box>
     </Box>
   );
 }

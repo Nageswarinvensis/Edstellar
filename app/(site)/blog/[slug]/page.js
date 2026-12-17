@@ -128,8 +128,10 @@ const LAYOUT_VARIANT_CSS = {
 
 /**
  * New-format games blogs wrap their body in `.games-article`. Their styles
- * load beside Games.css (which keeps styling the older games blogs), picked
- * by that wrapper rather than by layout_variant.
+ * are picked by that wrapper rather than by layout_variant, and they replace
+ * Games.css and the old games' demo modal, which only the older games blogs
+ * still use: on a new-format page 310 of Games.css's 338 rules matched
+ * nothing (Dec 2026), and its one list rule fought the new design's.
  */
 const GAMES_ARTICLE_CSS = scopeToBlogContent(readBlogContentCss("GamesArticle.css"));
 
@@ -168,6 +170,13 @@ export default async function BlogPostPage({ params }) {
   // string "false"), and without Faq.css it renders as plain, all-open text.
   const showsFaqs = isOn(blog.meta?.shows_faqs) || post.styleBlocks.includes("faq");
   const showsWhatsNew = isOn(blog.meta?.shows_whats_new);
+  const isGamesArticle = post.styleBlocks.includes("gamesArticle");
+  // A new-format games blog keeps its "Games" layout_variant in the CMS but
+  // needs none of the older games blogs' stylesheet (see GAMES_ARTICLE_CSS).
+  const layoutCss =
+    isGamesArticle && blog.meta?.layout_variant === "Games"
+      ? null
+      : LAYOUT_VARIANT_CSS[blog.meta?.layout_variant];
   const railCategories = await getBlogRailCategories();
 
   // The author's tags (CMS `author_tags`, comma-separated). The post API's
@@ -317,15 +326,15 @@ export default async function BlogPostPage({ params }) {
               <style dangerouslySetInnerHTML={{ __html: WHATS_NEW_CSS }} />
             )}
 
-            {LAYOUT_VARIANT_CSS[blog.meta?.layout_variant] && (
+            {layoutCss && (
               <style
                 dangerouslySetInnerHTML={{
-                  __html: LAYOUT_VARIANT_CSS[blog.meta.layout_variant],
+                  __html: layoutCss,
                 }}
               />
             )}
 
-            {post.styleBlocks.includes("gamesArticle") && (
+            {isGamesArticle && (
               <style dangerouslySetInnerHTML={{ __html: GAMES_ARTICLE_CSS }} />
             )}
 
@@ -394,13 +403,13 @@ export default async function BlogPostPage({ params }) {
 
       {post.styleBlocks.includes("highlight") && <BlogDetailHighlightReveal />}
 
-      {blog.meta?.layout_variant === "Games" && (
+      {blog.meta?.layout_variant === "Games" && !isGamesArticle && (
         <Box className="blog-games-modal">
           <BlogDetailGamesModal />
         </Box>
       )}
 
-      {post.styleBlocks.includes("gamesArticle") && <BlogDetailGamesArticle />}
+      {isGamesArticle && <BlogDetailGamesArticle />}
 
       {/* Only posts in a `popup_form: "yes"` category whose body has the
           popup CTA render the drawer — and download its JS. */}

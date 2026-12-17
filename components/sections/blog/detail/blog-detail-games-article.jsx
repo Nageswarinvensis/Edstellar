@@ -177,6 +177,7 @@ function setup(root) {
       fn();
     }, ms);
     timers.add(id);
+    return id;
   };
 
   root.classList.add("is-ready");
@@ -530,25 +531,61 @@ function setup(root) {
 
   /* ---------- "How to run it" videos ----------
      The markup says preload="none", so no video bytes load with the page.
-     Near the screen, a video asks for its metadata, which shows its first
-     frame; playing one pauses any other. */
+     As one scrolls near the screen it starts loading, so its first frame
+     shows; playing one pauses any other.
+     - `load()` after raising `preload`: Chrome acts on the new value alone,
+       but Firefox and Safari keep a preload="none" video idle until told to
+       load again.
+     - `#t=0.1` on its source: Safari draws no frame from metadata alone; a
+       start time just past 0 makes it decode and show that frame. Added
+       here, not in the CMS markup; play then starts 0.1 s in, which is not
+       noticeable. */
   const videos = [...root.querySelectorAll(".games-video video")];
   if (videos.length) {
     const showFirstFrame = (video) => {
-      if (video.preload === "none") video.preload = "metadata";
+      if (video.preload !== "none") return;
+      const source = video.querySelector("source");
+      if (source && !source.getAttribute("src").includes("#")) {
+        source.setAttribute("src", `${source.getAttribute("src")}#t=0.1`);
+      }
+      video.preload = "metadata";
+      video.load();
     };
     if ("IntersectionObserver" in window) {
+      // Only a video that stays near the screen for a moment loads. A jump
+      // to a game (a #link, a table-of-contents click) smooth-scrolls past
+      // every video above it; loading each of those would queue the one
+      // landed on behind them (a browser fetches ~6 files at a time), so
+      // its frame would show late or not at all.
+      const waiting = new Map();
       const io = new IntersectionObserver(
         (entries) =>
           entries.forEach((x) => {
+            const video = x.target;
             if (x.isIntersecting) {
-              showFirstFrame(x.target);
-              io.unobserve(x.target);
+              if (waiting.has(video)) return;
+              waiting.set(
+                video,
+                later(() => {
+                  waiting.delete(video);
+                  io.unobserve(video);
+                  showFirstFrame(video);
+                }, 300),
+              );
+            } else if (waiting.has(video)) {
+              clearTimeout(waiting.get(video));
+              waiting.delete(video);
             }
           }),
         { rootMargin: "300px 0px" },
       );
-      videos.forEach((video) => io.observe(video));
+      // Not before the visitor's first scroll: a page-speed test never
+      // scrolls, so it sees no video bytes, and a visitor gets the frame as
+      // soon as they start reading. A page opened already scrolled (a #link,
+      // a restored position) starts at once.
+      const watch = () => videos.forEach((video) => io.observe(video));
+      if (window.scrollY > 0) watch();
+      else on(window, "scroll", watch, { once: true, passive: true });
       observers.push(io);
     }
     videos.forEach((video) =>

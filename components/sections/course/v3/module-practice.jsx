@@ -57,6 +57,9 @@ export function hasModulePractice(module) {
  * `lab.details` is the lab's practice copy; the short `lab.description` (the
  * old one-line lab note) is shown here only when there is no `details`.
  */
+/** "1 hour", "2.5 hours": the unit agrees with the number. */
+const hours = (value) => `${value} ${Number(value) === 1 ? "hour" : "hours"}`;
+
 export default function ModulePractice({ module }) {
   if (!hasModulePractice(module)) return null;
 
@@ -93,7 +96,7 @@ export default function ModulePractice({ module }) {
             <Box className="grid content-center gap-2.25 rounded-xl border border-ink/12 bg-white px-3.5 py-3">
               <Box
                 role="img"
-                aria-label={`Learn about ${module.learn_hours} hours, practice about ${module.practice_hours} hours`}
+                aria-label={`Learn about ${hours(module.learn_hours)}, practice about ${hours(module.practice_hours)}`}
                 className="flex h-2.5 overflow-hidden rounded-full bg-paper-warm"
               >
                 {/* Widths are the module's own split; no utility can carry a computed percentage. */}

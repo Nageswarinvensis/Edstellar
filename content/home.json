@@ -260,7 +260,7 @@
           {
             "icon": "target",
             "title": "Talent assessments",
-            "text": "58 validated assessments across 14 families, from psychometrics to 360-degree feedback and assessment centers.",
+            "text": "58 validated assessments across 13 families, from psychometrics to 360-degree feedback and assessment centers.",
             "cta": "Explore talent assessments",
             "href": "/talent-assessment-services"
           },
@@ -597,7 +597,8 @@
         "name": "Spica",
         "category": "English assessment",
         "text": "English language assessment and coaching for global teams.",
-        "status": "Coming Soon"
+        "cta": "Explore Spica",
+        "href": "https://www.spicatest.com/"
       },
       {
         "name": "Spectra LMS",

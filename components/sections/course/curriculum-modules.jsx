@@ -5,6 +5,7 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { Clock, List } from "lucide-react";
 
 import Box from "@/components/ui/Box";
+import LabelText from "@/components/common/label-text";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/utils";
 import ModulePractice, { hasModulePractice } from "@/components/sections/course/v3/module-practice";
@@ -232,6 +233,8 @@ export default function CurriculumModules({ modules, topic }) {
                   : `Click here to view ${topic ? `${topic} ` : ""}training modules in the ${filter.label.toLowerCase()} stage`
               }
               data-filter={filter.id}
+              // A filter toggle: which stage is showing.
+              aria-pressed={activeFilter === filter.id}
               onClick={() => selectFilter(filter.id)}
               className={cn(
                 "flex flex-none cursor-pointer items-center gap-1.75 rounded-full border px-3.25 py-1.75 font-mono text-[10.5px] tracking-[0.08em] whitespace-nowrap uppercase transition-colors duration-200",
@@ -309,21 +312,22 @@ export default function CurriculumModules({ modules, topic }) {
                   </Text>
                 ) : null}
 
-                <Box className="grid grid-cols-1 gap-x-10 gap-y-4.5 sm:grid-cols-2">
+                {/* The module's topics: a list, not one heading per topic. */}
+                <Box as="ul" className="m-0 grid list-none grid-cols-1 gap-x-10 gap-y-4.5 p-0 sm:grid-cols-2">
                   {module.subtitles?.map((subtitle, subtitleIndex) => (
-                    <Box key={subtitle} className="flex gap-1">
+                    <Box as="li" key={subtitle} className="flex gap-1">
                       <Text
                         as="span"
                         className="flex-none font-display text-sm font-semibold text-ink-muted"
                       >
                         {String.fromCharCode(97 + subtitleIndex)})
                       </Text>
-                      <Text
-                        as="h4"
-                        className="font-display text-sm font-semibold text-ink"
+                      <LabelText
+                        as="span"
+                        className="block font-display text-sm font-semibold text-ink"
                       >
                         {subtitle}
-                      </Text>
+                      </LabelText>
                     </Box>
                   ))}
                 </Box>

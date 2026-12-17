@@ -46,7 +46,7 @@ export default function CustomizedTraining({ deliveryModeText }) {
           className="!absolute inset-0 !z-[-1] hidden min-[901px]:block"
         >
           <Image
-            src="/course/custimized-training.webp"
+            src="/course/customized-training.webp"
             alt="Customized corporate training solutions"
             title="Customized corporate training solutions"
             fill

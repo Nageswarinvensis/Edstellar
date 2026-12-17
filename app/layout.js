@@ -82,6 +82,16 @@ export default function RootLayout({ children }) {
       <body
         className={`${sora.variable} ${cormorant.variable} ${dmSans.variable} ${dmMono.variable} antialiased`}
       >
+        {/* Skip link (WCAG 2.4.1): the first thing a keyboard user tabs to,
+            hidden until focused, so they can jump past the header's menus
+            straight to the page's <main id="main">, which every layout and
+            error page carries. Above the sticky header (z-900) when shown. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1000] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:font-body focus:text-sm focus:leading-normal focus:font-semibold focus:text-lime focus:outline-2 focus:outline-offset-2 focus:outline-lime"
+        >
+          Skip to main content
+        </a>
         {/* <SchemaOrg website /> */}
         {children}
         {/* <ZohoSalesIq /> */}
