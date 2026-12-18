@@ -86,6 +86,7 @@ export default function CoursePage({ course }) {
   // only — those whose `course_v3_gap` section renders (same test as
   // CourseGap's own guard). Other courses get no date line.
   const revisedDate = course.course_v3_gap?.heading ? course.updated_at : null;
+  const revisedEst = course.course_v3_gap?.heading ? course.est_updated_time : null;
 
   // "Edstellar Products That Extend Your Training" — the same shared block
   // the v2 design shows (`course_products` in content/courses/v2/defaults.json,
@@ -102,14 +103,14 @@ export default function CoursePage({ course }) {
       title={course.domain_name ? `${course.domain_name} training brochure` : "Training brochure"}
     >
       {course.hero_v2
-        ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} revised={revisedDate} />
+        ? <CourseBannerV2 banner={course.hero_v2} breadcrumbs={course.breadcrumbs?.items} revised={revisedDate} revisedEst={revisedEst} />
         : <Hero
             hero={course.hero}
             breadcrumbs={course.breadcrumbs?.items}
             headingSize=""
             className="py-15 lg:py-15"
             askAi={<CourseAskAi topic={topic} slug={course.slug} />}
-            revised={revisedDate && <LastRevised date={revisedDate} />}
+            revised={(revisedDate || revisedEst) && <LastRevised date={revisedDate} estTime={revisedEst} />}
           />
       }
       <CourseInfo

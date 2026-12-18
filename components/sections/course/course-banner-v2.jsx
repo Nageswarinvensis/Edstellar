@@ -84,7 +84,7 @@ function BannerIllustration({ url, inline }) {
  *
  * Pass `illustration={<YourSvg />}` to override the right-side SVG inline.
  */
-export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, breadcrumbs, revised }) {
+export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, breadcrumbs, revised, revisedEst }) {
   const {
     illustration_url,
     heading,
@@ -104,7 +104,7 @@ export default function CourseBannerV2({ banner = STATIC_BANNER, illustration, b
       {/* Breadcrumbs — full width, above the two-column grid */}
       <Reveal>
         <Breadcrumbs items={breadcrumbs} />
-        <LastRevised date={revised} />
+        <LastRevised date={revised} estTime={revisedEst} />
       </Reveal>
 
       {/* Two-column grid */}
