@@ -25,7 +25,7 @@ function OfferingPanel({ item }) {
           {item.description}
         </Text>
       </Box>
-      <Diagram diagram={item.diagram} />
+      <Diagram diagram={item.diagram} title={item.title} />
     </>
   );
 }
@@ -82,8 +82,9 @@ export default function LdOffering({ data }) {
             title,
             summary,
           }))}
-          panels={items.map((item) => (
-            <OfferingPanel key={item.id} item={item} />
+          // Keyed by position: the CMS `id` is optional (tab ids come from titles).
+          panels={items.map((item, index) => (
+            <OfferingPanel key={index} item={item} />
           ))}
         />
       </Reveal>

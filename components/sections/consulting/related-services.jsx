@@ -64,8 +64,11 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
   const sectionId = id || data?.sectionId || data?.id || "services";
   const sectionBg = bgColor || data.bgColor || "bg-paper";
 
-  // `Description` is the site-pages CMS field; `subheading` the local-content one.
-  const subheading = data.Description || data.subheading;
+  // The intro line. `description` first: it is the field the CMS form can
+  // edit. `Description` (capital D) came in with JSON imports and has no form
+  // input, so on pages that carry both, the editable one wins. `subheading`
+  // is the local-content field.
+  const subheading = data.description || data.Description || data.subheading;
   // The CMS sends `hub_link` as a one-entry list; local content sends an object.
   const hubLink = Array.isArray(data.hub_link) ? data.hub_link[0] : data.hub_link;
 
@@ -98,8 +101,8 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
           {data.items.map((item) => {
             const Icon = serviceIcons[(item.icon || "").trim().toLowerCase()];
             const linkTitle = item.title
-              ? `Click Here to View ${item.title}`
-              : "Click Here to View";
+              ? `Click here to view ${item.title}`
+              : "Click here to view";
 
             return (
               <Box
@@ -152,6 +155,9 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
                     "
                   >
                     {item.link}
+                    {/* Every card's link may read the same ("Explore"); the
+                        card title makes each one distinct for screen readers. */}
+                    {item.title ? <span className="sr-only"> {item.title}</span> : null}
                     <ArrowRight
                       size={15}
                       strokeWidth={2}

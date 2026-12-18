@@ -263,6 +263,7 @@ function PaginationButton({ disabled, active, onClick, children, ariaLabel }) {
     <button
       type="button"
       aria-label={ariaLabel}
+      aria-current={active ? "page" : undefined}
       disabled={disabled}
       onClick={onClick}
       className={[
@@ -310,7 +311,10 @@ function Pagination({ currentPage, totalPages, onPageChange, data }) {
   const range = getPaginationRange(currentPage, totalPages);
 
   return (
-    <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.25">
+    <nav
+      aria-label={paginationData.label ?? "Program pages"}
+      className="mt-3.5 flex flex-wrap items-center justify-center gap-1.25"
+    >
       <PaginationButton
         ariaLabel={paginationData.previous}
         disabled={currentPage === 1}
@@ -323,14 +327,17 @@ function Pagination({ currentPage, totalPages, onPageChange, data }) {
         typeof n === "number" ? (
           <PaginationButton
             key={n}
+            ariaLabel={`${paginationData.page ?? "Page"} ${n}`}
             active={currentPage === n}
             onClick={() => handlePageChange(n)}
           >
             {n}
           </PaginationButton>
         ) : (
+          // Visual gap only: screen readers skip it and hear the page numbers.
           <span
             key={n}
+            aria-hidden="true"
             className="flex h-8 w-8 items-center justify-center text-[14px] text-ink-muted"
           >
             &hellip;
@@ -345,7 +352,7 @@ function Pagination({ currentPage, totalPages, onPageChange, data }) {
       >
         <ChevronRight size={14} strokeWidth={1.5} />
       </PaginationButton>
-    </div>
+    </nav>
   );
 }
 

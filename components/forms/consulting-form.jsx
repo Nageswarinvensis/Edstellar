@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import Box from "@/components/ui/Box";
@@ -21,6 +21,7 @@ import {
   COMPANY_SIZES,
   CONSULTING_GROUPS,
   EMPLOYEES_IMPACTED,
+  INTEREST_BY_PATH,
   TIMELINES,
 } from "@/content/consulting-form";
 import { useHydrated } from "@/components/forms/use-hydrated";
@@ -49,7 +50,7 @@ const BACKGROUND_CLASSES = {
  * those change the value without opening the list). */
 const OPEN_KEYS = new Set([" ", "Enter", "F4"]);
 
-function SelectField({ label, required, error, placeholder, options, registration, className, mainOption, subOptions = [] }) {
+function SelectField({ label, required, error, placeholder, options, registration, className, mainOption, subOptions = [], defaultValue }) {
   // A native <select> shows the chosen option's text as-is, so sub-pages are
   // indented (non-breaking spaces) only while the list is open; choosing or
   // leaving the field puts the plain names back for the closed field.
@@ -62,6 +63,9 @@ function SelectField({ label, required, error, placeholder, options, registratio
     <FormField label={label} required={required} error={error} className={className}>
       <select
         {...registration}
+        // Also in the server HTML, so the pre-selected option shows before
+        // the form hydrates (react-hook-form only sets it in the browser).
+        defaultValue={defaultValue}
         onChange={(event) => {
           registration.onChange(event);
           close();
@@ -121,6 +125,12 @@ function SelectField({ label, required, error, placeholder, options, registratio
  */
 export default function ConsultingForm({ data, group, background = "navy", id = "apply", thankYou = "consulting" }) {
   const hydrated = useHydrated();
+  const interests = interestsFor(group);
+  // The page's own service starts selected (e.g. "Learning Technology
+  // Consulting" on that page) — only when this form offers it.
+  const pagePath = usePathname()?.replace(/\/$/, "");
+  const pageInterest = INTEREST_BY_PATH[pagePath];
+  const defaultInterest = interests.includes(pageInterest) ? pageInterest : "";
   const {
     register,
     control,
@@ -130,11 +140,10 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
     getValues,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: { country: "", phone: "", dialCode: "1" } });
+  } = useForm({ defaultValues: { country: "", phone: "", dialCode: "1", interest: defaultInterest } });
   const router = useRouter();
   const [submitError, setSubmitError] = useState("");
 
-  const interests = interestsFor(group);
   // Before an interest is picked, the area's own challenges.
   const defaultChallenges = groupByKey[group]?.challenges ?? [...new Set(CONSULTING_GROUPS.flatMap((g) => g.challenges))];
   const interest = watch("interest");
@@ -282,6 +291,7 @@ export default function ConsultingForm({ data, group, background = "navy", id = 
                 // indented while the list is open.
                 subOptions={groupByKey[group]?.key !== "other" ? groupByKey[group]?.pages.slice(1) ?? [] : []}
                 mainOption={groupByKey[group]?.key !== "other" ? groupByKey[group]?.pages[0] : undefined}
+                defaultValue={defaultInterest}
                 registration={register("interest", {
                   required: "Please select your primary interest.",
                   onChange: onInterestChange,

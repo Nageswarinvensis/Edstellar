@@ -23,6 +23,33 @@ const ICONS = {
   governance: ShieldCheck,
 };
 
+/** "L&D strategy & alignment" → "ld-strategy-alignment". */
+function slugify(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/&/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Each tab's id, built from its title so it always names what the tab holds.
+ * The CMS `id` is not used: it was copied between pages unchanged, so on
+ * Learning Content and Learning Technology it named other pages' topics.
+ * A title that repeats in the list gets its position appended
+ * (`measurement-kpis`, `measurement-kpis-2`), so ids stay unique on the page.
+ * No title → the CMS `id`, then the position.
+ */
+function tabIds(items) {
+  const seen = new Map();
+  return items.map((item, index) => {
+    const base = slugify(item.title ?? "") || String(item.id ?? index + 1);
+    const count = (seen.get(base) ?? 0) + 1;
+    seen.set(base, count);
+    return count === 1 ? base : `${base}-${count}`;
+  });
+}
+
 /**
  * "What's included" interactive body: a vertical tab list beside a sticky
  * panel. Kept as the smallest client leaf — the panels (copy + diagrams)
@@ -39,6 +66,8 @@ export default function LdOfferingTabs({ items, panels }) {
   const tabRefs = useRef([]);
 
   if (!items?.length) return null;
+
+  const ids = tabIds(items);
 
   function select(index) {
     setActiveIndex(index);
@@ -75,16 +104,15 @@ export default function LdOfferingTabs({ items, panels }) {
 
           return (
             <button
-              key={item.id}
+              key={ids[index]}
               ref={(node) => {
                 tabRefs.current[index] = node;
               }}
-              id={`oft-${item.id}`}
+              id={`oft-${ids[index]}`}
               type="button"
               role="tab"
-             
               aria-selected={isActive}
-              aria-controls={`ofp-${item.id}`}
+              aria-controls={`ofp-${ids[index]}`}
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(index)}
               onKeyDown={(event) => onKeyDown(event, index)}
@@ -121,10 +149,10 @@ export default function LdOfferingTabs({ items, panels }) {
       <Box className="min-[901px]:sticky min-[901px]:top-[calc(90px+var(--mobile-toc-h,0px))]">
         {items.map((item, index) => (
           <Box
-            key={item.id}
-            id={`ofp-${item.id}`}
+            key={ids[index]}
+            id={`ofp-${ids[index]}`}
             role="tabpanel"
-            aria-labelledby={`oft-${item.id}`}
+            aria-labelledby={`oft-${ids[index]}`}
             tabIndex={0}
             hidden={index !== activeIndex}
             className="flex min-h-105 flex-col gap-6 rounded-[14px] border border-ink/12 bg-white px-8 py-7.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy p-5 sm:p-6.5 [[hidden]]:hidden"

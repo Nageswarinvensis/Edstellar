@@ -115,6 +115,7 @@ export default function DeliveryModeTabs({ tabs, topic }) {
     <Box>
       <Box
         role="tablist"
+        aria-label={topic ? `${topic} delivery modes` : "Delivery modes"}
         className="mb-8 flex flex-wrap border-b border-ink/12"
       >
         {tabs.map((tab, index) => {

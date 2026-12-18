@@ -51,7 +51,12 @@ const SCOPE_ACTION_TITLES = {
                   {data.tabLabel}
                 </Text>
 
-                <Box role="tablist" className="flex flex-wrap gap-2">
+                <Box
+                  role="tablist"
+                  // Named by the visible label above it ("Team size").
+                  aria-label={data.tabLabel || "Scope options"}
+                  className="flex flex-wrap gap-2"
+                >
                   {data.tabs.map((tab, index) => {
                     const isActive = activeTab === index;
                     const tabKey = tab.id ?? index;

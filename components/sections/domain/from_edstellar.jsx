@@ -13,8 +13,10 @@ export default function FromEdstellar({ data }) {
     <Section id="from-edstellar" className="bg-paper-cream">
       <Box>
         <Reveal delay={1}>
+          {/* A real heading (styled as a kicker), so the service cards' <h3>s
+              sit under their own <h2>, not under the process section's. */}
           <Text
-            as="p"
+            as="h2"
             className="font-mono text-[10px] font-normal tracking-[0.25em] text-ink-muted uppercase"
           >
             {data.label}

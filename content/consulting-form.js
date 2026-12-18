@@ -187,6 +187,62 @@ export const CHALLENGES_BY_INTEREST = Object.fromEntries(
   CONSULTING_GROUPS.flatMap((group) => group.pages.map((page) => [page, group.challenges])),
 );
 
+/**
+ * The "Primary consulting interest" each page pre-selects in its form, by URL
+ * path. Values must be names from `CONSULTING_GROUPS` (they are what Zoho
+ * receives). A page not listed here starts with no interest selected.
+ */
+const LD = "/learning-development-consulting-services";
+const OD = "/organizational-development-consulting";
+const TA = "/talent-assessment-services";
+const CS = "/coaching-solutions";
+
+export const INTEREST_BY_PATH = {
+  [LD]: "L&D Consulting Services",
+  [`${LD}/learning-strategy`]: "Learning Strategy",
+  [`${LD}/learning-content-design-development`]: "Learning Content Design and Development",
+  [`${LD}/learning-technology`]: "Learning Technology Consulting",
+
+  "/training-needs-analysis-services": "Training Needs Analysis Services",
+
+  [OD]: "OD Consulting Services",
+  [`${OD}/change-management`]: "Change Management Consulting",
+  [`${OD}/leadership-effectiveness`]: "Leadership Effectiveness Consulting",
+  [`${OD}/organization-design`]: "Organization Design Consulting",
+  [`${OD}/succession-planning`]: "Succession Planning Consulting",
+  [`${OD}/performance-management`]: "Performance Management Consulting",
+  [`${OD}/employee-engagement`]: "Employee Engagement Consulting",
+  [`${OD}/cultural-transformation`]: "Culture Transformation Consulting",
+  [`${OD}/strategic-workforce-planning`]: "Strategic Workforce Planning",
+  [`${OD}/diversity-equity-inclusion`]: "DEI Consulting",
+
+  [TA]: "Talent Assessment Services",
+  [`${TA}/pre-employment-assessment`]: "Pre-employment Assessment",
+  [`${TA}/psychometric-assessment`]: "Psychometric Assessment",
+  [`${TA}/360-degree-feedback`]: "360-degree Feedback",
+  [`${TA}/leadership-assessment`]: "Leadership Assessment",
+  [`${TA}/employee-engagement-survey`]: "Employee Engagement Survey",
+  [`${TA}/skills-proficiency-assessment`]: "Skills and Proficiency Assessment",
+  [`${TA}/cognitive-ability-aptitude-testing`]: "Cognitive Ability and Aptitude Testing",
+  [`${TA}/behavioral-assessment`]: "Behavioral Assessment",
+  [`${TA}/assessment-development-centers`]: "Assessment and Development Centers",
+  [`${TA}/emotional-intelligence-assessment`]: "Emotional Intelligence Assessment",
+  [`${TA}/team-effectiveness-assessment`]: "Team Effectiveness Assessment",
+  [`${TA}/culture-assessment`]: "Culture Assessment",
+  [`${TA}/english-proficiency-assessment`]: "English Proficiency Assessment",
+
+  [CS]: "Coaching Solutions",
+  [`${CS}/executive-coaching`]: "Executive Coaching",
+  [`${CS}/leadership-coaching`]: "Leadership Coaching",
+  [`${CS}/first-time-manager-coaching`]: "First-time Manager Coaching",
+  [`${CS}/career-transition-coaching`]: "Career Transition Coaching",
+  [`${CS}/performance-coaching`]: "Performance Coaching",
+  [`${CS}/team-coaching`]: "Team Coaching",
+
+  "/managed-learning-services": "Managed Learning Services",
+  "/managed-learning-services/managed-training": "Managed Training Services",
+};
+
 export const EMPLOYEES_IMPACTED = [
   "Less than 50",
   "50-100",

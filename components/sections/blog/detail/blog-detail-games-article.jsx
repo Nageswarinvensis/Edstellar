@@ -28,6 +28,8 @@ const hashId = (a) => a?.getAttribute("href")?.match(/^#(.+)$/)?.[1] ?? "";
  * - games: the finder cards (data-min/max/time/remote/stage, name, stage)
  *   and each activity's first debrief question
  * - gaps: the gap table rows (data-gap, gap name, game links in order)
+ * - stages (self-check): the stage table rows (data-stage, "Stage 1: name")
+ *   and the `.games-stage` sections
  * - agenda: the sample session's blocks (end minute, game link, label)
  * - images: the gallery cards in order, with the matching figure's caption
  */
@@ -39,6 +41,7 @@ function readData(root) {
     return {
       id,
       name: text(card.querySelector("b")),
+      stage: card.dataset.stage,
       stageName: text(card.querySelector(".games-card-stage")),
       size: `${min}–${max}`,
       min,
@@ -182,6 +185,18 @@ function setup(root) {
 
   root.classList.add("is-ready");
 
+  // A link to the h2 that opens the section holding `el` (a tool in the body).
+  const sectionLink = (h2, label) =>
+    h2 ? `<a href="#${esc(h2.id)}" title="Jump to the section: ${esc(text(h2))}">${esc(label)}</a>` : "";
+  const sectionHeading = (el) => {
+    while (el && el.parentElement !== root) el = el.parentElement;
+    for (let p = el?.previousElementSibling; p; p = p.previousElementSibling) if (p.matches("h2[id]")) return p;
+    return null;
+  };
+  const planSection = sectionHeading(byId("session-planner"));
+  // The planner's own name in the body ("Session planner", "Agenda builder").
+  const planLabel = text(byId("session-planner")?.querySelector(".games-label")).toLowerCase() || "session planner";
+
   /* ---------- Game finder: filter the game cards ---------- */
   const finder = byId("game-finder");
   if (finder) {
@@ -221,8 +236,12 @@ function setup(root) {
           }
         }
       });
+      // wording from the body when it sets it (an activities blog), else games
       const count = byId("game-finder-count");
-      if (count) count.textContent = shown === 1 ? "1 game fits" : `${shown} games fit`;
+      if (count) {
+        const { countOne = "1 game fits", countMany = "{n} games fit" } = count.dataset;
+        count.textContent = shown === 1 ? countOne : countMany.replace("{n}", shown);
+      }
       const empty = byId("game-finder-empty");
       if (empty) empty.hidden = shown > 0;
     };
@@ -281,20 +300,12 @@ function setup(root) {
     // Next steps link to sections that are in this article: the section
     // holding the session planner, the "how to run" section, and the course
     // CTA nearest the top game.
-    const sectionLink = (h2, label) =>
-      h2 ? `<a href="#${esc(h2.id)}" title="Jump to the section: ${esc(text(h2))}">${esc(label)}</a>` : "";
-    const planSection = (() => {
-      let el = byId("session-planner");
-      while (el && el.parentElement !== root) el = el.parentElement;
-      for (let p = el?.previousElementSibling; p; p = p.previousElementSibling) if (p.matches("h2[id]")) return p;
-      return null;
-    })();
     const howTo = byId("how-to-run");
     const nextSteps = (game, gameLinkFn) => {
       const course = courseFor(root, game.id);
       return [
         `Run ${gameLinkFn(game)} first and protect the debrief time.`,
-        planSection && `Fit it into a session with the ${sectionLink(planSection, "session planner")}.`,
+        planSection && `Fit it into a session with the ${sectionLink(planSection, planLabel)}.`,
         howTo && `Read ${sectionLink(howTo, text(howTo).replace(/^./, (c) => c.toLowerCase()))} before the day.`,
         course &&
           `Want your trainers to run games like this every time? See the <a href="${esc(course.href)}" title="Go to Edstellar’s ${esc(course.label)} page">${esc(course.label)}</a>.`,
@@ -347,16 +358,142 @@ function setup(root) {
     });
   }
 
-  /* ---------- Gap table: hovering a game lights up its finder card ---------- */
-  const gapTable = byId("game-gap-table");
-  if (gapTable) {
+  /* ---------- Self-check: rate each stage's symptom -> the stage to start with ----------
+     The earliest stage rated "Often" or more wins (fixing it makes the later
+     stages easier); with none that high, the highest rating; with nothing
+     above "Rarely", stage 1. Then up to three of that stage's games, the
+     ones that fit the group size and session length first. */
+  const check = byId("stage-check");
+  if (check && data.acts.length) {
+    const rows = [...check.querySelectorAll(".games-check-row[data-stage]")];
+    const keys = rows.map((r) => r.dataset.stage);
+    const names = keys.map((key, i) => {
+      const cell = root.querySelector(`#game-stage-table tr[data-stage="${CSS.escape(key)}"] td`);
+      const h2 = root.querySelector(`.games-stage[data-stage="${CSS.escape(key)}"] h2`);
+      return (text(cell) || text(h2)).replace(/^Stage \d+\s*:?\s*/i, "") || `Stage ${i + 1}`;
+    });
+    const sections = keys.map((key) => root.querySelector(`.games-stage[data-stage="${CSS.escape(key)}"]`));
+    const often = 3;
+    const vals = {};
+    const ratingText = (row, v) => text(row.querySelector(`[data-rating="${v}"]`));
+    const hint = byId("stage-check-hint");
+    const show = () => {
+      let idx = keys.findIndex((k) => vals[k] >= often);
+      let why = "This is the earliest gap you see often. Start here: fixing it first makes the later stages easier.";
+      if (idx < 0) {
+        const max = Math.max(...keys.map((k) => vals[k]));
+        if (max <= 1) {
+          idx = 0;
+          why = `You rarely see any of these. Start with stage 1, ${names[0].toLowerCase()}, so everyone shares the same baseline, and check again in a month.`;
+        } else {
+          idx = keys.findIndex((k) => vals[k] === max);
+          why = "Nothing shows up often yet. Your strongest signal is this one, so start here before it grows.";
+        }
+      }
+      const key = keys[idx];
+      const stageNo = idx + 1;
+      byId("stage-check-result").hidden = false;
+      if (hint) hint.textContent = "";
+
+      const board = byId("stage-check-board");
+      board?.querySelectorAll(".games-check-square").forEach((sq, i) => sq.classList.toggle("is-active", i === stageNo));
+      board?.style.setProperty("--step", stageNo);
+      board?.setAttribute("aria-label", `Your team is on stage ${stageNo}: ${names[idx]}`);
+      byId("stage-check-heading").textContent = `Stage ${stageNo}: ${names[idx]}`;
+      byId("stage-check-why").textContent = why;
+
+      const bars = byId("stage-check-bars");
+      bars.innerHTML = "";
+      rows.forEach((row, i) => {
+        const k = keys[i];
+        const label = `Stage ${i + 1}, ${names[i]}: ${ratingText(row, vals[k])}`;
+        const bar = document.createElement("div");
+        bar.className = `games-check-bar${vals[k] >= often ? " is-high" : ""}`;
+        bar.setAttribute("role", "img");
+        bar.setAttribute("aria-label", label);
+        bar.title = label;
+        bar.innerHTML = `<b>${i + 1} · ${esc(names[i])}</b><span>${esc(ratingText(row, vals[k]))}</span><i></i>`;
+        bars.appendChild(bar);
+        const top = row.querySelectorAll("[data-rating]").length - 1 || 1;
+        frames.add(requestAnimationFrame(() => frames.add(requestAnimationFrame(() => {
+          bar.querySelector("i").style.setProperty("--w", `${(vals[k] / top) * 100}%`);
+        }))));
+      });
+
+      const size = +byId("stage-check-size")?.value || 12;
+      const len = +byId("stage-check-length")?.value || 60;
+      const fitScore = (a) => (size >= a.min && size <= a.max ? 0 : 2) + (a.time <= len ? 0 : 1);
+      const picks = data.acts.filter((a) => a.stage === key).sort((x, y) => fitScore(x) - fitScore(y)).slice(0, 3);
+      const cards = byId("stage-check-cards");
+      cards.innerHTML = "";
+      picks.forEach((a, i) => {
+        const fitsSize = size >= a.min && size <= a.max;
+        const fitsTime = a.time <= len;
+        const card = document.createElement("a");
+        card.className = "games-finder-card";
+        card.href = `#${a.id}`;
+        card.title = `Jump to the activity: ${a.name}`;
+        card.style.setProperty("--k", i);
+        card.innerHTML =
+          `<span class="games-card-stage">Play this</span><b>${esc(a.name)}</b>` +
+          `<span class="games-card-meta">👥 ${esc(a.size)} · ⏱ ${a.time} min</span>` +
+          `<span class="games-card-skills">${
+            fitsSize && fitsTime
+              ? "Fits your group and session"
+              : !fitsSize
+                ? "Check the group size: split into smaller groups"
+                : "Longer than your session: run a short version"
+          }</span>`;
+        cards.appendChild(card);
+      });
+
+      const first = picks[0];
+      const course = first && courseFor(root, first.id);
+      const stageHeading = sections[idx]?.querySelector("h2[id]");
+      byId("stage-check-next").innerHTML = [
+        first &&
+          `Run <a href="#${esc(first.id)}" title="Jump to the activity: ${esc(first.name)}">${esc(first.name)}</a> first, and keep 10 minutes for the debrief.`,
+        sections[idx] &&
+          `Read the other activities for <a href="#${esc(sections[idx].id)}" title="Jump to the section: ${esc(text(stageHeading))}">stage ${stageNo}</a> and pick a second one for next week.`,
+        planSection && `Plan the session with the ${sectionLink(planSection, planLabel)} (start from the sample).`,
+        course &&
+          `Want your managers to lead this stage themselves? See the <a href="${esc(course.href)}" title="Go to Edstellar’s ${esc(course.label)} page">${esc(course.label)}</a>.`,
+      ]
+        .filter(Boolean)
+        .map((line) => `<li>${line}</li>`)
+        .join("");
+    };
+    const rated = () => keys.every((k) => k in vals);
+    on(check, "click", (e) => {
+      const button = e.target.closest(".games-rating [data-rating]");
+      const row = button?.closest(".games-check-row[data-stage]");
+      if (!row) return;
+      row.querySelectorAll("[data-rating]").forEach((b) => {
+        b.classList.toggle("is-active", b === button);
+        b.setAttribute("aria-pressed", b === button);
+      });
+      vals[row.dataset.stage] = +button.dataset.rating;
+      if (rated()) show();
+      else if (hint) {
+        const left = keys.filter((k) => !(k in vals)).length;
+        hint.textContent = `${left} more to rate`;
+      }
+    });
+    ["stage-check-size", "stage-check-length"].forEach((id) => {
+      on(byId(id), "change", () => rated() && show());
+      on(byId(id), "input", () => rated() && show());
+    });
+  }
+
+  /* ---------- Gap / stage table: hovering a game lights up its finder card ---------- */
+  root.querySelectorAll("#game-gap-table, #game-stage-table").forEach((table) => {
     const card = (e) => {
       const a = e.target.closest('a[href^="#"]');
       return a && root.querySelector(`#game-finder .games-finder-card[href="${CSS.escape(a.getAttribute("href"))}"]`);
     };
-    on(gapTable, "mouseover", (e) => card(e)?.classList.add("is-highlighted"));
-    on(gapTable, "mouseout", (e) => card(e)?.classList.remove("is-highlighted"));
-  }
+    on(table, "mouseover", (e) => card(e)?.classList.add("is-highlighted"));
+    on(table, "mouseout", (e) => card(e)?.classList.remove("is-highlighted"));
+  });
 
   /* ---------- Stage ribbon: which session moment you are in; click to jump ---------- */
   const ribbon = byId("game-stage-ribbon");
@@ -366,7 +503,7 @@ function setup(root) {
     segs.forEach((s, i) => {
       s.tabIndex = 0;
       s.setAttribute("role", "button");
-      s.title = `Jump to the ${s.textContent} games`;
+      s.title = `Jump to the section: ${text(stages[i]?.querySelector("h2")) || s.textContent}`;
       const go = () => stages[i]?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       on(s, "click", go);
       on(s, "keydown", (e) => {
@@ -472,7 +609,7 @@ function setup(root) {
     const seed = () => (data.agenda || []).forEach((x) => addRow(x.act || "", x.d, x.act ? "" : x.what));
     const asText = () => {
       let t = 0;
-      const out = [`Training session plan with games (from ${text(document.querySelector("h1")) || document.title})`];
+      const out = [`Session plan (from ${text(document.querySelector("h1")) || document.title})`];
       rows.querySelectorAll(".games-planner-row").forEach((r) => {
         const s = r.querySelector("select");
         const m = +r.querySelector("input").value || 0;
@@ -496,12 +633,15 @@ function setup(root) {
     });
     on(byId("session-planner-copy"), "click", (e) => {
       const button = e.currentTarget;
+      // the body's own label ("Copy plan", "Copy agenda"), kept across quick repeat clicks
+      button.dataset.label ||= button.textContent;
+      const label = button.dataset.label;
       const text = asText();
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
         () => {
           button.textContent = "Copied";
           later(() => {
-            button.textContent = "Copy plan";
+            button.textContent = label;
           }, 1600);
         },
         () => window.prompt("Copy your session plan:", text),

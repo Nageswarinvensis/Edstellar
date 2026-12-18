@@ -87,7 +87,7 @@ function OperatingModelDiagram({ diagram }) {
   );
 }
 
-function CompetencyMatrixDiagram({ diagram }) {
+function CompetencyMatrixDiagram({ diagram, title }) {
   const levels = diagram.levels ?? [];
   const legend = diagram.legend ?? [];
   const grid =
@@ -97,7 +97,10 @@ function CompetencyMatrixDiagram({ diagram }) {
     <Box className="flex w-full flex-col items-center gap-6">
       <Box
         role="table"
-        aria-label="Competency levels by capability"
+        // Named for what this grid shows: the CMS `table_label`, else the
+        // tab's title. (A fixed "Competency levels" label was wrong on
+        // pages where the grid holds integrations or content formats.)
+        aria-label={diagram.table_label || title || "Capability levels"}
         className="flex w-full max-w-115 flex-col gap-1.5 sm:w-auto"
       >
         <Box role="row" className={grid}>
@@ -188,7 +191,9 @@ function CurriculumTreeDiagram({ diagram }) {
               ))}
             </Box>
             <Text as="span" className="sr-only">
-              {`${path.modules} programs`}
+              {/* The unit the squares count: the CMS `unit` (e.g. "steps" on
+                  a rollout plan), else "programs" as on a curriculum. */}
+              {`${path.modules} ${diagram.unit || "programs"}`}
             </Text>
           </Box>
         ))}
@@ -312,13 +317,13 @@ const DIAGRAMS = {
  *
  * Design: `.dg`, `.dg-lab`, `.al2`, `.om`, `.mx2`, `.ct`, `.ds2`, `.gov2`.
  */
-export default function Diagram({ diagram }) {
+export default function Diagram({ diagram, title }) {
   const Component = DIAGRAMS[diagram?.type];
   if (!Component) return null;
 
   return (
     <Box className="flex w-full flex-1 flex-col items-center justify-center gap-6">
-      <Component diagram={diagram} />
+      <Component diagram={diagram} title={title} />
       {diagram.caption ? (
         <Text as="span" className={cn(MONO_LABEL, "text-center tracking-[0.1em]")}>
           {diagram.caption}
