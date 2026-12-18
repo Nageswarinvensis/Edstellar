@@ -24,9 +24,6 @@ const MOBILE_CROPS = {
     "/images/company/contact-hero-m720.webp 720w, /images/company/contact-hero-m1080.webp 1080w",
 };
 
-/** The CMS sends the hero image without alt text. */
-const HERO_IMAGE_ALT = "Two colleagues collaborating at a desk";
-
 export async function generateMetadata() {
   const page = await getContactPage();
   if (!page) return {};
@@ -95,8 +92,9 @@ export default async function ContactUsPage() {
         image={
           contact.image?.src
             ? {
-                alt: HERO_IMAGE_ALT,
                 ...contact.image,
+                // A decorative stock photo: empty alt so screen readers skip it.
+                alt: "",
                 mobileSrcSet: MOBILE_CROPS[contact.image.src],
               }
             : null
@@ -104,7 +102,7 @@ export default async function ContactUsPage() {
       >
         <a
           href={`mailto:${contact.email}`}
-          title="Click Here to Email Edstellar"
+          title="Click here to email Edstellar"
           className="border-b-2 border-transparent font-display text-[clamp(20px,2.4vw,28px)] font-semibold text-lime transition-colors hover:border-lime"
         >
           {contact.email}

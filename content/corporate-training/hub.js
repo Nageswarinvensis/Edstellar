@@ -44,14 +44,6 @@ export const CORPORATE_TRAINING_HUB = {
       width: 1672,
       height: 941,
     },
-    confidence: [
-      { icon: "monitor", label: "2,000+ programs" },
-      { icon: "layers", label: "76 domains" },
-      { icon: "users", label: "5,000+ vetted trainers" },
-      { icon: "pin", label: "100+ countries" },
-      { icon: "languages", label: "10+ languages" },
-      { icon: "shield", label: "ISO 9001 & 27001" },
-    ],
   },
 
   proof: [
@@ -59,6 +51,7 @@ export const CORPORATE_TRAINING_HUB = {
     { value: "76", label: "training domains" },
     { value: "5,000+", label: "vetted trainers and coaches" },
     { value: "100+", label: "countries delivered in" },
+    { value: "10+", label: "delivery languages" },
   ],
 
   clients: {
@@ -81,7 +74,7 @@ export const CORPORATE_TRAINING_HUB = {
       { tag: "Leadership", label: "Transformational leadership", href: "/corporate-training/leadership/transformational-leadership-course", title: "Click here to view the Transformational Leadership training program" },
       { tag: "AI", label: "AI change management & workforce transformation", href: "/corporate-training/ai/ai-change-management-workforce-transformation-course", title: "Click here to view the AI Change Management training program" },
       { tag: "Leadership", label: "Executive communication & influence", href: "/corporate-training/leadership/executive-communication-influence-course", title: "Click here to view the Executive Communication training program" },
-      { tag: "Soft Skills", label: "Collaboration in hybrid & AI-augmented teams", href: "/corporate-training/soft-skills/collaborative-intelligence-course", title: "Click here to view the Collaboration Skills training program" },
+      { tag: "Soft Skills", label: "Collaboration in hybrid & AI-augmented teams", href: "/corporate-training/soft-skills/collaboration-in-hybrid-ai-augmented-teams-course", title: "Click here to view the Collaboration in Hybrid and AI-Augmented Teams training program" },
     ],
     cta_label: "View program",
   },
@@ -181,7 +174,7 @@ export const CORPORATE_TRAINING_HUB = {
         items: [
           { label: "Executives and senior leaders", sub: "Strategy, executive communication, leading through AI", href: "/corporate-training/leadership", title: "Click here to view leadership training for executives" },
           { label: "People managers", sub: "Coaching, feedback, performance and change", href: "/corporate-training/leadership", title: "Click here to view training for people managers" },
-          { label: "Technical and IT teams", sub: "AI, cloud, cybersecurity, data and DevOps", href: "/corporate-training/ai", title: "Click here to view training for technical and IT teams" },
+          { label: "Technical and IT teams", sub: "AI, cloud, cybersecurity, data and DevOps", href: "/corporate-training-catalog", title: "Click here to view training for technical and IT teams" },
           { label: "Sales and customer teams", sub: "Sales, negotiation and customer experience", href: "/corporate-training/sales", title: "Click here to view training for sales and customer teams" },
           { label: "All employees", sub: "Compliance, wellbeing, AI fluency and soft skills", href: "/corporate-training/soft-skills", title: "Click here to view training for all employees" },
         ],
@@ -212,7 +205,7 @@ export const CORPORATE_TRAINING_HUB = {
         tagline: "Find the gap",
         links: [
           { label: "Training needs analysis", href: "/training-needs-analysis-services", title: "Click here to learn about training needs analysis" },
-          { label: "Capability OS", href: null },
+          { label: "Capability OS", href: "/platforms/capability-os", title: "Click here to view the Capability OS platform", native: true },
         ],
       },
       {
@@ -244,8 +237,8 @@ export const CORPORATE_TRAINING_HUB = {
         name: "Advance",
         tagline: "Sustain and measure",
         links: [
-          { label: "Orbit 360 feedback", href: null },
-          { label: "Spectra LMS", href: null },
+          { label: "Orbit 360 feedback", href: "/platforms/orbit", title: "Click here to view the Orbit platform", native: true },
+          { label: "Spectra LMS", href: "/platforms/spectra-lms", title: "Click here to view the Spectra LMS platform", native: true },
         ],
       },
     ],
@@ -485,7 +478,7 @@ export const CORPORATE_TRAINING_HUB = {
         answer:
           "Yes. Edstellar answers RFPs, RFQs, government tenders and procurement portals with one integrated proposal, within 15 working days of clarifications. Send your RFP.",
         answer_links: [
-          { text: "Send your RFP", href: "#contact", title: "Send your RFP to Edstellar" },
+          { text: "Send your RFP", href: "/request-for-proposal", title: "Send your RFP to Edstellar" },
         ],
       },
       {

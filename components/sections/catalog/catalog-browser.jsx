@@ -65,7 +65,7 @@ export default function CatalogBrowser({ data, domains }) {
     <Box>
       <Box className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <Text as="p" role="status" className="text-[15px] text-ink/70">
-          Showing <b className="font-semibold text-ink">{shownCount}</b> of {domains.length} programs · {totalCourses.toLocaleString("en-US")} programs
+          Showing <b className="font-semibold text-ink">{shownCount}</b> of {domains.length} domains · {totalCourses.toLocaleString("en-US")} programs
         </Text>
         <Box role="search" className="relative w-full sm:w-105">
           <label htmlFor="catalog-q" className="sr-only">
@@ -131,10 +131,11 @@ export default function CatalogBrowser({ data, domains }) {
           let tileIndex = 0;
           return (
             <li key={domain.slug} id={domain.slug} hidden={!result.visible} className="scroll-mt-32 border-b border-ink/12">
-              {/* A heading by role, not an <h3>: the global h1–h3 `span` rule
-                  (serif italic emphasis) would otherwise italicise every
-                  span in this row. */}
-              <Box role="heading" aria-level={3}>
+              {/* A real <h3> (crawlers ignore role="heading"). The global
+                  `h1–h3 span` rule (serif italic accent) sits outside the
+                  Tailwind layers, so the spans below mark their own font
+                  classes important (`!`) to keep this row's look. */}
+              <Box as="h3" className="m-0 [&_span]:not-italic!">
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -143,16 +144,16 @@ export default function CatalogBrowser({ data, domains }) {
                   onClick={() => toggle(setOpen, domain.slug)}
                   className="flex w-full cursor-pointer items-center gap-2.5 py-5 pr-2 text-left sm:gap-4"
                 >
-                  <Text as="span" className="w-7 flex-none font-mono text-[11.5px] text-ink-muted sm:w-9">
+                  <Text as="span" className="w-7 flex-none font-mono! text-[11.5px] text-ink-muted sm:w-9">
                     {pad(index + 1)}
                   </Text>
                   {/* `min-w-0` lets a long domain name wrap on a phone instead of
                       pushing the count and chevron past the screen edge. */}
-                  <Text as="span" className="min-w-0 font-display text-[clamp(17px,1.6vw,20px)] font-semibold text-ink max-sm:flex-1">
+                  <Text as="span" className="min-w-0 font-display! text-[clamp(17px,1.6vw,20px)] font-semibold! text-ink max-sm:flex-1">
                     {domain.name} training
                   </Text>
                   <Box as="span" aria-hidden="true" className="h-px flex-1 border-t border-dotted border-ink/25 max-sm:hidden" />
-                  <Text as="span" className="font-mono text-[12.5px] whitespace-nowrap text-ink-muted">
+                  <Text as="span" className="font-mono! text-[12.5px] whitespace-nowrap text-ink-muted">
                     {domain.courses.length} {domain.courses.length === 1 ? "program" : "programs"}
                   </Text>
                   <ChevronDown size={18} aria-hidden="true" className={cn("flex-none text-ink transition-transform", isOpen && "rotate-180")} />

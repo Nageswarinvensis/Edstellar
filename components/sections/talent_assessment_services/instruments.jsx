@@ -23,6 +23,19 @@ const DEFAULT_LEGEND = {
   0: "Not used for this",
 };
 
+/**
+ * A tool's `fit` scores as numbers, one per column. The CMS sends a list
+ * (`[2, 0, 2, 0]`) when a page is imported, but text (`"[2,0,2,2]"` or
+ * `"2,0,2,2"`) when the field is typed in its editor — read the digits out of
+ * either. Anything else is no scores, so the row shows "not used" dots
+ * instead of crashing the page.
+ */
+function toFitScores(fit) {
+  if (Array.isArray(fit)) return fit.map(Number);
+  if (typeof fit === "string") return (fit.match(/\d+/g) ?? []).map(Number);
+  return [];
+}
+
 /** One fit cell — a dot plus a screen-reader label. */
 function FitDot({ value, labels }) {
   return (
@@ -208,12 +221,13 @@ export default function Instruments({ data }) {
                           {tool.note}
                         </Text>
                       </th>
-                      {tool.fit.map((value, index) => (
+                      {/* One cell per column, so a short or missing `fit` never shifts the row. */}
+                      {columns.map((col, index) => (
                         <td
-                          key={columns[index]}
+                          key={col}
                           className="border-b border-ink/12 px-4 py-3.5 text-center"
                         >
-                          <FitDot value={value} labels={fitLabels} />
+                          <FitDot value={toFitScores(tool.fit)[index]} labels={fitLabels} />
                         </td>
                       ))}
                       <td className="min-w-60 border-b border-ink/12 px-4 py-3.5 text-left text-[14px] leading-[1.5] text-ink/80">

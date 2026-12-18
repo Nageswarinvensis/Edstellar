@@ -21,7 +21,7 @@ export default function EnquiryFallback({ data }) {
           </Text>
           <Text as="p">
             Email{" "}
-            <a href={`mailto:${data.email}`} title="Click Here to Email Edstellar" className="text-ink hover:underline">
+            <a href={`mailto:${data.email}`} title="Click here to email Edstellar" className="text-ink hover:underline">
               {data.email}
             </a>{" "}
             or call the team closest to you.
@@ -32,7 +32,7 @@ export default function EnquiryFallback({ data }) {
             <a
               key={phone.tel}
               href={`tel:${phone.tel}`}
-              title={`Click Here to Call ${phone.label}`}
+              title={`Click here to call ${phone.label}`}
               className="inline-flex min-h-9 items-center rounded-full border border-ink/22 px-3.5 py-2 font-mono text-[13px] text-ink hover:bg-paper-warm"
             >
               {phone.label}

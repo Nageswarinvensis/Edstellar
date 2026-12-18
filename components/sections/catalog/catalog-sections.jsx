@@ -9,6 +9,7 @@ import RichHeading from "@/components/common/rich-heading";
 import Breadcrumbs from "@/components/common/breadcrumbs";
 import FaqDetails from "@/components/common/faq-details";
 import { CtaButton } from "@/components/common/cta-button";
+import { BROCHURE_BUTTON_PROPS, isBrochureHref } from "@/lib/brochure-button";
 import CatalogBrowser from "@/components/sections/catalog/catalog-browser";
 import BriefBuilder from "@/components/sections/catalog/brief-builder";
 
@@ -97,6 +98,15 @@ export function CatalogProof({ data }) {
                 </>
               );
               const className = "flex items-center gap-3 rounded-full border border-paper/20 py-1.5 pr-5 pl-1.5 font-display text-[14.5px] font-semibold text-paper hover:border-lime";
+              // The catalog download opens the gated-download drawer
+              // (BrochureGate), so it is a button, not a link to "#brochure".
+              if (isBrochureHref(action.href)) {
+                return (
+                  <button key={action.label} {...BROCHURE_BUTTON_PROPS} title={action.title} className={`${className} cursor-pointer`}>
+                    {content}
+                  </button>
+                );
+              }
               return action.href.startsWith("/") ? (
                 <Link key={action.label} href={action.href} title={action.title} className={className}>
                   {content}

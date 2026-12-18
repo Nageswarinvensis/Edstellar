@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
@@ -243,6 +244,8 @@ function Rail({ lit, onOpenBrief }) {
  * out of the tab order.
  */
 export default function MegaMenu({ onOpenBrief }) {
+  // "Contact Us" is a plain link: mark it as the current page on /contact-us.
+  const onContactPage = usePathname() === "/contact-us";
   const [openId, setOpenId] = useState(null);
   const [pv, setPv] = useState(null);
   const [activeHref, setActiveHref] = useState(null);
@@ -351,6 +354,7 @@ export default function MegaMenu({ onOpenBrief }) {
               prefetch={false}
               href="/contact-us"
               title="Click here to view Edstellar's contact details"
+              aria-current={onContactPage ? "page" : undefined}
               onMouseEnter={close}
               onFocus={close}
               className={`relative inline-flex items-center whitespace-nowrap px-2 py-5 font-body text-[14px] font-medium text-navy max-[1439px]:px-1.5 max-[1279px]:px-1 ${TAB_UNDERLINE} after:scale-x-0 hover:after:scale-x-100`}

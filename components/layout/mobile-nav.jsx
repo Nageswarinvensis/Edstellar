@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
@@ -36,6 +37,7 @@ function Chevron() {
  * menu, which always renders.
  */
 export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
+  const onContactPage = usePathname() === "/contact-us";
   useEffect(() => {
     if (!open) return undefined;
 
@@ -193,6 +195,7 @@ export default function MobileNav({ id, open, onClose, onOpenBrief, cta }) {
             prefetch={false}
             href="/contact-us"
             title="Click here to view Edstellar's contact details"
+            aria-current={onContactPage ? "page" : undefined}
             onClick={onClose}
             className="border-b border-ink/12 py-4 font-display text-[17px] font-semibold text-ink"
           >

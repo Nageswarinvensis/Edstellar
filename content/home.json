@@ -723,7 +723,7 @@
           "role": "Motivational Skills",
           "location": "Bangalore, India",
           "since": "2017",
-          "photo": "/images/trainers/nibedita-bangalore-india.webp"
+          "photo": "https://media.edstellar.com/trainer_profile/nibedita-bangalore-india.webp"
         },
         {
           "name": "Simon",
@@ -731,7 +731,7 @@
           "role": "Self Awareness",
           "location": "Ubud, Indonesia",
           "since": "2017",
-          "photo": "/images/trainers/simon-ubud-indonesia.webp"
+          "photo": "https://media.edstellar.com/trainer_profile/simon-ubud-indonesia.webp"
         },
         {
           "name": "Roberta",
@@ -747,7 +747,7 @@
           "role": "First Aid and CPR",
           "location": "Ahmedabad, India",
           "since": "2016",
-          "photo": "/images/trainers/harshil-ahmedabad-india.webp"
+          "photo": "https://media.edstellar.com/trainer_profile/harshil-ahmedabad-india.webp"
         }
       ]
     },

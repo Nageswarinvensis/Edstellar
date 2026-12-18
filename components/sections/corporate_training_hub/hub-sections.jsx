@@ -68,14 +68,17 @@ export function HubHero({ data, proof, breadcrumbs }) {
               </CtaButton>
             </Box>
             <Microcopy>{data.microcopy}</Microcopy>
-            <Box as="ul" className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2.5 p-0">
-              {data.confidence.map((item) => (
-                <Box as="li" key={item.label} className="flex items-center gap-2 text-[13.5px] text-ink-muted">
-                  <Box as="span" className="size-2 flex-none rounded-full bg-lime" />
-                  {item.label}
-                </Box>
-              ))}
-            </Box>
+            {/* Optional hero bullets; the facts now sit in the navy band below. */}
+            {data.confidence?.length ? (
+              <Box as="ul" className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2.5 p-0">
+                {data.confidence.map((item) => (
+                  <Box as="li" key={item.label} className="flex items-center gap-2 text-[13.5px] text-ink-muted">
+                    <Box as="span" className="size-2 flex-none rounded-full bg-lime" />
+                    {item.label}
+                  </Box>
+                ))}
+              </Box>
+            ) : null}
           </Reveal>
 
           <Reveal delay={1}>
@@ -95,7 +98,7 @@ export function HubHero({ data, proof, breadcrumbs }) {
       </Section>
 
       <Box as="section" aria-label="Edstellar at a glance" className="bg-navy px-5 py-8 lg:px-10">
-        <Box as="dl" className="mx-auto my-0 grid max-w-7xl grid-cols-2 gap-y-6 sm:grid-cols-4 lg:grid-cols-4">
+        <Box as="dl" className="mx-auto my-0 grid max-w-7xl grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
           {proof.map((item) => (
             <Box key={item.label} className="flex flex-col-reverse border-paper/12 pr-4 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
               <dt className="mt-1.5 text-[14px] leading-snug text-paper/70">{item.label}</dt>
@@ -153,7 +156,11 @@ export function HubTopPrograms({ data }) {
               title={item.title}
               className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-olive hover:underline"
             >
-              {data.cta_label} <ArrowRight size={12} />
+              {/* The program name, for screen readers: ten links that all read
+                  "View program" can't be told apart out of context. */}
+              {data.cta_label}
+              <span className="sr-only">: {item.label}</span>
+              <ArrowRight size={12} aria-hidden="true" />
             </Link>
           </Reveal>
         ))}
@@ -352,7 +359,13 @@ export function HubSystem({ data }) {
             <Box as="ul" className="m-0 list-none p-0">
               {stage.links.map((link) => (
                 <li key={link.label} className={cn("border-t py-2.5 text-[14.5px] leading-snug", stage.current ? "border-navy/20" : "border-paper/12")}>
-                  {link.href ? (
+                  {link.href && link.native ? (
+                    // A platform page: static HTML behind a rewrite, outside the
+                    // Next app, so a plain <a> for a full page load, not <Link>.
+                    <a href={link.href} title={link.title} className={cn("hover:underline", stage.current ? "text-navy" : "text-paper")}>
+                      {link.label}
+                    </a>
+                  ) : link.href ? (
                     <Link href={link.href} title={link.title} className={cn("hover:underline", stage.current ? "text-navy" : "text-paper")}>
                       {link.label}
                     </Link>
@@ -511,6 +524,8 @@ export function HubTrainers({ data, experts }) {
                     <img
                       src={trainer.photo}
                       alt={trainer.name}
+                      width={1024}
+                      height={1024}
                       className="h-40 w-full object-cover object-top"
                       loading="lazy"
                     />
