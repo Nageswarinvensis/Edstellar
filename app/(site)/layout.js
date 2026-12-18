@@ -102,7 +102,13 @@ export default function SiteLayout({ children }) {
       <ReadingProgress />
       <SiteHeader />
       <AppProviders>
-        <Box as="main" id="main" tabIndex={-1} className="bg-paper text-ink outline-none">
+        {/* Not focusable (no tabIndex) on purpose. After every client-side
+            navigation Next's router focuses the first element of the new
+            page — here this <main> — with a plain focus(), and focusing it
+            scrolled the page down by the sticky header's height, hiding the
+            H1. The skip link's #main target still works: browsers move the
+            focus starting point to it without it being focusable. */}
+        <Box as="main" id="main" className="bg-paper text-ink outline-none">
           {children}
         </Box>
       </AppProviders>
