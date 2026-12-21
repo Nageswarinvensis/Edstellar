@@ -1,57 +1,32 @@
 "use client";
 
-import { startTransition, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Reveal from "@/components/common/reveal";
 
-export default function BlogDetailToc() {
-  const [headings, setHeadings] = useState([]);
+/**
+ * The desktop "Content" rail: every `<h2>`/`<h3>` of the article, the one
+ * being read highlighted.
+ *
+ * `items` (`[{ id, text, level }]`) comes from the server (`getBlogPost`'s
+ * `toc`), so the links are in the page's HTML for crawlers and audits; this
+ * component only adds the highlight, which needs the browser. It used to scan
+ * the rendered headings for the list itself, so the list did not exist until
+ * JavaScript ran (audit L2). Phones and tablets get `BlogDetailTocMobile`.
+ */
+export default function BlogDetailToc({ items = [] }) {
+  const headings = items;
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
-    const elements = document.querySelectorAll(
-      ".blog-content h2, .blog-content h3",
-    );
+    const elements = headings
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+    if (!elements.length) return;
 
-    const usedIds = new Set();
-
-    const items = Array.from(elements).map((heading, index) => {
-      const text = heading.textContent?.trim() || `Heading ${index + 1}`;
-
-      const baseId =
-        heading.id ||
-        text
-          .toLowerCase()
-          .replace(/[^a-z0-9\s-]/g, "")
-          .trim()
-          .replace(/\s+/g, "-");
-
-      let uniqueId = baseId || `heading-${index}`;
-
-      let count = 1;
-
-      while (usedIds.has(uniqueId)) {
-        uniqueId = `${baseId}-${count}`;
-        count++;
-      }
-
-      usedIds.add(uniqueId);
-      heading.id = uniqueId;
-
-      // Keeps the heading visible below a sticky header
+    // Keeps a heading clear of the sticky header when a link jumps to it.
+    elements.forEach((heading) => {
       heading.style.scrollMarginTop = "110px";
-
-      return {
-        id: uniqueId,
-        text,
-        level: heading.tagName.toLowerCase(),
-      };
     });
-
-    startTransition(() => {
-      setHeadings(items);
-    });
-
-    if (!items.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -72,7 +47,7 @@ export default function BlogDetailToc() {
     elements.forEach((heading) => observer.observe(heading));
 
     return () => observer.disconnect();
-  }, []);
+  }, [headings]);
 
   if (!headings.length) return null;
 

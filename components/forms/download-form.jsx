@@ -130,6 +130,7 @@ export default function DownloadForm({
     <form method="post" noValidate onSubmit={submit} aria-label={formLabel}>
       <Field
         id={`${idPrefix}-name`}
+        name="name"
         label="Name"
         autoComplete="name"
         placeholder={compact ? "Full name *" : "Your full name"}
@@ -140,6 +141,7 @@ export default function DownloadForm({
       />
       <Field
         id={`${idPrefix}-email`}
+        name="email"
         label="Work email"
         type="email"
         autoComplete="email"
@@ -152,6 +154,7 @@ export default function DownloadForm({
       />
       <Field
         id={`${idPrefix}-company`}
+        name="company"
         label="Company name"
         autoComplete="organization"
         placeholder={compact ? "Company name *" : "Your company"}
@@ -163,6 +166,7 @@ export default function DownloadForm({
       />
       <Field
         id={`${idPrefix}-phone`}
+        name="phone"
         label="Phone number"
         type="tel"
         inputMode="numeric"
@@ -196,7 +200,9 @@ export default function DownloadForm({
   );
 }
 
-/** One labelled, required text input, its error underneath. In `compact`
+/** One labelled, required text input, its error underneath. Each input is
+ * named (`name`, `email`, `company`, `phone`: the names the site's other
+ * forms use) for autofill and so it is identified in the form. In `compact`
  * the error is absolute, in the gap kept below each field (`mt-4` between
  * fields), so a message never pushes the fields or the button down. */
 function Field({ id, label, type = "text", onChange, error, className, compact = false, ...props }) {
@@ -211,7 +217,10 @@ function Field({ id, label, type = "text", onChange, error, className, compact =
       <input
         id={id}
         type={type}
+        // `required` already marks the field for assistive tech;
+        // `aria-required` restates it for checkers that read ARIA only.
         required
+        aria-required="true"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}

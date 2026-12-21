@@ -105,12 +105,18 @@ export default function ShiftSection({ data }) {
           {imageSrc ? (
             // The right side is now a CMS-supplied image (`Image`), which wins
             // over the built-in illustrations when present.
+            // A fixed 16:9 frame with the size in the HTML, so the space is
+            // held before the lazy image arrives (audit L2: no width/height).
+            // The OD sub images run 1.67–1.85:1; object-cover trims the
+            // few pixels of difference.
             <img
               src={imageSrc}
               alt={imageAlt}
+              width={1672}
+              height={941}
               loading="lazy"
               decoding="async"
-              className="w-full rounded-[14px] object-cover shadow-lift"
+              className="aspect-[1672/941] h-auto w-full rounded-[14px] object-cover shadow-lift"
             />
           ) : (
             /* The white viz card (`.cj-viz`). */

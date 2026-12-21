@@ -11,7 +11,11 @@ const CHIP_TONES = {
 };
 
 // Legend index → cell fill, lightest to darkest (Foundational → Expert).
-const LEVEL_FILLS = ["bg-lime-soft", "bg-lime", "bg-navy-soft", "bg-navy"];
+// Pale lime → lime → mid navy → navy: every step differs in both hue and
+// depth, so each level is plainly told apart. (The old lime-soft/lime and
+// navy-soft/navy were two near-identical pairs: Proficient and Expert could
+// not be told apart.)
+const LEVEL_FILLS = ["bg-lime/30", "bg-lime", "bg-navy/50", "bg-navy"];
 
 const MONO_LABEL =
   "font-mono text-[10px] leading-[1.4] tracking-[0.08em] text-ink-muted uppercase";
@@ -87,9 +91,20 @@ function OperatingModelDiagram({ diagram }) {
   );
 }
 
+/**
+ * A capability grid: rows × columns of shaded cells, shade = legend index.
+ *
+ * Optional CMS fields that say what the grid means (Learning Strategy uses
+ * them, where the columns are job levels; other pages leave them empty and
+ * look as before):
+ *   levels_title  a heading over the columns, e.g. "Job level".
+ *   legend_title  a label for the legend, e.g. "Proficiency".
+ *   legend_notes  one plain-English line per legend entry, shown after it.
+ */
 function CompetencyMatrixDiagram({ diagram, title }) {
   const levels = diagram.levels ?? [];
   const legend = diagram.legend ?? [];
+  const notes = diagram.legend_notes ?? [];
   const grid =
     "grid grid-cols-[minmax(0,90px)_repeat(4,minmax(0,1fr))] items-center gap-2 sm:grid-cols-[130px_repeat(4,60px)] sm:gap-3";
 
@@ -103,6 +118,19 @@ function CompetencyMatrixDiagram({ diagram, title }) {
         aria-label={diagram.table_label || title || "Capability levels"}
         className="flex w-full max-w-115 flex-col gap-1.5 sm:w-auto"
       >
+        {diagram.levels_title ? (
+          // Spans the level columns; not a table row, so screen readers
+          // still meet the column headers first.
+          <Box aria-hidden="true" className={grid}>
+            <span />
+            <Text
+              as="span"
+              className="col-span-4 border-b border-ink/12 pb-1 text-center font-mono text-[10px] leading-[1.4] tracking-[0.08em] text-ink-muted uppercase"
+            >
+              {diagram.levels_title}
+            </Text>
+          </Box>
+        ) : null}
         <Box role="row" className={grid}>
           <span aria-hidden="true" />
           {levels.map((level) => (
@@ -140,22 +168,56 @@ function CompetencyMatrixDiagram({ diagram, title }) {
         ))}
       </Box>
 
-      <Box className="flex flex-wrap justify-center gap-4.5">
-        {legend.map((label, index) => (
-          <Text
-            key={label}
-            as="span"
-            className="flex items-center gap-1.75 text-[11.5px] leading-[1.4] text-ink-muted"
-          >
-            <Box
+      {notes.length ? (
+        // With notes: a list, one level per line, so each meaning is read
+        // next to its colour.
+        <Box className="w-full max-w-115 border-t border-ink/12 pt-4">
+          {diagram.legend_title ? (
+            <Text as="p" className="mb-2.5 text-[12px] leading-[1.4] font-semibold text-ink">
+              {diagram.legend_title}
+            </Text>
+          ) : null}
+          <Box as="ul" className="grid gap-2 sm:grid-cols-2 sm:gap-x-5">
+            {legend.map((label, index) => (
+              <Box as="li" key={label} className="flex items-start gap-2">
+                <Box
+                  as="span"
+                  aria-hidden="true"
+                  className={cn("mt-px size-3.75 flex-none rounded-sm", LEVEL_FILLS[index])}
+                />
+                <Text as="span" className="text-[12px] leading-[1.4] text-ink-muted">
+                  <Text as="span" className="text-[12px] leading-[1.4] font-semibold text-ink">
+                    {label.trim()}
+                  </Text>
+                  {notes[index] ? `: ${notes[index]}` : null}
+                </Text>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      ) : (
+        <Box className="flex flex-wrap justify-center gap-4.5">
+          {diagram.legend_title ? (
+            <Text as="span" className="text-[11.5px] leading-[1.4] font-semibold text-ink">
+              {diagram.legend_title}
+            </Text>
+          ) : null}
+          {legend.map((label, index) => (
+            <Text
+              key={label}
               as="span"
-              aria-hidden="true"
-              className={cn("size-3.75 rounded-sm", LEVEL_FILLS[index])}
-            />
-            {label}
-          </Text>
-        ))}
-      </Box>
+              className="flex items-center gap-1.75 text-[11.5px] leading-[1.4] text-ink-muted"
+            >
+              <Box
+                as="span"
+                aria-hidden="true"
+                className={cn("size-3.75 rounded-sm", LEVEL_FILLS[index])}
+              />
+              {label}
+            </Text>
+          ))}
+        </Box>
+      )}
     </Box>
   );
 }

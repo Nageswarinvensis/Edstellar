@@ -283,6 +283,10 @@ export default function CountryPhoneFields({
                   <Box className="relative w-full">
                     <input
                       id={phoneId}
+                      // Same name as the real field, so the page's HTML
+                      // (what crawlers and audits read) names it too. The
+                      // form never reads this stand-in's value.
+                      name={field.name}
                       type="tel"
                       readOnly
                       aria-busy="true"

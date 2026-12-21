@@ -33,11 +33,13 @@ export function RailEyebrow({ children, className }) {
   );
 }
 
-/** Heading with an emphasized phrase (`emphasis`) in bold serif italic. */
+/** Heading with an emphasized phrase (`emphasis`) in bold serif italic.
+ * An H3: the cards sit in the rail's labelled `<aside>`, under the article's
+ * H2 sections, so they are not at the same outline level (audit M3). */
 export function RailHeading({ id, lead, emphasis, tail = ".", className }) {
   return (
     <Text
-      as="h2"
+      as="h3"
       id={id}
       className={cn(
         "mt-2 text-[18px] leading-[1.25] font-medium tracking-[-0.01em] text-ink",

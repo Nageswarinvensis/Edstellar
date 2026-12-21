@@ -35,7 +35,9 @@ export default function BlogDetailContinueReading({ orphanLinks = [] }) {
               •
             </span>
 
+            {/* No prefetch, like the "More Blog Insights" links. */}
             <Link
+              prefetch={false}
               href={`/blog/${item.link}`}
               title={`Click here to read ${item.orphan_title}`}
               className="text-[15px] font-medium text-ink underline underline-offset-2 transition-colors duration-200 hover:text-olive"

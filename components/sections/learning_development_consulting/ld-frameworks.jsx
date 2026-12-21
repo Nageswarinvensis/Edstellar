@@ -56,14 +56,16 @@ function FrameworkPanel({ item }) {
       </Box>
 
       {item.meta?.length ? (
-        <Box as="aside" className="rounded-[12px] border border-ink/12 bg-paper-warm p-5">
+        // A label → value list, so a <dl>. (It was an <aside>: one unnamed
+        // complementary landmark per tab, 8 per page — audit L1.)
+        <Box as="dl" className="rounded-[12px] border border-ink/12 bg-paper-warm p-5">
           {item.meta.map((entry) => (
             <Box key={entry.label} className="mb-4.5 last:mb-0">
-              <Text as="p" className={`${MONO_LABEL} mb-1 text-ink-muted`}>
+              <Text as="dt" className={`${MONO_LABEL} mb-1 text-ink-muted`}>
                 {entry.label}
               </Text>
               <Text
-                as="p"
+                as="dd"
                 className="font-display text-[14px] leading-[1.35] font-semibold text-navy"
               >
                 {entry.value}

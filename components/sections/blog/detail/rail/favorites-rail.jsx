@@ -37,8 +37,11 @@ export default function FavoritesRail({ variant = "rail" }) {
         sticky ? "flex items-center gap-3 py-2.5 pr-11 shadow-[0_12px_32px_-18px_rgba(10,22,40,0.45)]" : "max-lg:hidden",
       )}
     >
+      {/* Not a heading: a subscribe prompt, rendered twice (rail card and
+          sticky bar), so as a heading it put the same line in the outline
+          twice (audit M3). Still names the section via aria-labelledby. */}
       <Text
-        as="h2"
+        as="p"
         id={headingId}
         className={cn("m-0 font-display text-[14px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink", sticky && "min-w-0 flex-1 truncate")}
       >

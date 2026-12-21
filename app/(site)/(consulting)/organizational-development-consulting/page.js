@@ -101,7 +101,7 @@ export default async function OrganizationalDevelopmentConsultingPage() {
       <ProofStats data={cms.generalProof} />
       <ClientLogos />
       <StickyTabs data={cms.stickyNavbar} />
-      <WhyLandD data={cms.why_ld} />
+      <WhyLandD data={cms.why_ld} id="why-od" />
       <Maturity data={cms.maturity_model} />
       <CtaBand data={cms.why_cta_banner} />
       <Methodology data={cms.methodology} />

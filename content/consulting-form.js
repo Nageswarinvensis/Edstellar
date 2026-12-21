@@ -10,7 +10,7 @@ export const COMPANY_SIZES = [
   "Small Business (51–200 employees)",
   "Mid-Size Organization (201–1,000 employees)",
   "Large Enterprise (1,001–5,000 employees)",
-  "Global Enterprise / Fortune 500 (5,000+ employees)",
+  "Global Enterprise / Fortune 500 (5,001+ employees)",
   "Government Agency",
   "Non-Profit Organization",
 ];
@@ -245,13 +245,13 @@ export const INTEREST_BY_PATH = {
 
 export const EMPLOYEES_IMPACTED = [
   "Less than 50",
-  "50-100",
-  "101-250",
-  "251-500",
-  "501-1,000",
-  "1,000-2,500",
-  "2,500-5,000",
-  "5,000+",
+  "50–100",
+  "101–250",
+  "251–500",
+  "501–1,000",
+  "1,001–2,500",
+  "2,501–5,000",
+  "5,001+",
   "Not sure yet",
 ];
 

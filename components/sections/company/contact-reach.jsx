@@ -4,6 +4,11 @@ import Text from "@/components/ui/Text";
 import Reveal from "@/components/common/reveal";
 import EnquiryForm from "@/components/forms/enquiry-form";
 
+/** A `tel:` link from a CMS number in any display format ("+1 682 297 4830",
+ * "+91 63 648 33830"): digits and the leading "+" only, as the footer's
+ * links are — spaces in a `tel:` URL are not valid and some phones mis-dial. */
+const telHref = (number = "") => `tel:${number.replace(/[^\d+]/g, "")}`;
+
 /**
  * Contact page body: regional phone lines and office addresses on the left,
  * the enquiry form on the right (first, above them, below 1024px). The form
@@ -40,7 +45,7 @@ export default function ContactReach({ data, form }) {
             {data.phones.map((phone) => (
               <a
                 key={phone.tel}
-                href={`tel:${phone.tel}`}
+                href={telHref(phone.tel)}
                 title={`Click here to call Edstellar ${phone.region}`}
                 className="flex items-center gap-3.5 rounded-[10px] border border-ink/12 bg-white px-4.5 py-3.5 text-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(10,22,40,0.08)]"
               >
@@ -69,7 +74,7 @@ export default function ContactReach({ data, form }) {
                 <Box as="address" className="text-[15px] leading-[1.6] text-ink not-italic">
                   {office.address}
                   <br />
-                  <a href={`tel:${office.phone.tel}`} title={`Click here to call ${office.name}`} className="font-mono text-[13px] text-ink-muted hover:text-ink">
+                  <a href={telHref(office.phone.tel)} title={`Click here to call ${office.name}`} className="font-mono text-[13px] text-ink-muted hover:text-ink">
                     {office.phone.label}
                   </a>
                 </Box>

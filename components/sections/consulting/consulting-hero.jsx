@@ -9,6 +9,7 @@ import CtaButton from "@/components/common/cta-button";
 import SkillMatrix from "./skill-matrix";
 import LearningSystemCard from "./learning-system-card";
 import { cn } from "@/lib/utils";
+import { newTabProps } from "@/lib/links";
 
 /** The hero meta row on every page that shows it (`showMeta: true`). The
  * first item is overridden per page by `heroLeft.small_text`. */
@@ -26,7 +27,7 @@ const HERO_META = [
     label: "100+ countries",
     tooltip: {
       heading: "Global delivery",
-      body: "Global delivery across APAC, the Middle East, Europe, North America and India",
+      body: "Global delivery across APAC, the Middle East, Europe and North America",
     },
   },
 ];
@@ -65,6 +66,13 @@ export default function ConsultingHero({
   // `…BtnLink` is the site-pages CMS field; `…BtnHref` the local-content one.
   const primaryHref = left.primaryBtnLink || left.primaryBtnHref;
   const secondaryHref = left.secondaryBtnLink || left.secondaryBtnHref;
+  // A secondary button to another site (the readiness tool on
+  // media.edstellar.com) opens in a new tab, like the page's own
+  // readiness-checklist button, so the page stays open; links to our own
+  // pages and in-page anchors keep the same tab.
+  const secondaryOpensNewTab =
+    /^https?:\/\//i.test(secondaryHref ?? "") &&
+    !/^https?:\/\/(www\.)?edstellar\.com(\/|$)/i.test(secondaryHref);
 
   // A full-bleed photo behind the whole hero (CMS `hero_right_banner_image`).
   // It replaces the right-hand panel — `hero_right_image` included — since the
@@ -206,7 +214,10 @@ export default function ConsultingHero({
                     arrow
                     render={
                       secondaryHref ? (
-                        <a href={secondaryHref} />
+                        <a
+                          href={secondaryHref}
+                          {...(secondaryOpensNewTab && newTabProps(secondaryHref))}
+                        />
                       ) : undefined
                     }
                   >

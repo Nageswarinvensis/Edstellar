@@ -70,6 +70,14 @@ const ICON_PATHS = {
   nudge: (
     <path d="M14 11V6a2 2 0 0 0-4 0v7l-2-1.5a1.8 1.8 0 0 0-2.4 2.6l3.4 4.2a4 4 0 0 0 3.1 1.5H16a3 3 0 0 0 3-3v-3a2 2 0 0 0-2-2z" />
   ),
+  // ADKAR: change one person at a time — a person and a tick.
+  adkar: (
+    <>
+      <circle cx="9" cy="7.5" r="3" />
+      <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
+      <path d="M15.5 11.5l2.2 2.2L22 9.4" />
+    </>
+  ),
 
   // culture-transformation-consulting
   schein: (
@@ -393,17 +401,18 @@ const DEFAULT_ICON = (
 );
 
 /**
- * The custom trigger: the shadcn `AccordionTrigger` bakes in its own chevrons
- * and layout, so this composes the base-ui primitive directly (as the FAQ
- * does) to lay out the icon, model number, title and author.
+ * The row for one model. The heading (h3) holds only the model name; the
+ * number and author sit beside it, outside the heading (audit L1: the h3
+ * read "Model 01 Lewin's Change Model Kurt Lewin"). The trigger button is
+ * inside the h3 and stretched over the whole row (`after:inset-0`), so the
+ * row is still clickable everywhere and looks as before.
  */
 function FrameworkTrigger({ item }) {
   return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-       
-        className="group/acc flex w-full cursor-pointer items-center gap-4 px-[22px] py-[17px] text-left outline-none hover:bg-paper-warm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy max-[640px]:gap-3.25 max-[640px]:px-4"
-      >
+    <AccordionPrimitive.Header
+      render={<div />}
+      className="group/acc relative flex w-full items-center gap-4 px-[22px] py-[17px] text-left hover:bg-paper-warm has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-navy max-[640px]:gap-3.25 max-[640px]:px-4"
+    >
         <Box
           as="span"
           aria-hidden="true"
@@ -429,10 +438,12 @@ function FrameworkTrigger({ item }) {
             </Text>
           ) : null}
           <Text
-            as="span"
+            as="h3"
             className="font-display text-[16px] leading-[1.22] font-semibold text-ink"
           >
-            {item.name}
+            <AccordionPrimitive.Trigger className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:content-['']">
+              {item.name}
+            </AccordionPrimitive.Trigger>
           </Text>
           {item.author ? (
             <Text
@@ -448,9 +459,8 @@ function FrameworkTrigger({ item }) {
           size={20}
           strokeWidth={2}
           aria-hidden="true"
-          className="flex-none text-ink-muted transition-transform duration-300 group-aria-expanded/acc:rotate-180 group-aria-expanded/acc:text-navy"
+          className="flex-none text-ink-muted transition-transform duration-300 group-data-open/acc:rotate-180 group-data-open/acc:text-navy"
         />
-      </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
 }

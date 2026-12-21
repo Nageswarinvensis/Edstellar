@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
-import FooterBand from "@/components/layout/footer-band";
 import FooterIndex from "@/components/layout/footer-index";
 import FooterAskAi from "@/components/layout/footer-ask-ai";
 import {
@@ -143,17 +142,16 @@ function Contact() {
 
 /**
  * Global site footer (footer option C v3, launch). A Server Component: the
- * pre-footer band (`FooterBand`, by page family) and the 5A index
- * (`FooterIndex`, stage highlighting) are the only client leaves; the brand
+ * 5A index (`FooterIndex`, stage highlighting) is the only client leaf; the brand
  * and contact blocks render here and are passed in. Then the legal bar.
+ * The pre-footer band (`FooterBand`) is not here: it is page content, so
+ * the site layout renders it at the end of `<main>`.
  *
  * Design: `footer-option-c-v3-launch 51.html`.
  */
 export default function SiteFooter() {
   return (
     <Box as="footer" id="site-footer" className="text-[14px] leading-[1.5]">
-      <FooterBand />
-
       <Box className="border-t border-paper/12 bg-navy text-paper">
         <Box className="mx-auto max-w-[1360px] px-10 pt-20 pb-10 max-sm:px-4 max-sm:pt-10 max-sm:pb-6">
           <FooterIndex brand={<Brand />} contact={<Contact />} askAi={<FooterAskAi />} />

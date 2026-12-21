@@ -56,13 +56,12 @@ export default function RetreatForm({
   const router = useRouter();
   const [submitError, setSubmitError] = useState("");
 
-  async function onSubmit({ workEmail, message, ...values }) {
+  async function onSubmit({ message, ...values }) {
     setSubmitError("");
     let result;
     try {
       result = await submitEnquiry({
         ...values,
-        email: workEmail,
         requirements: message,
         phone: phoneForSubmit(values.phone),
         page: window.location.pathname,
@@ -78,7 +77,7 @@ export default function RetreatForm({
     }
     if (result?.errors) {
       // The pipeline's field names → this form's.
-      const FIELD = { email: "workEmail", requirements: "message" };
+      const FIELD = { requirements: "message" };
       for (const [field, msg] of Object.entries(result.errors)) {
         setError(FIELD[field] ?? field, { message: msg });
       }
@@ -182,10 +181,10 @@ export default function RetreatForm({
               <FormField
                 label="Work email"
                 required
-                error={errors.workEmail?.message}
+                error={errors.email?.message}
               >
                 <input
-                  {...register("workEmail", {
+                  {...register("email", {
                     required: "Please use your work email address.",
                     pattern: {
                       value: EMAIL_PATTERN,
@@ -199,7 +198,7 @@ export default function RetreatForm({
                   type="email"
                   autoComplete="email"
                   placeholder="Enter your work email"
-                  aria-invalid={Boolean(errors.workEmail)}
+                  aria-invalid={Boolean(errors.email)}
                   className={formInputClasses}
                 />
               </FormField>

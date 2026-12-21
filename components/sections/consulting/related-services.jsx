@@ -127,7 +127,11 @@ export default function RelatedServices({ id, bgColor, data, columns = 3 }) {
                     as="h3"
                     className="mb-2 text-[18px] leading-[1.3] tracking-[-0.01em]"
                   >
-                    {item.href ? (
+                    {/* One link per card: the bottom line when the card has
+                        one (it carries the title for screen readers), else
+                        the title. Both used to link to the same URL — audit
+                        L1, OD hub. */}
+                    {item.href && !item.link ? (
                       <Link
                         href={item.href}
                         title={linkTitle}

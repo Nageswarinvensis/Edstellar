@@ -49,7 +49,12 @@ export default function BlogDetailMoreInsights({ posts = [] }) {
                   as="h3"
                   className="mb-4 text-[17px] leading-[1.36] font-medium tracking-[-0.02em] text-ink"
                 >
+                  {/* No prefetch: these sit at the end of a long article, so
+                      prefetching each as it scrolls into view fetched pages
+                      most readers never open. A click still navigates in
+                      place, it just fetches then. */}
                   <Link
+                    prefetch={false}
                     href={`/blog/${post.slug}`}
                     title={`Click here to read ${post.title}`}
                     className="no-underline transition-colors hover:text-olive"

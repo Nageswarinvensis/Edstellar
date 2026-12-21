@@ -13,8 +13,12 @@ import Text from "@/components/ui/Text";
  * Used by the blog index / author / category grids and the trainer-platform
  * resources row. `post` is the blog API's shape: `slug`, `title`,
  * `cover_image`, `category_name?`, `published_at?`, `views?`.
+ *
+ * The title is a heading holding its link, so screen readers can jump card
+ * to card and the titles form the page's outline: `h2` under a page's H1
+ * (the blog grids), `titleAs="h3"` where the cards sit under a section's H2.
  */
-export default function BlogPostCard({ post }) {
+export default function BlogPostCard({ post, titleAs = "h2" }) {
   const href = `/blog/${post.slug}`;
   const linkTitle = `Click Here to Read ${post.title}`;
   const title = post.title?.trim() ?? "";
@@ -32,8 +36,13 @@ export default function BlogPostCard({ post }) {
         {post.cover_image ? (
           <img decoding="async"
             src={post.cover_image}
-            alt={post.title}
-            title={post.title}
+            // Empty alt: the cover only repeats the title link below it,
+            // so screen readers would read the title twice (audit L1).
+            alt=""
+            // Blog covers are 1200×600 (2:1), the box's ratio: the size
+            // reserves the space before the image loads.
+            width={1200}
+            height={600}
             loading="lazy"
             className="size-full object-cover"
           />
@@ -50,11 +59,11 @@ export default function BlogPostCard({ post }) {
           </Text>
         ) : null}
 
-        {/* A card title, not a section heading — a <p> styled as the h3 it
-            replaced (`font-display` is an h3 default in Text). */}
+        {/* `[&_span]:…!` undoes the global heading-span accent (serif italic,
+            globals.css): the span here only glues the arrow to the last word. */}
         <Text
-          as="p"
-          className="font-display text-[16.5px] leading-[1.35] font-medium tracking-[-0.02em] text-ink"
+          as={titleAs}
+          className="font-display text-[16.5px] leading-[1.35] font-medium tracking-[-0.02em] text-ink [&_span]:font-display! [&_span]:font-medium! [&_span]:not-italic!"
         >
           <Link href={href} title={linkTitle} className="transition-colors hover:text-olive">
             {titleHead}

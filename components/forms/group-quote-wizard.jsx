@@ -46,7 +46,7 @@ const FILE_MAX_BYTES = 4 * 1024 * 1024;
 /** Contact-step fields; any other field the server rejects shows above the button. */
 const CONTACT_FIELDS = [
   "name",
-  "workEmail",
+  "email",
   "company",
   "jobTitle",
   "country",
@@ -856,10 +856,10 @@ export default function GroupQuoteWizard({
               <FormField
                 label="Work email"
                 required
-                error={contactErrors.workEmail?.message}
+                error={contactErrors.email?.message}
               >
                 <input
-                  {...registerContact("workEmail", {
+                  {...registerContact("email", {
                     required: "Please enter your work email address.",
                     pattern: {
                       value: EMAIL_PATTERN,

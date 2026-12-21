@@ -28,7 +28,12 @@ const ICON_MAP = {
   newtwork: Network,
 };
 
-export default function WhyLandD({ data, heading }) {
+/**
+ * `id` is the section's anchor when the CMS sends no `section_id` (this
+ * component's schema has none): the L&D hub keeps the default "why-ld", the
+ * OD hub passes "why-od" — its sticky-nav tab links to it.
+ */
+export default function WhyLandD({ data, heading, id = "why-ld" }) {
   const content = data?.WhyLandDData || data?.maturity || data;
   if (!content) return null;
 
@@ -37,7 +42,7 @@ export default function WhyLandD({ data, heading }) {
   const { description, cards } = content;
 
   return (
-    <Section id={content.section_id || "why-ld"} className="bg-paper-warm border-y border-[#0a16281f]">
+    <Section id={content.section_id || id} className="bg-paper-warm border-y border-[#0a16281f]">
       <Box className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
         {/* Left Column: Heading & Description */}
         <Box className="flex-1">

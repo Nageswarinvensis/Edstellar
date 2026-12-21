@@ -1,6 +1,7 @@
 import Box from "@/components/ui/Box";
 import AppProviders from "@/components/providers/app-providers";
 import SiteHeader from "@/components/layout/site-header";
+import FooterBand from "@/components/layout/footer-band";
 import SiteFooter from "@/components/layout/site-footer";
 import ReadingProgress from "@/components/common/reading-progress";
 import NavigationProgress from "@/components/common/navigation-progress";
@@ -110,6 +111,11 @@ export default function SiteLayout({ children }) {
             focus starting point to it without it being focusable. */}
         <Box as="main" id="main" className="bg-paper text-ink outline-none">
           {children}
+          {/* The pre-footer band ("Put these ideas to work…", by page family)
+              is the page's closing call to action, so it belongs to <main>
+              rather than the <footer> landmark (audit L2). It renders
+              nothing on pages that end with their own form. */}
+          <FooterBand />
         </Box>
       </AppProviders>
       <SiteFooter />

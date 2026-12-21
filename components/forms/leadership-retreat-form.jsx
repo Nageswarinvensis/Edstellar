@@ -109,9 +109,9 @@ export default function LeadershipRetreatForm({ data, id = "contact", thankYou =
               />
             </FormField>
 
-            <FormField label="Work email" required error={errors.workEmail?.message}>
+            <FormField label="Work email" required error={errors.email?.message}>
               <input
-                {...register("workEmail", {
+                {...register("email", {
                   required: "Please use your work email address.",
                   pattern: { value: EMAIL_PATTERN, message: "Please enter a valid email address." },
                   validate: (value) =>
@@ -121,7 +121,7 @@ export default function LeadershipRetreatForm({ data, id = "contact", thankYou =
                 type="email"
                 autoComplete="email"
                 placeholder="Enter your work email"
-                aria-invalid={Boolean(errors.workEmail)}
+                aria-invalid={Boolean(errors.email)}
                 className={formInputClasses}
               />
             </FormField>

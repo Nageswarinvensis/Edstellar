@@ -22,6 +22,7 @@ import BlogDetailAuthorCard from "@/components/sections/blog/detail/blog-detail-
 import BlogDetailContinueReading from "@/components/sections/blog/detail/blog-detail-continue-reading";
 import BlogDetailSubscribeCta from "@/components/sections/blog/detail/blog-detail-subscribe-cta";
 import BlogDetailToc from "@/components/sections/blog/detail/blog-detail-toc";
+import BlogDetailTocMobile from "@/components/sections/blog/detail/blog-detail-toc-mobile";
 import BlogDetailCategories from "@/components/sections/blog/detail/blog-detail-categories";
 import BlogDetailMoreInsights from "@/components/sections/blog/detail/blog-detail-more-insights";
 import BlogRail from "@/components/sections/blog/detail/rail/blog-rail";
@@ -178,6 +179,11 @@ export default async function BlogPostPage({ params }) {
       ? null
       : LAYOUT_VARIANT_CSS[blog.meta?.layout_variant];
   const railCategories = await getBlogRailCategories();
+  // Phones and tablets: a contents box of the article's sections, for posts
+  // long enough to need one (3+ sections).
+  const tocSections = post.toc.filter((item) => item.level === "h2");
+  const mobileToc =
+    tocSections.length >= 3 ? <BlogDetailTocMobile items={tocSections} /> : null;
 
   // The author's tags (CMS `author_tags`, comma-separated). The post API's
   // author object doesn't carry it yet, so it comes from the author endpoint
@@ -276,6 +282,22 @@ export default async function BlogPostPage({ params }) {
         "mainEntityOfPage": { "@id": `${pageUrl}#webpage` }
       }} />
 
+      {/* 5 — FAQPage, from the FAQ in the post body (getBlogPost's `faqs`):
+          only when the body has one, so the questions it lists are the ones
+          on the page. */}
+      {post.faqs.length > 0 && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${pageUrl}#faq`,
+          "mainEntity": post.faqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            "name": question,
+            "acceptedAnswer": { "@type": "Answer", "text": answer }
+          }))
+        }} />
+      )}
+
       {/* <SchemaOrg
         blogPosting={{
           title: blog.title,
@@ -313,7 +335,7 @@ export default async function BlogPostPage({ params }) {
         <Box className="mx-auto grid max-w-7xl grid-cols-1 gap-4 lg:grid-cols-[200px_minmax(0,1fr)_300px]">
           {/* LEFT - Table of Contents */}
           <Box className="hidden lg:block">
-            <BlogDetailToc />
+            <BlogDetailToc items={post.toc} />
           </Box>
 
           {/* MIDDLE - Existing Blog Content */}
@@ -346,12 +368,37 @@ export default async function BlogPostPage({ params }) {
               />
             )}
 
-            <Box
-              className="blog-content blog-content-richtext"
-              dangerouslySetInnerHTML={{
-                __html: blog.body,
-              }}
-            />
+            {/* The body, with the phones-and-tablets contents box after its
+                intro: the body is split at `post.introEnd` (its first
+                top-level <h2>) into two `.blog-content` blocks with the box
+                between. With no clean split point the box goes above it. */}
+            {post.introEnd > 0 ? (
+              <>
+                <Box
+                  className="blog-content blog-content-richtext"
+                  dangerouslySetInnerHTML={{
+                    __html: blog.body.slice(0, post.introEnd),
+                  }}
+                />
+                {mobileToc}
+                <Box
+                  className="blog-content blog-content-richtext"
+                  dangerouslySetInnerHTML={{
+                    __html: blog.body.slice(post.introEnd),
+                  }}
+                />
+              </>
+            ) : (
+              <>
+                {mobileToc}
+                <Box
+                  className="blog-content blog-content-richtext"
+                  dangerouslySetInnerHTML={{
+                    __html: blog.body,
+                  }}
+                />
+              </>
+            )}
 
             <BlogDetailContinueReading orphanLinks={blog.orphan_links} />
 

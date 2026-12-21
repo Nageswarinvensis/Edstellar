@@ -11,7 +11,6 @@ import {
   Network,
   Users,
   Clock,
-  ChevronRight,
   X,
   Package,
 } from "lucide-react";
@@ -23,6 +22,12 @@ import Reveal from "@/components/common/reveal";
 import RichHeading from "@/components/common/rich-heading";
 import { courseUrl } from "@/lib/course-url";
 import { approxDuration } from "@/lib/duration";
+
+/** A course title split at its last space: `titleHead` is everything up to
+ * and including it, `titleTail` the last word, so an arrow can be glued to
+ * the last word. */
+const titleHead = (title = "") => title.slice(0, title.trimEnd().lastIndexOf(" ") + 1);
+const titleTail = (title = "") => title.trimEnd().slice(title.trimEnd().lastIndexOf(" ") + 1);
 
 /** "AI Governance Corporate Training" →
  * "Click here to view the AI Governance training program". */
@@ -276,12 +281,11 @@ function BundleDrawer({ bundle, onClose }) {
 
           <Box className="flex flex-col gap-2.5">
             {programs.map((program) => (
+              // Only the course name is a link (with its arrow); the rest of
+              // the row is plain text, not one big clickable card.
               <Box
-                as="a"
-                href={courseUrl(program.href)}
-                title={programLinkTitle(program.title)}
                 key={program.number || program.title}
-                className="group flex cursor-pointer items-center gap-[14px] rounded-[12px] border border-ink/12 bg-white px-4 py-[14px] transition-[border-color,background-color] duration-200 hover:border-ink hover:bg-paper-warm"
+                className="flex items-center gap-[14px] rounded-[12px] border border-ink/12 bg-white px-4 py-[14px]"
               >
                 <Text
                   as="span"
@@ -295,7 +299,24 @@ function BundleDrawer({ bundle, onClose }) {
                     as="span"
                     className="block font-display text-[14.5px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink"
                   >
-                    {program.title}
+                    <a
+                      href={courseUrl(program.href)}
+                      title={programLinkTitle(program.title)}
+                      className="group/title text-ink transition-colors duration-200 hover:text-olive"
+                    >
+                      {titleHead(program.title)}
+                      {/* The arrow is glued to the last word so it never
+                          wraps onto a line by itself. */}
+                      <Box as="span" className="whitespace-nowrap">
+                        {titleTail(program.title)}
+                        <ArrowRight
+                          size={15}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="ml-1 inline-block align-[-0.15em] transition-transform duration-200 group-hover/title:translate-x-0.5"
+                        />
+                      </Box>
+                    </a>
                   </Text>
 
                   <Box className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -338,13 +359,6 @@ function BundleDrawer({ bundle, onClose }) {
                     </Text>
                   ) : null}
                 </Box>
-
-                <ChevronRight
-                  size={18}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                  className="flex-none text-ink/22 transition-colors duration-200 group-hover:text-ink"
-                />
               </Box>
             ))}
           </Box>

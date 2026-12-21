@@ -815,7 +815,9 @@ export default function Program({ data, courses: cmsCourses }) {
           <Box className={COURSE_GRID}>
             {filteredCourses.map((course, index) => (
               <CourseCard
-                key={course.id}
+                // `href`, not `id`: course ids are not sent to the browser
+                // (see the domain page template), and each link is unique.
+                key={course.href}
                 course={course}
                 data={data}
                 hidden={!isOnPage(index)}

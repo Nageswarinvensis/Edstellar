@@ -19,8 +19,9 @@ export default function CatalogRail({ thankYou }) {
       className="relative overflow-hidden rounded-2xl bg-navy p-4 text-paper [@media(min-width:1141px)_and_(max-height:680px)]:p-3.5"
     >
       <RailEyebrow className="text-paper/60">Free download</RailEyebrow>
+      {/* H3, like the other rail cards (see RailHeading). */}
       <Text
-        as="h2"
+        as="h3"
         id="rail-catalog-h"
         className="mt-2 text-[18px] leading-[1.1] font-medium tracking-[-0.03em] text-paper"
       >

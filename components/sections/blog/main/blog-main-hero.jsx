@@ -15,7 +15,7 @@ function DecorativeRings() {
       aria-hidden="true"
       className="pointer-events-none absolute right-0 bottom-0 hidden h-full md:block"
     >
-      <img loading="eager" src={DECORATIVE_RINGS_SRC} alt="Decorative concentric rings" className="h-full w-auto object-cover" />
+      <img loading="eager" src={DECORATIVE_RINGS_SRC} alt="" width={400} height={359} className="h-full w-auto object-cover" />
     </Box>
   );
 }

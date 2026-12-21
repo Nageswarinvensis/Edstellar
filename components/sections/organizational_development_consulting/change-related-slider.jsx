@@ -156,8 +156,8 @@ export default function ChangeRelatedSlider({ id, data }) {
               const footerLabel = item.link || item.linkLabel || item.cta || "";
               const href = item.href || item.url || item.slug || "#";
               const linkTitle = title
-                ? `Click Here to View ${title} Services`
-                : "Click Here to View Services";
+                ? `Click here to view ${title} services`
+                : "Click here to view services";
 
               return (
                 <Box
@@ -181,13 +181,20 @@ export default function ChangeRelatedSlider({ id, data }) {
                       as="h3"
                       className="mb-2 font-display text-[18px] leading-[1.3] font-medium text-ink"
                     >
-                      <Link
-                        href={href}
-                        title={linkTitle}
-                        className="rounded-xs transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-                      >
-                        {title}
-                      </Link>
+                      {/* One link per card: the footer link when there is one,
+                          else the title. Both used to link to the same URL
+                          (audit L3, change management). */}
+                      {footerLabel ? (
+                        title
+                      ) : (
+                        <Link
+                          href={href}
+                          title={linkTitle}
+                          className="rounded-xs transition-colors hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                        >
+                          {title}
+                        </Link>
+                      )}
                     </Text>
                   ) : null}
 
@@ -207,6 +214,9 @@ export default function ChangeRelatedSlider({ id, data }) {
                       "
                     >
                       <span>{footerLabel}</span>
+                      {/* Every card says "Explore"; the title tells screen
+                          readers which page each one opens. */}
+                      {title ? <span className="sr-only"> {title}</span> : null}
                       <ArrowRight
                         size={16}
                         strokeWidth={2}

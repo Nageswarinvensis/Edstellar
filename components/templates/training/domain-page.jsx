@@ -59,6 +59,26 @@ export default function DomainPage({ domain }) {
     },
   };
 
+  // The course list as the two interactive sections (Program, Bundles) get
+  // it — everything they get is also sent to the browser as page data, so
+  // each course carries only the fields they read (audit M6):
+  // - no `id`: neither reads it (the catalog keys its cards by `href`);
+  // - no `image`: neither shows course images (the "Popular programs"
+  //   images come from Topics, which runs on the server only and keeps the
+  //   full list);
+  // - no empty `bundles: []`: Bundles reads `course.bundles?.find(…)`, so a
+  //   missing list is the same as an empty one. Non-empty lists, with their
+  //   bundle ids, are kept.
+  const browserCourses = domain.coursesData?.courses
+    ? {
+        ...domain.coursesData,
+        // eslint-disable-next-line no-unused-vars
+        courses: domain.coursesData.courses.map(({ id, image, bundles, ...course }) =>
+          bundles?.length ? { ...course, bundles } : course,
+        ),
+      }
+    : domain.coursesData;
+
   // Every brochure button on the page opens the gated-download drawer.
   return (
     <BrochureGate
@@ -87,11 +107,11 @@ export default function DomainPage({ domain }) {
           ...domain.programData,
           defaultDelivery: domain.delivery,
         }}
-        courses={domain.coursesData}
+        courses={browserCourses}
       />
       <Bundles
         data={domain.bundlesData}
-        courses={domain.coursesData}
+        courses={browserCourses}
       />
       <ByRole data={domain.byRoleData} />
       <ExploreCategories data={domain.exploreCategoriesData} />

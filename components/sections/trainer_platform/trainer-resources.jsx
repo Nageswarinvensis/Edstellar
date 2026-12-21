@@ -22,7 +22,7 @@ export default function TrainerResources({ data }) {
       <Box className="grid gap-5 min-[641px]:grid-cols-2 min-[1021px]:grid-cols-3">
         {items.map((post, index) => (
           <Reveal key={post.slug} delay={index + 1}>
-            <BlogPostCard post={post} />
+            <BlogPostCard post={post} titleAs="h3" />
           </Reveal>
         ))}
       </Box>
