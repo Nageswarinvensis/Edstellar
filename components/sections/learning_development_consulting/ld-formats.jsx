@@ -198,7 +198,10 @@ export default function LdFormats({ data }) {
       </Box>
 
       <Reveal delay={2}>
-        <Box className="mt-2.5 overflow-x-auto">
+        {/* `relative` makes this scroller the containing block of the rows'
+            `sr-only` (absolute) labels; without it they sit at their table
+            position, ~940px across, and widen the whole page on mobile. */}
+        <Box className="relative mt-2.5 overflow-x-auto">
           <table className="w-full min-w-260 border-collapse overflow-hidden rounded-[14px] border border-ink/12 bg-white">
             <thead>
               <tr>

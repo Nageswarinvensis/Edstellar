@@ -27,6 +27,8 @@ const HERO_META = [
     label: "100+ countries",
     tooltip: {
       heading: "Global delivery",
+      // The consulting pages' one region list — the OD page's trust band and
+      // delivery card use the same four (CMS `trust.regions`).
       body: "Global delivery across APAC, the Middle East, Europe and North America",
     },
   },

@@ -16,6 +16,21 @@ import { cn } from "@/lib/utils";
 
 const two = (n) => String(n).padStart(2, "0");
 
+/**
+ * The module a scenario's "Explore Module" link goes to. Read from the
+ * "Module NN" the reader actually sees (the module title, then the link
+ * label), so the link always matches its text; `module.number` is only a
+ * fallback. The CMS `module.number` has drifted from the label before —
+ * Agentic AI's were all one too high, so "Module 01" opened #mod-02.
+ */
+function scenarioModule(s) {
+  for (const text of [s.module?.title, s.capability?.link_label]) {
+    const match = /\bModule\s+0*(\d+)\b/i.exec(text || "");
+    if (match) return two(match[1]);
+  }
+  return s.module?.number ? two(s.module.number) : null;
+}
+
 /** Opens a curriculum module's accordion (Base UI item, header `h3 > button`). */
 function openModule(number) {
   const item = document.getElementById(`mod-${number}`);
@@ -43,6 +58,7 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
   const [choice, setChoice] = useState({});
   const [reading, setReading] = useState({});
   const available = new Set(moduleNumbers);
+  const scenarioModules = items.map(scenarioModule);
   if (!items.length) return null;
 
   return (
@@ -156,12 +172,12 @@ export default function CourseScenariosExplorer({ data, moduleNumbers = [] }) {
 
           {s.capability && (
             <CapabilityCard heading={s.capability.heading} text={s.capability.text}>
-              {s.module?.number && available.has(s.module.number) && (
+              {scenarioModules[i] && available.has(scenarioModules[i]) && (
                 <a
-                  href={`#mod-${s.module.number}`}
+                  href={`#mod-${scenarioModules[i]}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    const n = s.module.number;
+                    const n = scenarioModules[i];
                     close({ focus: false, hash: `mod-${n}`, then: () => openModule(n) });
                   }}
                   className={cn("inline-flex w-fit items-center gap-1.25 font-body text-[13.5px] font-semibold whitespace-nowrap text-olive underline underline-offset-3", FOCUS)}

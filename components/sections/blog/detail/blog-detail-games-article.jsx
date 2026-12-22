@@ -133,7 +133,7 @@ html.games-printing .games-print-path{display:block!important;margin:0!important
 html.games-printing .games-print-target,html.games-printing .games-print-target *{opacity:1!important;transform:none!important;animation:none!important}
 html.games-printing .games-print-target{margin:0!important;border-top:0!important}
 html.games-printing .games-print-target .games-print-button{display:none!important}
-html.games-printing .games-print-target .games-activity-video{display:none!important}
+html.games-printing .games-print-target .games-activity-video,html.games-printing .games-print-target .games-sketch{display:none!important}
 }`;
 
 function printAlone(target, onDone) {
@@ -358,26 +358,36 @@ function setup(root) {
     });
   }
 
-  /* ---------- Self-check: rate each stage's symptom -> the stage to start with ----------
-     The earliest stage rated "Often" or more wins (fixing it makes the later
-     stages easier); with none that high, the highest rating; with nothing
-     above "Rarely", stage 1. Then up to three of that stage's games, the
-     ones that fit the group size and session length first. */
+  /* ---------- Self-check: rate each stage's symptoms -> the stage to start with ----------
+     A stage can have one symptom row or several (rows share its data-stage);
+     its score is the average of its rows. The earliest stage scoring "Often"
+     or more wins (fixing it makes the later stages easier); with none that
+     high, the highest score; with nothing above "Rarely", stage 1. Then up
+     to three of that stage's games, the ones that fit the group size and
+     session length first. The result heading comes from the tool's
+     data-result-heading ("{n}" = stage number, "{name}" = stage name). */
   const check = byId("stage-check");
   if (check && data.acts.length) {
     const rows = [...check.querySelectorAll(".games-check-row[data-stage]")];
-    const keys = rows.map((r) => r.dataset.stage);
+    const keys = [...new Set(rows.map((r) => r.dataset.stage))];
+    const rowsOf = (key) => rows.filter((r) => r.dataset.stage === key);
     const names = keys.map((key, i) => {
       const cell = root.querySelector(`#game-stage-table tr[data-stage="${CSS.escape(key)}"] td`);
       const h2 = root.querySelector(`.games-stage[data-stage="${CSS.escape(key)}"] h2`);
       return (text(cell) || text(h2)).replace(/^Stage \d+\s*:?\s*/i, "") || `Stage ${i + 1}`;
     });
     const sections = keys.map((key) => root.querySelector(`.games-stage[data-stage="${CSS.escape(key)}"]`));
+    const headingFormat = check.dataset.resultHeading || "Stage {n}: {name}";
     const often = 3;
-    const vals = {};
+    const rowVals = new Map();
+    const score = (key) => {
+      const own = rowsOf(key);
+      return own.reduce((sum, r) => sum + rowVals.get(r), 0) / own.length;
+    };
     const ratingText = (row, v) => text(row.querySelector(`[data-rating="${v}"]`));
     const hint = byId("stage-check-hint");
     const show = () => {
+      const vals = Object.fromEntries(keys.map((k) => [k, score(k)]));
       let idx = keys.findIndex((k) => vals[k] >= often);
       let why = "This is the earliest gap you see often. Start here: fixing it first makes the later stages easier.";
       if (idx < 0) {
@@ -399,22 +409,24 @@ function setup(root) {
       board?.querySelectorAll(".games-check-square").forEach((sq, i) => sq.classList.toggle("is-active", i === stageNo));
       board?.style.setProperty("--step", stageNo);
       board?.setAttribute("aria-label", `Your team is on stage ${stageNo}: ${names[idx]}`);
-      byId("stage-check-heading").textContent = `Stage ${stageNo}: ${names[idx]}`;
+      byId("stage-check-heading").textContent = headingFormat.replace("{n}", stageNo).replace("{name}", names[idx]);
       byId("stage-check-why").textContent = why;
 
       const bars = byId("stage-check-bars");
       bars.innerHTML = "";
-      rows.forEach((row, i) => {
-        const k = keys[i];
-        const label = `Stage ${i + 1}, ${names[i]}: ${ratingText(row, vals[k])}`;
+      keys.forEach((k, i) => {
+        const own = rowsOf(k);
+        const top = own[0].querySelectorAll("[data-rating]").length - 1 || 1;
+        // one symptom: its answer ("Often"); several: how strong, in percent
+        const value = own.length === 1 ? ratingText(own[0], vals[k]) : `${Math.round((vals[k] / top) * 100)}%`;
+        const label = `Stage ${i + 1}, ${names[i]}: ${value}`;
         const bar = document.createElement("div");
         bar.className = `games-check-bar${vals[k] >= often ? " is-high" : ""}`;
         bar.setAttribute("role", "img");
         bar.setAttribute("aria-label", label);
         bar.title = label;
-        bar.innerHTML = `<b>${i + 1} · ${esc(names[i])}</b><span>${esc(ratingText(row, vals[k]))}</span><i></i>`;
+        bar.innerHTML = `<b>${i + 1} · ${esc(names[i])}</b><span>${esc(value)}</span><i></i>`;
         bars.appendChild(bar);
-        const top = row.querySelectorAll("[data-rating]").length - 1 || 1;
         frames.add(requestAnimationFrame(() => frames.add(requestAnimationFrame(() => {
           bar.querySelector("i").style.setProperty("--w", `${(vals[k] / top) * 100}%`);
         }))));
@@ -463,7 +475,7 @@ function setup(root) {
         .map((line) => `<li>${line}</li>`)
         .join("");
     };
-    const rated = () => keys.every((k) => k in vals);
+    const rated = () => rows.every((r) => rowVals.has(r));
     on(check, "click", (e) => {
       const button = e.target.closest(".games-rating [data-rating]");
       const row = button?.closest(".games-check-row[data-stage]");
@@ -472,10 +484,10 @@ function setup(root) {
         b.classList.toggle("is-active", b === button);
         b.setAttribute("aria-pressed", b === button);
       });
-      vals[row.dataset.stage] = +button.dataset.rating;
+      rowVals.set(row, +button.dataset.rating);
       if (rated()) show();
       else if (hint) {
-        const left = keys.filter((k) => !(k in vals)).length;
+        const left = rows.filter((r) => !rowVals.has(r)).length;
         hint.textContent = `${left} more to rate`;
       }
     });
@@ -484,6 +496,99 @@ function setup(root) {
       on(byId(id), "input", () => rated() && show());
     });
   }
+
+  /* ---------- Flip cards: write your own version, flip to check it ----------
+     Each `.games-flip-card` in a tool: typing enables its flip button; the
+     back shows the reader's text (the `.games-flip-mine` data-text template,
+     "{text}") beside the checklist and an example. The tool's count line
+     ([data-count-many], [data-count-done]: "{n}", "{total}") tracks how many
+     cards were flipped. */
+  root.querySelectorAll(".games-tool").forEach((tool) => {
+    const cards = [...tool.querySelectorAll(".games-flip-card")];
+    if (!cards.length) return;
+    const count = tool.querySelector("[data-count-many]");
+    const done = new Set();
+    cards.forEach((card) => {
+      const input = card.querySelector("textarea");
+      const flip = card.querySelector(".games-flip-button");
+      const back = card.querySelector(".games-flip-return");
+      const front = card.querySelector(".games-flip-front");
+      const reverse = card.querySelector(".games-flip-back");
+      const mine = card.querySelector(".games-flip-mine");
+      if (!input || !flip || !back || !front || !reverse) return;
+      // the hidden face leaves the tab order, so focus never lands on it
+      const turn = (flipped) => {
+        card.classList.toggle("is-flipped", flipped);
+        front.setAttribute("aria-hidden", flipped);
+        reverse.setAttribute("aria-hidden", !flipped);
+        front.inert = flipped;
+        reverse.inert = !flipped;
+      };
+      reverse.inert = true;
+      on(input, "input", () => {
+        flip.disabled = input.value.trim().length < 3;
+      });
+      on(flip, "click", () => {
+        if (mine) mine.textContent = (mine.dataset.text || "{text}").replace("{text}", input.value.trim());
+        turn(true);
+        back.focus();
+        done.add(card);
+        if (count) {
+          const all = done.size === cards.length;
+          const format = (all && count.dataset.countDone) || count.dataset.countMany;
+          count.textContent = format.replace("{n}", done.size).replace("{total}", cards.length);
+        }
+      });
+      on(back, "click", () => {
+        turn(false);
+        input.focus();
+      });
+    });
+  });
+
+  /* ---------- Ball track: the ball moves through the stops as you scroll past ----------
+     Each `.games-ball-track-stop` lights up in turn while the track crosses
+     the screen; earlier stops stay shown (is-done). */
+  root.querySelectorAll(".games-ball-track").forEach((track) => {
+    const stops = [...track.querySelectorAll(".games-ball-track-stop")];
+    const ball = track.querySelector(".games-ball-track-ball");
+    if (!stops.length) return;
+    let cur = -1;
+    const set = (i) => {
+      if (i === cur) return;
+      cur = i;
+      stops.forEach((stop, k) => {
+        stop.classList.toggle("is-active", k === i);
+        stop.classList.toggle("is-done", k < i);
+      });
+      ball?.style.setProperty("--at", `${((i + 0.5) / stops.length) * 100}%`);
+      track.setAttribute(
+        "aria-label",
+        `Stop ${i + 1} of ${stops.length}: ${text(stops[i].querySelector("b"))}. ${text(stops[i].querySelector("small"))}`,
+      );
+    };
+    if (reduced) {
+      stops.forEach((stop) => stop.classList.add("is-done"));
+      set(0);
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frames.delete(frame);
+      frame = 0;
+      const box = track.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(0.999, (innerHeight * 0.85 - box.top) / (innerHeight * 0.6)));
+      set(Math.floor(progress * stops.length));
+    };
+    const queue = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+      frames.add(frame);
+    };
+    on(window, "scroll", queue, { passive: true });
+    on(window, "resize", queue, { passive: true });
+    update();
+  });
 
   /* ---------- Gap / stage table: hovering a game lights up its finder card ---------- */
   root.querySelectorAll("#game-gap-table, #game-stage-table").forEach((table) => {
