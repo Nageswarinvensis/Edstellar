@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 
 import { getCaseStudy } from "@/lib/content/case-studies";
-import { getLatestCourses } from "@/lib/content/latest-courses";
 import { buildMetadata } from "@/lib/seo/metadata";
 // import SchemaOrg from "@/components/seo/schema-org";
 import CaseStudyPage from "@/components/templates/case-study-page";
@@ -65,7 +64,7 @@ export default async function CaseStudyDetailPage({ params }) {
         breadcrumbs={breadcrumbs}
       /> */}
       <CaseStudyPage
-        study={{ ...study, courses: { ...study.courses, items: await getLatestCourses() } }}
+        study={study}
         breadcrumbs={breadcrumbs}
       />
     </>

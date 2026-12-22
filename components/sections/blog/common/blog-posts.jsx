@@ -237,9 +237,13 @@ export default function BlogPosts({
                       <Text
                         as="span"
                         className="flex items-center gap-1.5 text-[13px] text-ink-muted"
+                        title={`${post.views.toLocaleString("en-US")} views`}
                       >
+                        {/* The eye icon is the only visible label, so screen
+                            readers get "views" as text (audit L1). */}
                         <Eye size={15} aria-hidden="true" />
-                        {post.views.toLocaleString()}
+                        {post.views.toLocaleString("en-US")}
+                        <Text as="span" className="sr-only"> views</Text>
                       </Text>
                     )}
                   </Box>

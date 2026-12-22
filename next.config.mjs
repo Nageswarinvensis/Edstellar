@@ -6,6 +6,14 @@ const nextConfig = {
   // site down on 13 and 16 Nov 2026. Unset, which is how pm2 and `next dev`
   // run, this is exactly ".next" as before.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Metadata always renders in <head>, never streamed. Next 15.2 streams an
+  // async generateMetadata to the end of <body> for any user agent it doesn't
+  // list as a bot, so crawlers and link-preview tools that read only <head>
+  // (or aren't on Next's list) saw no title, description, canonical or OG
+  // tags on on-demand pages such as /blog/category/{slug} (audit H2, Dec
+  // 2026). Matching every agent makes metadata blocking everywhere; the page
+  // body waits on the same CMS data anyway.
+  htmlLimitedBots: /.*/,
   experimental: {
     serverActions: {
       // Files go to Zoho through Server Actions, whose default body limit is

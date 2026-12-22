@@ -28,7 +28,8 @@ export default function StudyHero({ title, data, breadcrumbs }) {
             <Box className="overflow-hidden rounded-[14px] border border-ink/12 bg-white p-3 shadow-rest">
               <img loading="eager"
                 src={data.image.src}
-                alt={title}
+                // The image's own description; the H1 only as a fallback.
+                alt={data.image.alt ?? title}
                 width={data.image.width}
                 height={data.image.height}
                 fetchPriority="high"

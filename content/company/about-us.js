@@ -200,7 +200,7 @@ export const ABOUT_US = {
       { value: "2,000+", label: "instructor-led training programs" },
       { value: "76", label: "training domains" },
       { value: "5,000+", label: "qualified trainers and coaches" },
-      { value: "58", label: "assessments across 14 families" },
+      { value: "58", label: "assessments across 13 families" },
       { value: "50+", label: "coaching programs" },
       { value: "100+", label: "countries delivered in" },
       { value: "10+", label: "delivery languages" },

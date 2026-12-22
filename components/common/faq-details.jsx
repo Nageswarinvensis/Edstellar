@@ -2,6 +2,7 @@ import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
 import Reveal from "@/components/common/reveal";
 import { cn } from "@/lib/utils";
+import { newTabProps } from "@/lib/links";
 
 const EMAIL = /([\w.+-]+@[\w-]+\.[\w.]*\w)/;
 const pad = (n) => String(n).padStart(2, "0");
@@ -20,7 +21,7 @@ function Answer({ text, links = [] }) {
     const inlineLink = links.find((l) => l.text === part);
     if (inlineLink) {
       return (
-        <a key={index} href={inlineLink.href} title={inlineLink.title} target="_blank" rel="noopener noreferrer" className="font-semibold text-olive underline underline-offset-2">
+        <a key={index} href={inlineLink.href} title={inlineLink.title} {...newTabProps(inlineLink.href)} className="font-semibold text-olive underline underline-offset-2">
           {part}
         </a>
       );

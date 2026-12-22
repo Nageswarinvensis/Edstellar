@@ -14,6 +14,7 @@ import SolveTabs from "@/components/sections/about/solve-tabs";
 import MethodStepper from "@/components/sections/about/method-stepper";
 import ClientLogoWall from "@/components/sections/about/client-logo-wall";
 import { cn } from "@/lib/utils";
+import { newTabProps } from "@/lib/links";
 
 /*
  * About Us sections, top to bottom. Each is a Server Component; only the
@@ -32,7 +33,7 @@ function LinkButton({ cta, variant, className }) {
     <CtaButton
       arrow={variant !== "ghost"}
       variant={variant}
-      render={internal ? <Link href={cta.href} title={cta.title} /> : <a href={cta.href} title={cta.title} target="_blank" rel="noopener noreferrer" />}
+      render={internal ? <Link href={cta.href} title={cta.title} /> : <a href={cta.href} title={cta.title} {...newTabProps(cta.href)} />}
       className={className}
     >
       {cta.label}
@@ -86,10 +87,10 @@ export function AboutHero({ data, breadcrumbs }) {
           {data.description}
         </Text>
         <Box className="mt-9 flex flex-wrap justify-center gap-3">
-          <CtaButton color="lime" arrow render={data.primary_cta.href?.startsWith("/") ? <Link href={data.primary_cta.href} title={data.primary_cta.title} /> : <a href={data.primary_cta.href} title={data.primary_cta.title} target="_blank" rel="noopener noreferrer" />}>
+          <CtaButton color="lime" arrow render={data.primary_cta.href?.startsWith("/") ? <Link href={data.primary_cta.href} title={data.primary_cta.title} /> : <a href={data.primary_cta.href} title={data.primary_cta.title} {...newTabProps(data.primary_cta.href)} />}>
             {data.primary_cta.label}
           </CtaButton>
-          <CtaButton arrow variant="ghost" render={data.secondary_cta.href?.startsWith("/") || data.secondary_cta.href?.startsWith("#") ? <Link href={data.secondary_cta.href} title={data.secondary_cta.title} /> : <a href={data.secondary_cta.href} title={data.secondary_cta.title} target="_blank" rel="noopener noreferrer" />} className="border-paper/40 text-paper hover:border-paper hover:bg-paper/5">
+          <CtaButton arrow variant="ghost" render={data.secondary_cta.href?.startsWith("/") || data.secondary_cta.href?.startsWith("#") ? <Link href={data.secondary_cta.href} title={data.secondary_cta.title} /> : <a href={data.secondary_cta.href} title={data.secondary_cta.title} {...newTabProps(data.secondary_cta.href)} />} className="border-paper/40 text-paper hover:border-paper hover:bg-paper/5">
             {data.secondary_cta.label}
           </CtaButton>
         </Box>

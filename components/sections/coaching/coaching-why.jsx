@@ -208,6 +208,13 @@ function Visual({ visual, alt = "" }) {
         <img
           src={visual.src}
           alt={alt}
+          // Reserves the card art's space before it loads (no layout shift).
+          // The CMS can send the file's own size; otherwise the size the
+          // coaching card SVGs share (~356×194; `h-auto` keeps the real ratio).
+          width={visual.width ?? 356}
+          height={visual.height ?? 194}
+          loading="lazy"
+          decoding="async"
           className="mx-auto block h-auto w-full rounded-lg"
         />
       ) : null;

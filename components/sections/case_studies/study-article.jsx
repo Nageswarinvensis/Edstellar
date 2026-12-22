@@ -7,18 +7,28 @@ import Text from "@/components/ui/Text";
 import RichHeading from "@/components/common/rich-heading";
 import { CtaButton } from "@/components/common/cta-button";
 
-/** A paragraph's `text` may wrap a phrase in `<em>` — split it into nodes
- * rather than injecting HTML. */
+/** A paragraph's `text` may wrap a phrase in `<em>`, or link one to a site
+ * page with `<a href="/path">` — split it into nodes rather than injecting
+ * HTML. Only same-site paths are links; anything else stays plain text. */
 function inline(text) {
-  return text.split(/(<em>[\s\S]*?<\/em>)/g).map((fragment, index) => {
-    const match = fragment.match(/^<em>([\s\S]*?)<\/em>$/);
-    return match ? (
-      <em key={index} className="text-ink italic">
-        {match[1]}
-      </em>
-    ) : (
-      <Fragment key={index}>{fragment}</Fragment>
-    );
+  return text.split(/(<em>[\s\S]*?<\/em>|<a href="\/[^"]*">[\s\S]*?<\/a>)/g).map((fragment, index) => {
+    const em = fragment.match(/^<em>([\s\S]*?)<\/em>$/);
+    if (em) {
+      return (
+        <em key={index} className="text-ink italic">
+          {em[1]}
+        </em>
+      );
+    }
+    const link = fragment.match(/^<a href="(\/[^"]*)">([\s\S]*?)<\/a>$/);
+    if (link) {
+      return (
+        <Link key={index} href={link[1]} className="font-semibold text-navy underline underline-offset-3 hover:text-olive">
+          {link[2]}
+        </Link>
+      );
+    }
+    return <Fragment key={index}>{fragment}</Fragment>;
   });
 }
 

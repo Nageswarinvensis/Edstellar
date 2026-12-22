@@ -133,7 +133,7 @@ html.games-printing .games-print-path{display:block!important;margin:0!important
 html.games-printing .games-print-target,html.games-printing .games-print-target *{opacity:1!important;transform:none!important;animation:none!important}
 html.games-printing .games-print-target{margin:0!important;border-top:0!important}
 html.games-printing .games-print-target .games-print-button{display:none!important}
-html.games-printing .games-print-target .games-activity-video,html.games-printing .games-print-target .games-sketch{display:none!important}
+html.games-printing .games-print-target .games-activity-video{display:none!important}
 }`;
 
 function printAlone(target, onDone) {
@@ -496,99 +496,6 @@ function setup(root) {
       on(byId(id), "input", () => rated() && show());
     });
   }
-
-  /* ---------- Flip cards: write your own version, flip to check it ----------
-     Each `.games-flip-card` in a tool: typing enables its flip button; the
-     back shows the reader's text (the `.games-flip-mine` data-text template,
-     "{text}") beside the checklist and an example. The tool's count line
-     ([data-count-many], [data-count-done]: "{n}", "{total}") tracks how many
-     cards were flipped. */
-  root.querySelectorAll(".games-tool").forEach((tool) => {
-    const cards = [...tool.querySelectorAll(".games-flip-card")];
-    if (!cards.length) return;
-    const count = tool.querySelector("[data-count-many]");
-    const done = new Set();
-    cards.forEach((card) => {
-      const input = card.querySelector("textarea");
-      const flip = card.querySelector(".games-flip-button");
-      const back = card.querySelector(".games-flip-return");
-      const front = card.querySelector(".games-flip-front");
-      const reverse = card.querySelector(".games-flip-back");
-      const mine = card.querySelector(".games-flip-mine");
-      if (!input || !flip || !back || !front || !reverse) return;
-      // the hidden face leaves the tab order, so focus never lands on it
-      const turn = (flipped) => {
-        card.classList.toggle("is-flipped", flipped);
-        front.setAttribute("aria-hidden", flipped);
-        reverse.setAttribute("aria-hidden", !flipped);
-        front.inert = flipped;
-        reverse.inert = !flipped;
-      };
-      reverse.inert = true;
-      on(input, "input", () => {
-        flip.disabled = input.value.trim().length < 3;
-      });
-      on(flip, "click", () => {
-        if (mine) mine.textContent = (mine.dataset.text || "{text}").replace("{text}", input.value.trim());
-        turn(true);
-        back.focus();
-        done.add(card);
-        if (count) {
-          const all = done.size === cards.length;
-          const format = (all && count.dataset.countDone) || count.dataset.countMany;
-          count.textContent = format.replace("{n}", done.size).replace("{total}", cards.length);
-        }
-      });
-      on(back, "click", () => {
-        turn(false);
-        input.focus();
-      });
-    });
-  });
-
-  /* ---------- Ball track: the ball moves through the stops as you scroll past ----------
-     Each `.games-ball-track-stop` lights up in turn while the track crosses
-     the screen; earlier stops stay shown (is-done). */
-  root.querySelectorAll(".games-ball-track").forEach((track) => {
-    const stops = [...track.querySelectorAll(".games-ball-track-stop")];
-    const ball = track.querySelector(".games-ball-track-ball");
-    if (!stops.length) return;
-    let cur = -1;
-    const set = (i) => {
-      if (i === cur) return;
-      cur = i;
-      stops.forEach((stop, k) => {
-        stop.classList.toggle("is-active", k === i);
-        stop.classList.toggle("is-done", k < i);
-      });
-      ball?.style.setProperty("--at", `${((i + 0.5) / stops.length) * 100}%`);
-      track.setAttribute(
-        "aria-label",
-        `Stop ${i + 1} of ${stops.length}: ${text(stops[i].querySelector("b"))}. ${text(stops[i].querySelector("small"))}`,
-      );
-    };
-    if (reduced) {
-      stops.forEach((stop) => stop.classList.add("is-done"));
-      set(0);
-      return;
-    }
-    let frame = 0;
-    const update = () => {
-      frames.delete(frame);
-      frame = 0;
-      const box = track.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(0.999, (innerHeight * 0.85 - box.top) / (innerHeight * 0.6)));
-      set(Math.floor(progress * stops.length));
-    };
-    const queue = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(update);
-      frames.add(frame);
-    };
-    on(window, "scroll", queue, { passive: true });
-    on(window, "resize", queue, { passive: true });
-    update();
-  });
 
   /* ---------- Gap / stage table: hovering a game lights up its finder card ---------- */
   root.querySelectorAll("#game-gap-table, #game-stage-table").forEach((table) => {

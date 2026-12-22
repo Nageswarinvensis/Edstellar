@@ -244,8 +244,11 @@ export default function AssessmentExplorer({ data }) {
                       {assessment.name}
                     </Text>
                     <Box className="flex flex-wrap gap-1">
-                      {assessment.instruments?.length ? (
-                        assessment.instruments.map((instrument) => (
+                      {/* The CMS has sent one instrument as a bare string
+                          ("Watson-Glaser™ III") instead of a list; `.map` on
+                          it took the whole page down with a 500. */}
+                      {[].concat(assessment.instruments ?? []).length ? (
+                        [].concat(assessment.instruments).map((instrument) => (
                           <Text
                             as="span"
                             key={instrument}

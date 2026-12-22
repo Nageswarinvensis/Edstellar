@@ -28,7 +28,16 @@ function tabImage(tab) {
   const image = tab.image ?? tab.image_url;
   const src = typeof image === "string" ? image : image?.src;
   if (!src) return null;
-  return { src, alt: (typeof image === "object" && image?.alt) || tab.image_alt || tab.title };
+  const sized = typeof image === "object" ? image : {};
+  return {
+    src,
+    alt: (typeof image === "object" && image?.alt) || tab.image_alt || tab.title,
+    // The CMS sends no size. The four Meridian screenshots are all about
+    // 906×510, so that ratio reserves the box before the image loads (audit
+    // M3); a size the CMS does send wins.
+    width: sized.width ?? 906,
+    height: sized.height ?? 510,
+  };
 }
 
 export default function MeridianShowcase({ data }) {
@@ -166,9 +175,11 @@ export default function MeridianShowcase({ data }) {
                 <img
                   src={tabImage(tab).src}
                   alt={tabImage(tab).alt}
+                  width={tabImage(tab).width}
+                  height={tabImage(tab).height}
                   loading="lazy"
                   decoding="async"
-                  className="block w-full rounded-[14px] object-contain"
+                  className="block h-auto w-full rounded-[14px] object-contain"
                 />
               ) : (
                 <MeridianWindow panel={tab.panel} />

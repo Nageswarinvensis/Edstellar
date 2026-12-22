@@ -74,13 +74,14 @@ export const CASE_STUDIES = {
         src: "https://media.edstellar.com/website/Group_1000001896_.webp",
         width: 819,
         height: 518,
+        alt: "Seven smiling colleagues of different ages gathered together in a modern office, one seated with a coffee cup",
       },
     },
     body: [
-      { type: "h2", text: "The Challenge" },
+      { type: "h2", text: "The challenge" },
       {
         type: "p",
-        text: "The internal training team at Invensis, a 5000-member BPO company, wanted to deliver a wide range of training to upskill their teams across the organization. As a result, Invensis had to train close to 2000 employees for 48 courses at different locations with several training requirements in the shortest possible duration. Out of the many challenges, one critical challenge was to onboard multiple training vendors for different courses across technical, behavioral, and Management training programs.",
+        text: "The internal training team at Invensis, a 3,000-member BPO company, wanted to deliver a wide range of training to upskill their teams across the organization. As a result, Invensis had to train close to 2,000 employees across 60 training projects at different locations with several training requirements in the shortest possible duration. Out of the many challenges, one critical challenge was to onboard multiple training vendors for different courses across technical, behavioral, and management training programs.",
       },
       {
         type: "p",
@@ -90,19 +91,19 @@ export const CASE_STUDIES = {
         type: "p",
         text: "The challenge for Invensis was to standardize the vendor management process and learning outcome, besides saving time for the training team.",
       },
-      { type: "h2", text: "The Result" },
+      { type: "h2", text: "The result" },
       {
         type: "p",
-        text: "With the help of Edstellar, an integrated managed training services platform, Invensis Technologies could complete as many as 60 training projects in a standardized format within two months.",
+        text: "With Edstellar’s <a href=\"/managed-learning-services/managed-training\">managed training services</a>, Invensis Technologies could complete as many as 60 training projects in a standardized format within two months.",
       },
       {
         type: "p",
         text: "As a result, the company saved 90% of the time previously invested in shortlisting the training vendors and selecting them as the best option for the training projects.",
       },
-      { type: "h2", text: "Company Introduction" },
+      { type: "h2", text: "Company introduction" },
       {
         type: "p",
-        text: "Invensis Technologies Pvt. Ltd is a leading provider of information technology, business process, and knowledge process services, with a 5000-employee team across multiple locations. As the company continued to grow and expand its operations, it recognized the need to provide ongoing training and development opportunities for its employees to ensure they had the skills and knowledge needed to succeed in their roles.",
+        text: "Invensis Technologies Pvt. Ltd is a leading provider of information technology, business process, and knowledge process services, with a 3,000-employee team across multiple locations. As the company continued to grow and expand its operations, it recognized the need to provide ongoing training and development opportunities for its employees to ensure they had the skills and knowledge needed to succeed in their roles.",
       },
       {
         type: "facts",
@@ -110,8 +111,8 @@ export const CASE_STUDIES = {
           { label: "Headquarters:", value: "India" },
           { label: "Website:", value: "invensis.net" },
           { label: "Established:", value: "2000" },
-          { label: "Company Size:", value: "3000+" },
-          { label: "Training Team Size:", value: "2000+" },
+          { label: "Company Size:", value: "3,000+" },
+          { label: "Employees Trained:", value: "2,000+" },
           {
             label: "Courses Trained:",
             value:
@@ -120,14 +121,14 @@ export const CASE_STUDIES = {
           { label: "Industry:", value: "IT-BPO" },
         ],
       },
-      { type: "h2", text: "Finalizing Training Vendors - A Mammoth Task" },
+      { type: "h2", text: "Finalizing training vendors – a mammoth task" },
       {
         type: "p",
-        text: "Invensis Technologies, a BPO, has a huge team with ever-rising training requirements and reskill the employees for various services. Managing the training needs and executing the training for such a large team has always been challenging until the introduction of Edstellar.",
+        text: "Invensis Technologies, a BPO, has a huge team with ever-rising training requirements and a constant need to reskill its employees for various services. Managing the training needs and executing the training for such a large team has always been challenging until the introduction of Edstellar.",
       },
       {
         type: "p",
-        text: "Before being introduced to the managed training services provider, i.e., Edstellar, Internal Training team had to spend days seeking suitable vendors to shortlist trainers as per the training needs, training cost negotiation to final execution of the training.",
+        text: "Before being introduced to the managed training services provider, i.e., Edstellar, the internal training team had to spend days seeking suitable vendors to shortlist trainers as per the training needs, training cost negotiation to final execution of the training.",
       },
       {
         type: "p",
@@ -135,20 +136,20 @@ export const CASE_STUDIES = {
       },
       {
         type: "p",
-        text: "Additionally, for every new training, the exercises had to be started repeatedly. Edstellar, coming up with their integrated platform, managed this exercise so smoothly that Invensis Technologies would never waste time on ‘choosing the right trainer.’.",
+        text: "Additionally, every new training meant starting the vendor search again. Edstellar’s managed training services took this work over so smoothly that Invensis Technologies would never waste time on ‘choosing the right trainer.’",
       },
       {
         type: "quote",
         text: "“We needed a better way to efficiently and affordably train our employees, so we turned to Edstellar for a solution.”",
       },
-      { type: "h2", text: "Standardized Training Management Process" },
+      { type: "h2", text: "Standardized training management process" },
       {
         type: "p",
         text: "Invensis Technologies had to seek different vendors for different training requirements; therefore, with every new training, a new vendor and new trainers were onboarded. This led to disorder in the vendor training management process, raising the need for vendor standardization.",
       },
       {
         type: "p",
-        text: "A standardized vendor management process would ensure that the Training resources do not end up with atypical instructions for every vendor they seek and shortlisted trainers.",
+        text: "A standardized vendor management process would ensure that the training resources do not end up with atypical instructions for every vendor they seek and shortlisted trainers.",
       },
       {
         type: "p",
@@ -156,13 +157,13 @@ export const CASE_STUDIES = {
       },
       {
         type: "p",
-        text: "The standardized SaaS platform of Edstellar allowed Invensis to create tailored training programs based on the specific needs and goals of the employees, ensuring that each employee receives the systematized training and development they need to succeed.",
+        text: "Edstellar’s standardized training process allowed Invensis to create tailored training programs based on the specific needs and goals of the employees, ensuring that each employee receives the systematized training and development they need to succeed.",
       },
       {
         type: "quote",
         text: "“Before implementing Edstellar, we struggled to provide targeted and effective training to our employees. The platform has helped us deliver personalized and tailored training experiences that meet each employee's specific needs and goals in a standardized format, resulting in improved organizational skills and knowledge.”",
       },
-      { type: "h2", text: "Standardize Learning Outcome" },
+      { type: "h2", text: "Standardize learning outcome" },
       {
         type: "p",
         text: "Speaking of the standardized vendor management process, Invensis Technologies also needed a standardized learning outcome, even as measuring the impact of the training was challenging. With hundreds of employees getting trained at a time, the organization was interested in receiving real-time training reports and results to make necessary adjustments.",
@@ -179,24 +180,24 @@ export const CASE_STUDIES = {
         type: "quote",
         text: "“We had limited visibility into the impact of our training programs, making it difficult to track and measure the results of the training and make any necessary adjustments.”",
       },
-      { type: "h2", text: "Increasing Training Resource Utilization" },
+      { type: "h2", text: "Increasing training resource utilization" },
       {
         type: "p",
-        text: "With Edstellar in the picture, Invensis saved as much as 90% of their Training resources’ time. “We can now execute the training in almost two days, whereas it used to take more than a week to start the training. Edstellar TMS is a ‘<em>time-savior</em>’ for us,” exclaims Aakrithi, Invensis Technologies’ Training Manager, even as she adds, “We are utilizing this saved time for organizing other training. Our training session numbers have increased almost 5X with Edstellar as we can organize 30 training monthly with Edstellar.”",
+        text: "With Edstellar in the picture, Invensis saved as much as 90% of their training resources’ time. “We can now execute the training in almost two days, whereas it used to take more than a week to start the training. Edstellar TMS is a ‘<em>time-savior</em>’ for us,” exclaims Aakrithi, Invensis Technologies’ Training Manager, even as she adds, “We are utilizing this saved time for organizing other training. Our training session numbers have increased almost 5X with Edstellar as we can organize 30 training monthly with Edstellar.”",
       },
-      { type: "h2", text: "The Way Up" },
+      { type: "h2", text: "The way up" },
       {
         type: "p",
-        text: "Invensis Technologies Pvt Ltd. has planned to utilize Edstellar’s Training Management Software for its ongoing and future and on-going Training needs. Courses with Edstellar’s verified, certified trainers help upskill and achieve better outcomes to ensure the expected outcomes of different projects.",
+        text: "Invensis Technologies Pvt Ltd. plans to use Edstellar’s <a href=\"/managed-learning-services/managed-training\">managed training services</a> for its ongoing and future training needs. Courses with Edstellar’s verified, certified trainers help upskill and achieve better outcomes to ensure the expected outcomes of different projects.",
       },
       {
         type: "p",
         text: "Invensis sees Edstellar as of strategic importance for bulk-training requirements. Edstellar has a pool of trainers for every course, so Invensis saves time choosing training vendors. Once the business alignment call is finalized between the clients and the trainer to understand the training requirements, the training gets executed.",
       },
-      { type: "h2", text: "Edstellar Revolutionizing Training Industry" },
+      { type: "h2", text: "Edstellar revolutionizing training industry" },
       {
         type: "p",
-        text: "Edstellar, with its integrated training platform, helps Invensis with a training platform to schedule annual training, which brings all the training at one window with different teams and participants. Further, Edstellar provides a dedicated coordinator for the required support during the training, which eases the training process. Invensis can now get their employees trained for various courses, customized as per the training needs, with Edstellar’s verified expert trainers appropriate for the training course. Not only this, but Invensis can also track the performance of their employees using advanced analytics and BI Tools using Edstellar’s managed training services.",
+        text: "Edstellar’s managed training services help Invensis schedule its annual training in one place, across every team and participant. Further, Edstellar provides a dedicated coordinator for the required support during the training, which eases the training process. Invensis can now get their employees trained for various courses, customized as per the training needs, with Edstellar’s verified expert trainers appropriate for the training course. Not only this, but Invensis can also track the performance of their employees using advanced analytics and BI tools.",
       },
     ],
     promo: {
@@ -204,10 +205,6 @@ export const CASE_STUDIES = {
       description:
         "Let Edstellar handle your organization's training needs. Focus on your business while we support your growth.",
       button: { label: "Enquire Now", href: "/enquiry-now" },
-    },
-    // `items` is filled in by the page from the CMS (`getLatestCourses`).
-    courses: {
-      heading: "Explore our Latest Corporate Training <span>Courses</span>",
     },
     cta: {
       ...NEWSLETTER_CTA,

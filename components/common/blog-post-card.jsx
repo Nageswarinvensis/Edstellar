@@ -97,10 +97,14 @@ export default function BlogPostCard({ post, titleAs = "h2" }) {
             <Text
               as="span"
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-muted"
-              aria-label={`${post.views.toLocaleString()} views`}
+              title={`${post.views.toLocaleString("en-US")} views`}
             >
+              {/* "views" as real sr-only text: an aria-label on a plain span
+                  is ignored by most screen readers, which then read a bare
+                  number (audit L1). The title gives sighted users a hover. */}
               <Eye size={17} aria-hidden="true" />
-              {post.views.toLocaleString()}
+              {post.views.toLocaleString("en-US")}
+              <Text as="span" className="sr-only"> views</Text>
             </Text>
           ) : null}
         </Box>

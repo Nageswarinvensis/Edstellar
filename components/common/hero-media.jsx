@@ -86,9 +86,11 @@ function HeroMedia({ image, video, alt = "", poster, className }) {
             <source media={DESKTOP_MEDIA} srcSet={image} />
             <img
               src={BLANK_PIXEL}
+              // No `title` (it only repeated the alt) and no fetchPriority
+              // here: the <link rel="preload"> above already fetches the
+              // desktop image at high priority, and on phones this <img> is
+              // the blank pixel, which a priority hint does nothing for.
               alt={alt}
-              title={alt || undefined}
-              fetchPriority="high"
               decoding="async"
               className="absolute inset-0 size-full object-cover object-right"
             />

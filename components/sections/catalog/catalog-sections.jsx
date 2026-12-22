@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Download, Target } from "lucide-react";
+import { newTabProps } from "@/lib/links";
 
 import Box from "@/components/ui/Box";
 import Text from "@/components/ui/Text";
@@ -112,7 +113,7 @@ export function CatalogProof({ data }) {
                   {content}
                 </Link>
               ) : (
-                <a key={action.label} href={action.href} title={action.title} target="_blank" rel="noopener" className={className}>
+                <a key={action.label} href={action.href} title={action.title} {...newTabProps(action.href)} className={className}>
                   {content}
                 </a>
               );
