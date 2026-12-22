@@ -44,3 +44,6 @@ next-env.d.ts
 /.next-build/
 /.next-build-cache/
 /.releases/
+
+# Claude Code session scratch folders (build output, not site files)
+/tmp/
