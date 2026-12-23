@@ -32,14 +32,16 @@ export default function HomeClients({ data }) {
   return (
     <Box as="section" aria-labelledby="home-clients-h" className="border-b-[1.5px] border-ink/12 bg-paper">
       <Box className="px-5 pt-16 pb-7 lg:px-10">
-      <Box className="rail-container mx-auto flex max-w-7xl items-center justify-between gap-6">
+      {/* One "See all clients" link: beside the heading from sm up, on its
+          own line under it on phones (so the heading keeps the full width). */}
+      <Box className="rail-container mx-auto flex max-w-7xl items-center justify-between gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-3">
         <Text as="h2" id="home-clients-h" className="m-0 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
           {data.heading}
         </Text>
         <a
           href={data.see.href}
           title={data.see.title}
-          className="inline-flex shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:text-olive max-sm:hidden"
+          className="inline-flex shrink-0 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:text-olive"
         >
           {data.see.label}
           <Arrow />
@@ -70,19 +72,6 @@ export default function HomeClients({ data }) {
             </Box>
           ))}
         </Box>
-      </Box>
-
-      {/* Phones: "See all clients" sits under the logos, so the heading
-          above keeps the full width instead of wrapping beside it. */}
-      <Box className="px-5 pt-6 sm:hidden">
-        <a
-          href={data.see.href}
-          title={data.see.title}
-          className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:text-olive"
-        >
-          {data.see.label}
-          <Arrow />
-        </a>
       </Box>
 
       <Text as="p" className="sr-only">{data.sr_text}</Text>

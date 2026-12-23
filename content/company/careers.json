@@ -45,7 +45,7 @@
     "heading": "If you are a Trainer, <span>Join us Today!</span>",
     "subheading": "Join as a Trainer",
     "description": "Are you an experienced trainer looking for a platform to showcase your expertise and reach a wider audience? Join Edstellar's network of stellar trainers and be part of our mission to transform training experiences. As an Edstellar trainer, you'll have the opportunity to deliver impactful training programs, share your knowledge with professionals from diverse backgrounds, and contribute to their professional growth.",
-    "primary": { "label": "Join as a Trainer", "href": "https://login.edstellar.com/register" },
+    "primary": { "label": "Join as a Trainer", "href": "/contact-us" },
     "secondary": { "label": "Know more", "href": "/trainer-platform" },
     "image": {
       "src": "https://media.edstellar.com/website/Driving_Training_Success-p-500.webp",

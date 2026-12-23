@@ -22,7 +22,7 @@ export const CLIENTS = {
     }
   ],
   "hero": {
-    "heading": "Edstellar clients, <span>from global enterprises to public institutions.</span>",
+    "heading": "Edstellar clients, <span>from global enterprises to public institutions</span>",
     "lede": "Here are some of the organizations that build workforce capability with Edstellar, from Microsoft, KPMG and Visa to universities, government agencies and non-profits. See who they are, the sectors they work in and why organizations choose Edstellar for training, consulting, assessments and coaching.",
     "actions": [
       {
@@ -118,7 +118,7 @@ export const CLIENTS = {
     }
   },
   "explorer": {
-    "heading": "Some of Edstellar's <span>clients.</span>",
+    "heading": "Some of Edstellar's <span>clients</span>",
     "lede": "A selection of the organizations Edstellar works with. Select a client to see what the organization does.",
     "sectors": [
       {
@@ -1493,7 +1493,7 @@ export const CLIENTS = {
     ]
   },
   "regions": {
-    "heading": "Some of Edstellar's clients <span>across four regions.</span>",
+    "heading": "Some of Edstellar's clients <span>across four regions</span>",
     "lede": "A selection of the organizations headquartered in the Americas, Europe and Africa, the Middle East and North Africa, and Asia Pacific that work with Edstellar, with delivery in 100+ countries.",
     "cards": [
       {
@@ -1552,7 +1552,7 @@ export const CLIENTS = {
     "basis": "Regions reflect where each client is headquartered."
   },
   "sectors": {
-    "heading": "Sectors Edstellar works with, <span>from technology to government.</span>",
+    "heading": "Sectors Edstellar works with, <span>from technology to government</span>",
     "lede": "Edstellar builds workforce capability for organizations in 16 sectors, from technology, manufacturing and professional services to banking, healthcare, education and the public sector.",
     "rows": [
       {
@@ -1638,7 +1638,7 @@ export const CLIENTS = {
     ]
   },
   "cta_band": {
-    "heading": "Build capability the way these organizations do, <span>with Edstellar.</span>",
+    "heading": "Build capability the way these organizations do, <span>with Edstellar</span>",
     "actions": [
       {
         "label": "Talk to an Edstellar expert",
@@ -1655,7 +1655,7 @@ export const CLIENTS = {
     ]
   },
   "why": {
-    "heading": "Why organizations choose <span>Edstellar.</span>",
+    "heading": "Why organizations choose <span>Edstellar</span>",
     "lede": "The same strengths stand behind every Edstellar client account, whatever the sector or size of the organization.",
     "stats": [
       {
@@ -1664,7 +1664,7 @@ export const CLIENTS = {
         "desc": "Programs, trainers and assessment instruments are chosen for each organization's need, not tied to a single publisher."
       },
       {
-        "value": "75",
+        "value": "76",
         "label": "Training domains",
         "desc": "More than 2,000 instructor-led programs, from technical and AI skills to leadership and compliance."
       },
@@ -1724,7 +1724,7 @@ export const CLIENTS = {
     }
   },
   "related": {
-    "heading": "More from <span>Edstellar.</span>",
+    "heading": "More from <span>Edstellar</span>",
     "items": [
       {
         "icon": "people",
@@ -1761,7 +1761,7 @@ export const CLIENTS = {
     ]
   },
   "faqs": {
-    "heading": "Edstellar clients <span>FAQs.</span>",
+    "heading": "Edstellar clients <span>FAQs</span>",
     "items": [
       {
         "q": "Which companies work with Edstellar?",
@@ -1806,10 +1806,9 @@ export const CLIENTS = {
     ]
   },
   "contact": {
-    "heading": "Talk to an <span>Edstellar expert.</span>",
+    "heading": "Talk to an <span>Edstellar expert</span>",
     "lede": "Tell Edstellar about your teams and goals, and an Edstellar expert will reply to plan the next step.",
     "form": {
-      "heading": "Talk to an Edstellar expert",
       "submit_label": "Talk to an Edstellar expert"
     }
   }

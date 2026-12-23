@@ -31,6 +31,9 @@ const ENDS_WITH_FORM = [
   "/request-for-proposal",
   "/become-a-guest-author",
   "/thank-you",
+  // These two speak to trainers and job seekers, not buyers.
+  "/trainer-platform",
+  "/careers",
 ];
 
 const RESOURCES = ["/blog", "/learning-development-resources", "/learning-development-templates", "/resources", "/templates"];

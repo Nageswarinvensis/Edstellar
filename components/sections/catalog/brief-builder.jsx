@@ -198,7 +198,8 @@ export default function BriefBuilder({ data, thankYou = "catalog-build-your-brie
                 id={`brief-${key}`}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
-                aria-controls={`brief-${key}-list`}
+                // The listbox renders only while open, so it is referenced only then.
+                aria-controls={isOpen ? `brief-${key}-list` : undefined}
                 title={`Click here to choose ${slot.ph ?? "an option"}`}
                 onClick={() => toggle(key)}
                 className={cn(

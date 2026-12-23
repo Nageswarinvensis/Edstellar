@@ -112,7 +112,15 @@ export default function CatalogBrowser({ data, domains }) {
                     {letter}
                   </a>
                 ) : (
-                  <Text as="span" aria-hidden="true" className="grid h-9 w-9 place-items-center font-mono text-[13px] text-ink/30">
+                  // No programs under this letter: a disabled link, so screen
+                  // readers hear all 26 letters and which ones are empty.
+                  <Text
+                    as="span"
+                    role="link"
+                    aria-disabled="true"
+                    aria-label={`No programs starting with ${letter}`}
+                    className="grid h-9 w-9 cursor-default place-items-center font-mono text-[13px] text-ink/30"
+                  >
                     {letter}
                   </Text>
                 )}

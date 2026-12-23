@@ -167,7 +167,7 @@ export const ABOUT_US = {
         title: "Learning and talent <span>programs</span>",
         items: [
           { label: "Corporate training", href: "/corporate-training", title: "Click here to learn about corporate training" },
-          { label: "Leadership development (Zenith)", href: "/platforms/zenith", title: "Click here to learn about leadership development" },
+          { label: "Leadership assessment (Zenith)", href: "/platforms/zenith", title: "Click here to learn about Zenith leadership assessment" },
           { label: "Coaching", href: "/coaching-solutions", title: "Click here to learn about coaching solutions" },
           { label: "Team effectiveness (Polaris)", href: "/platforms/polaris", title: "Click here to learn about team effectiveness" },
         ],
@@ -458,7 +458,7 @@ export const ABOUT_US = {
       "Instructional designers",
     ],
     primary_cta: { label: "Explore the expert network", href: "/trainer-platform" },
-    secondary_cta: { label: "Join as a trainer or coach", href: "https://login.edstellar.com/register" },
+    secondary_cta: { label: "Join as a trainer or coach", href: "/contact-us" },
     match_title: "How Edstellar matches an expert",
     steps: [
       { title: "Define the need", text: "The capability goal, audience, language and location for the program." },

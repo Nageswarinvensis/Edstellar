@@ -36,7 +36,7 @@ export default function CorporateTrainingHubPage({ page, domains }) {
       <HubSystem data={page.system} />
       <HubApproach data={page.approach} />
       <HubDelivery data={page.delivery} />
-      <HubTrainers data={page.trainers} experts={homeData.why?.experts} />
+      <HubTrainers data={page.trainers} experts={page.trainers.experts ?? homeData.why?.experts} />
       <HubEffectiveness data={page.effectiveness} />
       <HubPricing data={page.pricing} />
       <HubReasons data={page.reasons} />

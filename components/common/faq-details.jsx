@@ -8,7 +8,8 @@ const EMAIL = /([\w.+-]+@[\w-]+\.[\w.]*\w)/;
 const pad = (n) => String(n).padStart(2, "0");
 
 /** An answer with email addresses as `mailto:` links and optional inline
- * links via `links: [{ text, href }]`. Content stays plain text for JSON-LD. */
+ * links via `links: [{ text, href }]` — internal ones open in the same tab.
+ * Content stays plain text for JSON-LD. */
 function Answer({ text, links = [] }) {
   // Build a regex that matches emails OR any of the link texts
   const linkTexts = links.map((l) => l.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -21,7 +22,7 @@ function Answer({ text, links = [] }) {
     const inlineLink = links.find((l) => l.text === part);
     if (inlineLink) {
       return (
-        <a key={index} href={inlineLink.href} title={inlineLink.title} {...newTabProps(inlineLink.href)} className="font-semibold text-olive underline underline-offset-2">
+        <a key={index} href={inlineLink.href} title={inlineLink.title} {...(inlineLink.href.startsWith("/") ? {} : newTabProps(inlineLink.href))} className="font-semibold text-olive underline underline-offset-2">
           {part}
         </a>
       );

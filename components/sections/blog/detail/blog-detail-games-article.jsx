@@ -89,11 +89,13 @@ function readData(root) {
 }
 
 /**
- * The course the picker suggests: the course CTA box in the top game's own
- * stage section, else the article's first CTA box outside the stages.
+ * The course the picker suggests: the one named on the top game's own stage
+ * section (data-course-href + data-course-name, for a stage with no CTA box),
+ * else that stage's CTA box, else the first CTA box outside the stages.
  */
 function courseFor(root, gameId) {
   const stage = root.querySelector(`#${CSS.escape(gameId)}`)?.closest(".games-stage");
+  if (stage?.dataset.courseHref) return { href: stage.dataset.courseHref, label: stage.dataset.courseName ?? "" };
   const cta =
     stage?.querySelector(".games-cta") ||
     [...root.querySelectorAll(".games-cta")].find((box) => !box.closest(".games-stage"));
@@ -365,7 +367,10 @@ function setup(root) {
      high, the highest score; with nothing above "Rarely", stage 1. Then up
      to three of that stage's games, the ones that fit the group size and
      session length first. The result heading comes from the tool's
-     data-result-heading ("{n}" = stage number, "{name}" = stage name). */
+     data-result-heading ("{n}" = stage number, "{name}" = stage name).
+     data-pick="highest" is for groups that are not steps in an order (the
+     skills in a customer service blog): the strongest group wins, and the
+     wording names the group instead of a stage number. */
   const check = byId("stage-check");
   if (check && data.acts.length) {
     const rows = [...check.querySelectorAll(".games-check-row[data-stage]")];
@@ -379,6 +384,7 @@ function setup(root) {
     const sections = keys.map((key) => root.querySelector(`.games-stage[data-stage="${CSS.escape(key)}"]`));
     const headingFormat = check.dataset.resultHeading || "Stage {n}: {name}";
     const often = 3;
+    const unordered = check.dataset.pick === "highest";
     const rowVals = new Map();
     const score = (key) => {
       const own = rowsOf(key);
@@ -388,11 +394,17 @@ function setup(root) {
     const hint = byId("stage-check-hint");
     const show = () => {
       const vals = Object.fromEntries(keys.map((k) => [k, score(k)]));
-      let idx = keys.findIndex((k) => vals[k] >= often);
+      let idx = unordered ? -1 : keys.findIndex((k) => vals[k] >= often);
       let why = "This is the earliest gap you see often. Start here: fixing it first makes the later stages easier.";
       if (idx < 0) {
         const max = Math.max(...keys.map((k) => vals[k]));
-        if (max <= 1) {
+        if (unordered) {
+          idx = keys.findIndex((k) => vals[k] === max);
+          why =
+            max === 0
+              ? "None of the signs show up much. Keep a light rhythm going, such as one activity a month, and check again later."
+              : "This is where the signs are strongest for your team. Start here, then add activities from the other groups.";
+        } else if (max <= 1) {
           idx = 0;
           why = `You rarely see any of these. Start with stage 1, ${names[0].toLowerCase()}, so everyone shares the same baseline, and check again in a month.`;
         } else {
@@ -419,13 +431,13 @@ function setup(root) {
         const top = own[0].querySelectorAll("[data-rating]").length - 1 || 1;
         // one symptom: its answer ("Often"); several: how strong, in percent
         const value = own.length === 1 ? ratingText(own[0], vals[k]) : `${Math.round((vals[k] / top) * 100)}%`;
-        const label = `Stage ${i + 1}, ${names[i]}: ${value}`;
+        const label = unordered ? `${names[i]}: ${value}` : `Stage ${i + 1}, ${names[i]}: ${value}`;
         const bar = document.createElement("div");
         bar.className = `games-check-bar${vals[k] >= often ? " is-high" : ""}`;
         bar.setAttribute("role", "img");
         bar.setAttribute("aria-label", label);
         bar.title = label;
-        bar.innerHTML = `<b>${i + 1} · ${esc(names[i])}</b><span>${esc(value)}</span><i></i>`;
+        bar.innerHTML = `<b>${unordered ? "" : `${i + 1} · `}${esc(names[i])}</b><span>${esc(value)}</span><i></i>`;
         bars.appendChild(bar);
         frames.add(requestAnimationFrame(() => frames.add(requestAnimationFrame(() => {
           bar.querySelector("i").style.setProperty("--w", `${(vals[k] / top) * 100}%`);
@@ -466,10 +478,10 @@ function setup(root) {
         first &&
           `Run <a href="#${esc(first.id)}" title="Jump to the activity: ${esc(first.name)}">${esc(first.name)}</a> first, and keep 10 minutes for the debrief.`,
         sections[idx] &&
-          `Read the other activities for <a href="#${esc(sections[idx].id)}" title="Jump to the section: ${esc(text(stageHeading))}">stage ${stageNo}</a> and pick a second one for next week.`,
+          `Read the other activities for <a href="#${esc(sections[idx].id)}" title="Jump to the section: ${esc(text(stageHeading))}">${unordered ? esc(names[idx].replace(/^./, (c) => c.toLowerCase())) : `stage ${stageNo}`}</a> and pick a second one for next week.`,
         planSection && `Plan the session with the ${sectionLink(planSection, planLabel)} (start from the sample).`,
         course &&
-          `Want your managers to lead this stage themselves? See the <a href="${esc(course.href)}" title="Go to Edstellar’s ${esc(course.label)} page">${esc(course.label)}</a>.`,
+          `${unordered ? "Want your team trained by a facilitator?" : "Want your managers to lead this stage themselves?"} See the <a href="${esc(course.href)}" title="Go to Edstellar’s ${esc(course.label)} page">${esc(course.label)}</a>.`,
       ]
         .filter(Boolean)
         .map((line) => `<li>${line}</li>`)
@@ -495,6 +507,81 @@ function setup(root) {
       on(byId(id), "change", () => rated() && show());
       on(byId(id), "input", () => rated() && show());
     });
+  }
+
+  /* ---------- Scenario cards: pick a channel and a mood, deal a card, turn it over ----------
+     Every card is in the body (all but the first hidden); dealing shows one
+     of the chosen mood's cards at random, never the same one twice running. */
+  const scenarios = byId("scenario-cards");
+  const deck = [...(scenarios?.querySelectorAll(".games-scenario") ?? [])];
+  if (deck.length) {
+    const channel = byId("scenario-channel");
+    const flip = byId("scenario-flip");
+    const frontLabel = text(flip);
+    let current = deck.find((c) => !c.hidden) ?? deck[0];
+    // The face turned away stays in the page: hidden from screen readers.
+    const turn = (back) => {
+      current.classList.toggle("is-flipped", back);
+      current.querySelector(".games-scenario-front").setAttribute("aria-hidden", back);
+      current.querySelector(".games-scenario-back").setAttribute("aria-hidden", !back);
+      if (flip) flip.textContent = back ? flip.dataset.labelBack || frontLabel : frontLabel;
+    };
+    const deal = () => {
+      const mood = scenarios.querySelector("[data-mood-filter].is-active")?.dataset.moodFilter;
+      const pool = deck.filter((c) => !mood || c.dataset.mood === mood);
+      const fresh = pool.filter((c) => c !== current);
+      const from = fresh.length ? fresh : pool;
+      if (!from.length) return;
+      current = from[Math.floor(Math.random() * from.length)];
+      deck.forEach((c) => {
+        c.hidden = c !== current;
+        c.classList.remove("is-dealt");
+      });
+      turn(false);
+      if (!reduced) {
+        void current.offsetWidth;
+        current.classList.add("is-dealt");
+      }
+    };
+    on(scenarios, "click", (e) => {
+      const chip = e.target.closest("[data-mood-filter]");
+      if (!chip) return;
+      scenarios.querySelectorAll("[data-mood-filter]").forEach((x) => {
+        x.classList.toggle("is-active", x === chip);
+        x.setAttribute("aria-pressed", x === chip);
+      });
+      deal();
+    });
+    on(byId("scenario-deal"), "click", deal);
+    // the channel is only a label on the card, so changing it keeps the card
+    on(channel, "change", () =>
+      deck.forEach((c) => {
+        const label = c.querySelector(".games-scenario-channel");
+        if (label) label.textContent = channel.value;
+      }),
+    );
+    on(flip, "click", () => turn(!current.classList.contains("is-flipped")));
+    on(byId("scenario-copy"), "click", (e) => {
+      const button = e.currentTarget;
+      button.dataset.label ||= button.textContent;
+      const [front, back] = [".games-scenario-front", ".games-scenario-back"].map((face) => current.querySelector(face));
+      const copy = [
+        `Role-play scenario (from ${text(document.querySelector("h1")) || document.title})`,
+        text(front.querySelector(".games-scenario-kicker")),
+        `Customer: ${text(front.querySelector("p"))}`,
+        `${text(back.querySelector(".games-scenario-kicker"))}: ${text(back.querySelector("p"))}`,
+      ].join("\n");
+      (navigator.clipboard ? navigator.clipboard.writeText(copy) : Promise.reject()).then(
+        () => {
+          button.textContent = "Copied";
+          later(() => {
+            button.textContent = button.dataset.label;
+          }, 1600);
+        },
+        () => window.prompt("Copy the card:", copy),
+      );
+    });
+    turn(false);
   }
 
   /* ---------- Gap / stage table: hovering a game lights up its finder card ---------- */
@@ -695,7 +782,8 @@ function setup(root) {
   const videos = [...root.querySelectorAll(".games-video video")];
   if (videos.length) {
     const showFirstFrame = (video) => {
-      if (video.preload !== "none") return;
+      // already playing (pressed as it came into view): load() would stop it
+      if (video.preload !== "none" || !video.paused) return;
       const source = video.querySelector("source");
       if (source && !source.getAttribute("src").includes("#")) {
         source.setAttribute("src", `${source.getAttribute("src")}#t=0.1`);

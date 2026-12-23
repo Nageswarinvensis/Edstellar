@@ -266,11 +266,11 @@
         "items": [
           {
             "question": "What is the commission structure for the partner program?",
-            "answer": "Commission structure is dependent on the training requirement of the referred organization, the number of employees getting the training or the training package opted for by the organization. Write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 6364833830 to know more about the partner program commission structure."
+            "answer": "Commission structure is dependent on the training requirement of the referred organization, the number of employees getting the training or the training package opted for by the organization. Write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 636 483 3830 to know more about the partner program commission structure."
           },
           {
             "question": "How are commissions calculated and what is the payment frequency?",
-            "answer": "Ans. To know the details of calculating the commission and the payment frequency, write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 6364833830."
+            "answer": "Ans. To know the details of calculating the commission and the payment frequency, write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 636 483 3830."
           },
           {
             "question": "Are there any thresholds or minimums for earning commissions?",
@@ -296,7 +296,7 @@
         "items": [
           {
             "question": "What are the terms of termination for the partner contract? Can either party terminate it at any time?",
-            "answer": "Write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 6364833830 to know more about the terms and conditions of the termination of the partner contract."
+            "answer": "Write to us at contact@edstellar.com or call us on +1 682 297 4830 / +44 151 453 4009 / +91 636 483 3830 to know more about the terms and conditions of the termination of the partner contract."
           },
           {
             "question": "What types of marketing materials and support does Edstellar provide to partners?",
@@ -324,7 +324,14 @@
           },
           {
             "question": "Can I refer to any type of organization, or are there specific industries or sizes that Edstellar focuses on?",
-            "answer": "You can refer almost any type of organization to Edstellar, as we cater to a wide range of industries, bridging skill gaps across various domains. However, there are a few specialized areas outside our scope, so we primarily focus on organizations seeking skill enhancement in the domains we cover. View our training catalog."
+            "answer": "You can refer almost any type of organization to Edstellar, as we cater to a wide range of industries, bridging skill gaps across various domains. However, there are a few specialized areas outside our scope, so we primarily focus on organizations seeking skill enhancement in the domains we cover. View our training catalog.",
+            "answer_links": [
+              {
+                "text": "View our training catalog",
+                "href": "/corporate-training-catalog",
+                "title": "Browse the Edstellar corporate training catalog"
+              }
+            ]
           },
           {
             "question": "Is the commission rate/contract adjustable?",
@@ -332,7 +339,14 @@
           },
           {
             "question": "Is there anything else I should know?",
-            "answer": "See the full terms of service here. We reserve the right to change the terms of the Partner Program at any time. We look forward to welcoming you to the program."
+            "answer": "See the full terms of service here. We reserve the right to change the terms of the Partner Program at any time. We look forward to welcoming you to the program.",
+            "answer_links": [
+              {
+                "text": "full terms of service",
+                "href": "/terms-conditions",
+                "title": "Read the Edstellar terms and conditions"
+              }
+            ]
           }
         ]
       }

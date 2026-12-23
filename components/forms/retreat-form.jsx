@@ -23,7 +23,7 @@ import { useHydrated } from "@/components/forms/use-hydrated";
  * phone, an optional "interested in" select (`data.interest_options`) and a
  * free-text message. It submits as the contact-us form does: a Training
  * Enquiry, sent to Zoho "TrainingEnquiry" through the `submitEnquiry` Server
- * Action (the message as the training requirements), with the contact-us
+ * Action (the free text posts as `requirements`, as on contact-us), with the contact-us
  * form's own country + international phone fields (`CountryPhoneFields`),
  * both required as Zoho requires them. `accent` colours the
  * heading emphasis and submit text: gold on Leadership Retreats, lime on
@@ -56,13 +56,12 @@ export default function RetreatForm({
   const router = useRouter();
   const [submitError, setSubmitError] = useState("");
 
-  async function onSubmit({ message, ...values }) {
+  async function onSubmit(values) {
     setSubmitError("");
     let result;
     try {
       result = await submitEnquiry({
         ...values,
-        requirements: message,
         phone: phoneForSubmit(values.phone),
         page: window.location.pathname,
         thankYou,
@@ -76,10 +75,10 @@ export default function RetreatForm({
       return;
     }
     if (result?.errors) {
-      // The pipeline's field names → this form's.
-      const FIELD = { requirements: "message" };
+      // The field names match the pipeline's (`requirements`, as on the
+      // contact-us form), so its errors map one to one.
       for (const [field, msg] of Object.entries(result.errors)) {
-        setError(FIELD[field] ?? field, { message: msg });
+        setError(field, { message: msg });
       }
       return;
     }
@@ -262,9 +261,10 @@ export default function RetreatForm({
               <FormField
                 label={data.message_label || "What you want from the retreat"}
                 className="sm:col-span-2"
+                error={errors.requirements?.message}
               >
                 <textarea
-                  {...register("message")}
+                  {...register("requirements")}
                   rows={4}
                   placeholder={data.message_placeholder}
                   className={cn(formInputClasses, "resize-y")}

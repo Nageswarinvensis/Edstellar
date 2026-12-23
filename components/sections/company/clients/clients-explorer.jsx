@@ -93,6 +93,8 @@ function ClientCard({ client, className, open, onOpen, onClose }) {
     <Box as="li" className={cn("relative min-h-[188px]", className)}>
       <button
         type="button"
+        aria-label={`Show details for ${client.name}`}
+        aria-describedby={`${detailId}-sector`}
         aria-expanded={open}
         aria-controls={detailId}
         onClick={onOpen}
@@ -106,13 +108,12 @@ function ClientCard({ client, className, open, onOpen, onClose }) {
             <Text as="span" className="block font-body text-sm font-semibold text-ink">
               {client.name}
             </Text>
-            <Text as="span" className="mt-1 block text-xs leading-[1.4] text-ink-muted">
+            <Text as="span" id={`${detailId}-sector`} className="mt-1 block text-xs leading-[1.4] text-ink-muted">
               {client.sector_label}
             </Text>
           </Box>
           <InfoIcon />
         </Box>
-        <Text as="span" className="sr-only">, show details</Text>
       </button>
 
       {/* Always rendered — `hidden` until opened — so every client's

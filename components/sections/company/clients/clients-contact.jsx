@@ -5,7 +5,8 @@ import RichHeading from "@/components/common/rich-heading";
 import Reveal from "@/components/common/reveal";
 import EnquiryForm from "@/components/forms/enquiry-form";
 
-/** Closing contact section — the shared enquiry form on a navy field. */
+/** Closing contact section — the shared enquiry form on a navy field. The
+ * form's own title is hidden: the section heading already says it. */
 export default function ClientsContact({ data }) {
   if (!data) return null;
 
@@ -29,6 +30,7 @@ export default function ClientsContact({ data }) {
         <EnquiryForm
           data={data.form}
           thankYou="clients"
+          hideHeader
           className="shadow-[0_20px_60px_rgba(5,13,26,.45)]"
         />
       </Box>

@@ -323,3 +323,37 @@
   .games-article .games-check-square{font-size:10px;min-height:48px;padding:10px 0 4px;letter-spacing:-.02em}
   .games-article .games-rating{border-radius:18px}
 }
+
+/* Scenario cards: deal a role-play card, turn it over (#scenario-cards) */
+.games-article .games-scenario-inputs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin:6px 0 14px}
+.games-article .games-scenario-inputs label,.games-article .games-scenario-label{display:block;font:600 10.5px var(--font-dm-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--games-muted)}
+.games-article .games-scenario-label{margin-bottom:6px}
+.games-article .games-scenario-inputs select{display:block;margin-top:6px;font:400 14px var(--font-dm-sans),sans-serif;letter-spacing:0;text-transform:none;padding:8px 10px;border:1px solid rgba(10,22,40,.25);border-radius:8px;background:#fff;color:var(--games-navy)}
+.games-article .games-scenario-inputs .games-filter-chips{display:flex;flex-wrap:wrap;gap:6px}
+/* both faces share one grid cell, so a card is as tall as its longer side */
+.games-article .games-scenario{display:grid;perspective:1200px;padding:0 5px 6px 0}
+.games-article .games-scenario[hidden]{display:none}
+.games-article .games-scenario-face{grid-area:1/1;position:relative;min-height:170px;background:#fff;border:1.5px solid var(--games-navy);border-radius:16px;padding:18px 22px 44px;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1);box-shadow:4px 5px 0 #DCE8B0}
+.games-article .games-scenario-back{transform:rotateY(180deg);background:#F7FAEC}
+.games-article .games-scenario.is-flipped .games-scenario-front{transform:rotateY(-180deg)}
+.games-article .games-scenario.is-flipped .games-scenario-back{transform:none}
+.games-article .games-scenario-kicker{font:500 10.5px var(--font-dm-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--games-olive)}
+.games-article .games-scenario-face p{font:500 19px/1.45 var(--font-sora),sans-serif;letter-spacing:-.01em;margin:10px 0 0}
+.games-article .games-scenario-back p{font:400 16px/1.6 var(--font-dm-sans),sans-serif;letter-spacing:0}
+.games-article .games-scenario-tag{position:absolute;right:16px;bottom:12px;font:700 10px var(--font-dm-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A5F0C;border:1px solid #C08A1E;border-radius:6px;padding:2px 7px}
+.games-article .games-scenario.is-dealt .games-scenario-front{animation:deal .45s cubic-bezier(.2,.7,.2,1) both}
+
+/* One phrase rewritten beside an activity: the old wording is struck through, the new one appears */
+.games-article .games-phrase-flip{float:right;width:250px;margin:0 0 10px 18px;background:var(--games-paper);border:1px solid var(--games-line);border-radius:12px;padding:12px 14px;font:500 15px/1.4 var(--font-dm-sans),sans-serif}
+/* the steps start below the box: their minute labels sit at the same right edge */
+.games-article .games-phrase-flip ~ h4{clear:right}
+.games-article .games-phrase-flip-label{display:block;font:700 9.5px var(--font-dm-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A5F0C;margin-bottom:6px}
+.games-article .games-phrase-before{color:#A33A2B;text-decoration:line-through}
+.games-article .games-phrase-after{display:block;color:var(--games-olive);margin-top:6px;transition:opacity .6s ease .5s,transform .6s ease .5s}
+.games-article.is-ready .games-phrase-flip:not(.is-visible) .games-phrase-after{opacity:0;transform:translateY(4px)}
+@media (prefers-reduced-motion:reduce){
+  .games-article .games-scenario-face,.games-article .games-scenario.is-dealt .games-scenario-front,.games-article .games-phrase-after{transition:none!important;animation:none!important}
+}
+@media (max-width:639.98px){
+  .games-article .games-phrase-flip{float:none;width:auto;margin:0 0 18px}
+}

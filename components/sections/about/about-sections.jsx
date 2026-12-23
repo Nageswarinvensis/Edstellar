@@ -355,7 +355,7 @@ export function AboutWhatWeDo({ data }) {
           {data.footer_note.split(/(\[.*?\]\(.*?\))/g).map((part, i) => {
             const m = part.match(/\[(.*?)\]\((.*?)\)/);
             return m ? (
-              <Link key={i} href={m[2]} target="_blank" rel="noopener noreferrer" title={`Click here to view ${m[1]}`} className="font-semibold text-ink underline underline-offset-2 hover:text-olive">
+              <Link key={i} href={m[2]} title={`Click here to view ${m[1]}`} className="font-semibold text-ink underline underline-offset-2 hover:text-olive">
                 {m[1]}
               </Link>
             ) : part;
@@ -676,7 +676,9 @@ export function AboutClients({ data, homeClients, reach }) {
         </Box>
       </Reveal>
 
-      {/* Logo marquee slider — bleeds to section edges */}
+      {/* Logo marquee slider — bleeds to section edges. The list is doubled
+          for a seamless loop; only the second copy is hidden from assistive
+          tech, so each client is announced once. */}
       {homeClients?.logos?.length > 0 && (
         <Box className="-mx-5 lg:-mx-10">
           <Box className="mx-5 mb-4 flex items-center justify-between gap-4 lg:mx-10">
@@ -690,10 +692,10 @@ export function AboutClients({ data, homeClients, reach }) {
               </svg>
             </a>
           </Box>
-          <Box aria-hidden="true" className="group overflow-hidden border-y border-ink/12 bg-white">
+          <Box className="group overflow-hidden border-y border-ink/12 bg-white">
             <Box className="flex w-max animate-marquee items-center motion-reduce:animate-none group-hover:paused">
               {[0, 1].map((copy) => (
-                <Box as="ul" key={copy} className="flex shrink-0 list-none items-center">
+                <Box as="ul" key={copy} aria-label={copy === 0 ? "Edstellar clients" : undefined} aria-hidden={copy === 1 || undefined} className="flex shrink-0 list-none items-center">
                   {homeClients.logos.map((logo) => (
                     <Box as="li" key={`${copy}-${logo.name}`} className="flex h-20 w-37.5 shrink-0 items-center justify-center border-r border-ink/12 px-6">
                       <img src={logo.src} alt={logo.alt} title={logo.alt} width={120} height={32} loading="lazy" className="h-7 w-auto max-w-30 object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
