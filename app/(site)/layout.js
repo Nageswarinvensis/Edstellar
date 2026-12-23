@@ -80,13 +80,16 @@ export default function SiteLayout({ children }) {
           "Learning management systems",
           "Capability analytics"
         ],
-        // The four delivery regions in order NA, EMEA, APAC, LATAM, as full
-        // names — the same list and order as the consulting hero tooltip.
+        // Site-wide, so it keeps the original list: domain and course pages
+        // show the old regions. Consulting pages carry the four delivery
+        // regions in their own CMS Service schema, chips and hero tooltip.
         "areaServed": [
           "North America",
-          "Europe, Middle East and Africa",
+          "Europe",
           "Asia-Pacific",
-          "Latin America"
+          "Middle East",
+          "Africa",
+          "Latin America and the Caribbean"
         ]
       }} />
 
