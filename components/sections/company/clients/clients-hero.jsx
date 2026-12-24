@@ -59,6 +59,7 @@ export default function ClientsHero({ data, breadcrumbs }) {
               <Box className="flex h-full items-center justify-center rounded-[14px] border border-ink/12 bg-white p-4 shadow-rest max-sm:rounded-[10px] max-sm:p-2">
                 <Image loading="eager"
                   src={tile.src}
+                  unoptimized
                   alt={tile.alt}
                   title={tile.alt}
                   width={160}

@@ -67,6 +67,7 @@ export default function PricingClients({ data }) {
             >
               <Image
                 src={logo.src}
+                unoptimized
                 alt={logo.alt}
                 title={logo.alt}
                 width={160}

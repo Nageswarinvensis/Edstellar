@@ -152,7 +152,7 @@ export const CATALOG_PAGE = {
       },
       {
         question: "Can I download the Edstellar training catalog?",
-        answer: "Yes. Download the complete catalog as a PDF from the top of this page.",
+        answer: "Yes. Select \"Download the full catalog (PDF)\" at the top of this page, fill in the short form, and we’ll email you the link to the complete catalog.",
       },
       {
         question: "How do I find the right course for my team?",

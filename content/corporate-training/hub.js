@@ -85,7 +85,7 @@ export const CORPORATE_TRAINING_HUB = {
     kicker: "A short answer, and when it is the right tool.",
     body: [
       "<strong>Corporate training</strong> is instructor-led learning that builds the job skills a business needs, for a defined group of employees. Good corporate training starts from a business goal, fits the roles in the room, and ends with people doing something new at work.",
-      "Edstellar's corporate training services cover the full path: program choice, tailoring, trainer matching, delivery and evaluation. When the need is bigger than training, it plugs into our [capability development services](/#solutions).",
+      "Edstellar's corporate training services cover the full path: program choice, tailoring, trainer matching, delivery and evaluation. When the need is bigger than training, it plugs into our capability development services.",
     ],
     fit_heading: "Corporate training is the right fit when",
     fit_items: [
@@ -94,7 +94,6 @@ export const CORPORATE_TRAINING_HUB = {
       "Teams in several locations need one consistent program",
       "You want live practice with an expert, not self-paced content",
     ],
-    fit_link: { match: "capability development services", href: "/#solutions", title: "Click here to view capability development services" },
   },
 
   services: {
@@ -198,7 +197,7 @@ export const CORPORATE_TRAINING_HUB = {
     intro:
       "Training is the Activate step of Edstellar's 5A method. The steps around it make sure the right people learn the right skills, and that the change lasts.",
     current_tag: "Corporate training",
-    footer_note: "Need more than training? See our [capability development services](/#solutions).",
+    footer_note: "Need more than training? See our capability development services.",
     stages: [
       {
         name: "Assess",

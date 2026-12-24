@@ -298,14 +298,24 @@ export default function Curriculum({ curriculum, trainersImage, topic }) {
 
               {method.split?.length ? (
                 <Box className="mt-6 border-t border-ink/12 pt-5.5">
+                  {/* Says what the bar measures: module hours grouped by each
+                      module's phase (splitFromModules), not teaching vs
+                      hands-on time inside the modules — the two read as
+                      contradicting numbers without it (audit M6). */}
+                  <Text
+                    as="p"
+                    className="mb-2.5 font-mono text-[10.5px] leading-[1.4] tracking-[0.08em] text-ink-muted uppercase"
+                  >
+                    Time by phase
+                  </Text>
                   <Box
                     role="img"
-                    aria-label={method.split
+                    aria-label={`Time by phase: ${method.split
                       .map(
                         (segment) =>
                           `${segment.label} ${segment.percent} percent`,
                       )
-                      .join(", ")}
+                      .join(", ")}`}
                     className="flex h-2.5 overflow-hidden rounded-full bg-paper-warm"
                   >
                     {method.split.map((segment) => (

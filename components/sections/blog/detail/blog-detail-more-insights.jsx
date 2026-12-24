@@ -11,7 +11,7 @@ import Reveal from "@/components/common/reveal";
  * "More Blog Insights" — the latest posts as a card grid below the article.
  * Fed by the blog listing (`/api/v2/blog`, newest first) with the current post
  * removed; fields read verbatim: `title`, `slug`, `category_name`,
- * `published_at` (CLAUDE.md #10). Renders nothing without posts.
+ * `updated_on` (CLAUDE.md #10). Renders nothing without posts.
  *
  * Six cards, three per row on desktop (two on tablet, one on phones).
  *
@@ -63,13 +63,13 @@ export default function BlogDetailMoreInsights({ posts = [] }) {
                   </Link>
                 </Text>
 
-                {post.published_at ? (
+                {post.updated_on ? (
                   <Text
                     as="span"
                     className="mt-auto block border-t border-ink/12 pt-4 font-mono text-[10.5px] leading-[1.6] tracking-[0.08em] text-ink-muted"
                   >
-                    <time dateTime={post.published_at}>
-                      {format(new Date(post.published_at), "MMMM d, yyyy")}
+                    <time dateTime={post.updated_on}>
+                      {format(new Date(post.updated_on), "MMMM d, yyyy")}
                     </time>
                   </Text>
                 ) : null}

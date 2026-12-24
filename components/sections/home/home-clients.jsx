@@ -58,6 +58,7 @@ export default function HomeClients({ data }) {
                 <Box as="li" key={`${copy}-${logo.name}`} className="group flex h-20 w-[150px] shrink-0 items-center justify-center border-r border-ink/12 px-6">
                   <Image
                     src={logo.src}
+                    unoptimized
                     alt={logo.alt}
                     title={logo.alt}
                     // Ratio only: CSS sets the size. Kept above the 120px

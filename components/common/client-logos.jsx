@@ -74,6 +74,7 @@ function ClientLogos({ heading, className }) {
               >
                 <Image
                   src={logo.src}
+                  unoptimized
                   alt={logo.alt}
                   title={logo.alt}
                   width={size?.width ?? 140}

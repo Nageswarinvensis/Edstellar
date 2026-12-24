@@ -12,7 +12,7 @@ import Text from "@/components/ui/Text";
  *
  * Used by the blog index / author / category grids and the trainer-platform
  * resources row. `post` is the blog API's shape: `slug`, `title`,
- * `cover_image`, `category_name?`, `published_at?`, `views?`.
+ * `cover_image`, `category_name?`, `updated_on?`, `views?`.
  *
  * The title is a heading holding its link, so screen readers can jump card
  * to card and the titles form the page's outline: `h2` under a page's H1
@@ -82,11 +82,11 @@ export default function BlogPostCard({ post, titleAs = "h2" }) {
         </Text>
 
         <Box className="mt-auto flex items-center justify-between gap-3 pt-6">
-          {post.published_at ? (
+          {post.updated_on ? (
             <Text as="span" className="text-[13px] leading-normal text-ink-muted">
               Updated on:{" "}
-              <time dateTime={post.published_at}>
-                {format(new Date(post.published_at), "MMMM d, yyyy")}
+              <time dateTime={post.updated_on}>
+                {format(new Date(post.updated_on), "MMMM d, yyyy")}
               </time>
             </Text>
           ) : (

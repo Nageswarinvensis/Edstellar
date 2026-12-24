@@ -21,17 +21,11 @@ const BAND_CLASSES = {
   apply: "bg-violet-50 text-violet-600",
 };
 
-// Hours and minutes, always two minute digits ("4.00 h", "2.30 h" for 2.5)
-// so every module's hours stat is the same width in the mono font and the
-// meta columns line up row to row.
+// Decimal hours, as the course designs and the duration total write them:
+// "4 h", "2.5 h" (never "2.30 h", which reads as 2.3 hours — audit L1).
+// Up to two decimals, so a quarter hour would show as "2.25 h".
 function formatHours(hours) {
-  let wholeHours = Math.floor(hours);
-  let minutes = Math.round((hours - wholeHours) * 60);
-  if (minutes === 60) {
-    wholeHours += 1;
-    minutes = 0;
-  }
-  return `${wholeHours}.${String(minutes).padStart(2, "0")} h`;
+  return `${Number(hours.toFixed(2))} h`;
 }
 
 function ModuleStat({ icon: Icon, iconClassName, children }) {
@@ -67,7 +61,11 @@ function ModuleMeta({ module }) {
       ) : null}
       {hasHours ? (
         <ModuleStat icon={Clock} iconClassName="text-amber-600">
-          ~{formatHours(module.hours)}
+          {/* A fixed minimum width (the mono font's "~2.5 h") so "~4 h" and
+              "~2.5 h" take the same space and the rows still line up. */}
+          <Box as="span" className="inline-block min-w-[6ch]">
+            ~{formatHours(module.hours)}
+          </Box>
         </ModuleStat>
       ) : null}
     </Box>

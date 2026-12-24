@@ -7,7 +7,7 @@ import SectionHead, { SECTION_PADDING, SECTION_WIDTH } from "@/components/common
 /**
  * "Edstellar resources" — three blog posts as the blog index's own cards.
  * Each item is in the blog API's post shape (`slug`, `title`, `cover_image`,
- * `category_name`, `published_at`).
+ * `category_name`, `updated_on`).
  *
  * Design: Join as a Trainer `#resources`; cards from the blog main page.
  */

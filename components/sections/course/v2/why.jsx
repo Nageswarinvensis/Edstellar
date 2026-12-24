@@ -122,6 +122,7 @@ export default function V2Why({ data, credentials = {}, globe, products }) {
                   <li key={`${logo.id}-${index}`} aria-hidden={duplicate || undefined} className={cn("flex-none", duplicate && "motion-reduce:hidden")}>
                     <Image
                       src={logo.src}
+                      unoptimized
                       alt={logo.alt}
                       title={logo.alt}
                       loading="lazy"

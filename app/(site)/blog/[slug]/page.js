@@ -265,7 +265,7 @@ export default async function BlogPostPage({ params }) {
         ...(pageDescription && { "description": pageDescription }),
         ...(blog.meta?.og_image || blog.cover_image ? { "image": blog.meta?.og_image || blog.cover_image } : {}),
         ...(blog.meta?.site_published_at && { "datePublished": blog.meta.site_published_at }),
-        ...(blog.published_at && { "dateModified": blog.published_at }),
+        ...(blog.updated_on && { "dateModified": blog.updated_on }),
         ...(category?.name && { "articleSection": category.name }),
         "inLanguage": "en-US",
         ...(author?.name && {
@@ -304,8 +304,8 @@ export default async function BlogPostPage({ params }) {
           description: blog.excerpt,
           path: `/blog/${blog.slug}`,
           image: blog.cover_image,
-          datePublished: blog.published_at,
-          dateModified: blog.published_at,
+          datePublished: blog.updated_on,
+          dateModified: blog.updated_on,
           authorName: author?.name,
         }}
         breadcrumbs={breadcrumb}
@@ -320,7 +320,7 @@ export default async function BlogPostPage({ params }) {
         authorAvatar={author?.avatar}
         authorDesignation={author?.designation}
         authorVerifiedExpert={author?.verified_expert}
-        publishedAt={blog.published_at}
+        publishedAt={blog.updated_on}
         readMinutes={post.readMinutes}
         showsWhatsNew={showsWhatsNew}
         layoutVariant={blog.meta?.layout_variant}

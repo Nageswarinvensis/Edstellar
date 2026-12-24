@@ -224,10 +224,10 @@ export default function BlogPosts({
                   </Link>
 
                   <Box className="mt-auto flex items-end justify-between">
-                    {post.published_at ? (
+                    {post.updated_on ? (
                       <Text as="span" className="text-[12px] text-ink-muted">
                         Updated On:{" "}
-                        {format(new Date(post.published_at), "MMMM d, yyyy")}
+                        {format(new Date(post.updated_on), "MMMM d, yyyy")}
                       </Text>
                     ) : (
                       <Box as="span" />
